@@ -1,0 +1,1855 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-07-26">
+
+<title>Q2. The Arithmetic of Returns – HQG Quantitative Research</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-445b8638c3d06994fee0907d791121c4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">HQG Quantitative Research</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-track-q" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Track Q</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-track-q">    
+        <li>
+    <a class="dropdown-item" href="../curriculum/q0-prerequisites.html">
+ <span class="dropdown-text">Q0. Prerequisites and Diagnostic</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../curriculum/q1-whose-money.html">
+ <span class="dropdown-text">Q1. Whose Money Are You Taking?</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../curriculum/q2-return-arithmetic.html">
+ <span class="dropdown-text">Q2. The Arithmetic of Returns</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../curriculum/q3-track-records.html">
+ <span class="dropdown-text">Q3. What a Track Record Actually Tells You</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../curriculum/q4-diversification.html">
+ <span class="dropdown-text">Q4. Why Diversification Is the Only Free Lunch</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-track-c" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Track C</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-track-c">    
+        <li>
+    <a class="dropdown-item" href="../career/c4-probability-brainteasers.html">
+ <span class="dropdown-text">C4. Probability and Brainteasers</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../career/c6-market-making-games.html">
+ <span class="dropdown-text">C6. Market Making and Trading Games</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../curriculum/SPECS.html"> 
+<span class="menu-text">Unwritten Units (specs)</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/husky-quant/onboarding"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#the-claim" id="toc-the-claim" class="nav-link active" data-scroll-target="#the-claim">1. The claim</a></li>
+  <li><a href="#why-this-exists" id="toc-why-this-exists" class="nav-link" data-scroll-target="#why-this-exists">2. Why this exists</a></li>
+  <li><a href="#concept-note" id="toc-concept-note" class="nav-link" data-scroll-target="#concept-note">3. Concept note</a>
+  <ul class="collapse">
+  <li><a href="#two-ways-to-write-a-return" id="toc-two-ways-to-write-a-return" class="nav-link" data-scroll-target="#two-ways-to-write-a-return">Two ways to write a return</a></li>
+  <li><a href="#volatility-drag" id="toc-volatility-drag" class="nav-link" data-scroll-target="#volatility-drag">Volatility drag</a></li>
+  <li><a href="#why-the-asymmetry-of-losses-matters" id="toc-why-the-asymmetry-of-losses-matters" class="nav-link" data-scroll-target="#why-the-asymmetry-of-losses-matters">Why the asymmetry of losses matters</a></li>
+  <li><a href="#annualization-and-where-it-breaks" id="toc-annualization-and-where-it-breaks" class="nav-link" data-scroll-target="#annualization-and-where-it-breaks">Annualization and where it breaks</a></li>
+  </ul></li>
+  <li><a href="#the-math-derived-slowly" id="toc-the-math-derived-slowly" class="nav-link" data-scroll-target="#the-math-derived-slowly">4. The math, derived slowly</a></li>
+  <li><a href="#worked-example" id="toc-worked-example" class="nav-link" data-scroll-target="#worked-example">5. Worked example</a></li>
+  <li><a href="#exercise-set" id="toc-exercise-set" class="nav-link" data-scroll-target="#exercise-set">6. Exercise set</a></li>
+  <li><a href="#the-demolition" id="toc-the-demolition" class="nav-link" data-scroll-target="#the-demolition">7. The demolition</a></li>
+  <li><a href="#landmines" id="toc-landmines" class="nav-link" data-scroll-target="#landmines">8. Landmines</a></li>
+  <li><a href="#interview-translation" id="toc-interview-translation" class="nav-link" data-scroll-target="#interview-translation">9. Interview translation</a></li>
+  <li><a href="#club-connection" id="toc-club-connection" class="nav-link" data-scroll-target="#club-connection">10. Club connection</a></li>
+  <li><a href="#self-check" id="toc-self-check" class="nav-link" data-scroll-target="#self-check">11. Self-check</a></li>
+  <li><a href="#going-deeper" id="toc-going-deeper" class="nav-link" data-scroll-target="#going-deeper">12. Going deeper</a></li>
+  <li><a href="#metadata" id="toc-metadata" class="nav-link" data-scroll-target="#metadata">13. Metadata</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title">Q2. The Arithmetic of Returns</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<p class="subtitle lead">Why volatility costs you money even when it is symmetric</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">July 26, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="the-claim" class="level2">
+<h2 class="anchored" data-anchor-id="the-claim">1. The claim</h2>
+<p>You will understand that volatility is not merely a measure of discomfort but a direct deduction from compounded return, and you will therefore see risk management as a return-enhancing activity rather than a defensive one.</p>
+</section>
+<section id="why-this-exists" class="level2">
+<h2 class="anchored" data-anchor-id="why-this-exists">2. Why this exists</h2>
+<p>Two errors, both common, both expensive.</p>
+<p>The first is averaging returns arithmetically and reporting the result as what an investor earned. Nobody earns the arithmetic mean. A fund reporting “average annual return of 12%” while its investors compounded at 8% is not necessarily lying; it may simply be reporting a number that does not correspond to anyone’s experience.</p>
+<p>The second is treating drawdown control as risk aversion — something the timid do at the expense of return. The arithmetic below shows it is not a tradeoff at all in the region that matters.</p>
+</section>
+<section id="concept-note" class="level2">
+<h2 class="anchored" data-anchor-id="concept-note">3. Concept note</h2>
+<section id="two-ways-to-write-a-return" class="level3">
+<h3 class="anchored" data-anchor-id="two-ways-to-write-a-return">Two ways to write a return</h3>
+<p><strong>Simple (arithmetic) return</strong> over a period: <span class="math display">\[
+r_t = \frac{P_t - P_{t-1}}{P_{t-1}} = \frac{P_t}{P_{t-1}} - 1
+\]</span></p>
+<p><strong>Log (continuously compounded) return:</strong> <span class="math display">\[
+\ell_t = \ln\left(\frac{P_t}{P_{t-1}}\right) = \ln(1 + r_t)
+\]</span></p>
+<p>Which you use is not a matter of taste; each has one property the other lacks.</p>
+<p><strong>Log returns add across time.</strong> The total log return over <span class="math inline">\(T\)</span> periods is <span class="math inline">\(\sum_t \ell_t\)</span>, because logs turn products into sums. Simple returns do not: total simple return is <span class="math inline">\(\prod_t (1 + r_t) - 1\)</span>.</p>
+<p><strong>Simple returns add across assets.</strong> A portfolio’s simple return is <span class="math inline">\(\sum_i w_i r_i\)</span>. The log return of a portfolio is <em>not</em> the weighted average of log returns.</p>
+<p>So: <strong>log for time aggregation, simple for cross-sectional aggregation.</strong> Mixing them up is one of the most common bugs in student backtests, and it is silent — the numbers stay plausible, they are just wrong. For small returns the two are close, since <span class="math inline">\(\ln(1+r) \approx r - r^2/2\)</span>, which is why the bug survives casual inspection and shows up only when volatility is high.</p>
+</section>
+<section id="volatility-drag" class="level3">
+<h3 class="anchored" data-anchor-id="volatility-drag">Volatility drag</h3>
+<p>Here is the central fact of this unit. Take a strategy that returns +50% and then −50%. The arithmetic mean is zero. You have 75% of your money.</p>
+<p><span class="math display">\[
+(1 + 0.50)(1 - 0.50) = 1.5 \times 0.5 = 0.75
+\]</span></p>
+<p>Nothing exotic happened. The 50% loss applied to a larger base than the 50% gain did. This is not a special case; it is the general behavior of multiplicative processes. <strong>Symmetric percentage moves are not symmetric in wealth.</strong></p>
+<p>The general relationship, derived in §4:</p>
+<p><span class="math display">\[
+g \approx \mu - \frac{\sigma^2}{2}
+\]</span></p>
+<p>where <span class="math inline">\(g\)</span> is the compounded (geometric) growth rate, <span class="math inline">\(\mu\)</span> the arithmetic mean return, and <span class="math inline">\(\sigma\)</span> the volatility. The term <span class="math inline">\(\sigma^2/2\)</span> is <strong>volatility drag</strong>, and it is a genuine subtraction from your wealth, not a psychological effect.</p>
+<p>Note what this means for leverage. <strong>Leverage</strong> means controlling a position larger than your own capital by borrowing the difference — put up $100, borrow another $100, hold $200 of the asset, and every move in it hits your $100 twice as hard. Leverage <span class="math inline">\(L\)</span> is the multiple: <span class="math inline">\(L = 1\)</span> is unlevered, <span class="math inline">\(L = 3\)</span> means three dollars of exposure per dollar you own.</p>
+<p>Here is why that is more dangerous than it looks. Leverage scales <span class="math inline">\(\mu\)</span> linearly — triple the position, triple the expected return — but volatility scales linearly too, so <em>variance</em>, which is volatility squared, scales quadratically. Substituting <span class="math inline">\(L\mu\)</span> and <span class="math inline">\(L^2\sigma^2\)</span> into the growth formula above:</p>
+<p><span class="math display">\[
+g(L) \approx L\mu - \frac{L^2\sigma^2}{2}
+\]</span></p>
+<p>The gain term grows like <span class="math inline">\(L\)</span> and the drag term grows like <span class="math inline">\(L^2\)</span>. A quadratic always eventually outruns a linear one, so growth rises with leverage, peaks, and then falls — and past a certain point, more leverage delivers <em>less</em> compounded wealth despite a higher expected return. Differentiating and setting to zero gives the growth-maximizing leverage <span class="math inline">\(L^* = \mu/\sigma^2\)</span>. This is the <strong>Kelly criterion</strong> — the bet size that maximizes long-run growth rather than next-period expected return — in its continuous form, and it is the reason “more leverage means more return” is false beyond a computable point.</p>
+</section>
+<section id="why-the-asymmetry-of-losses-matters" class="level3">
+<h3 class="anchored" data-anchor-id="why-the-asymmetry-of-losses-matters">Why the asymmetry of losses matters</h3>
+<p>To recover from a loss of <span class="math inline">\(d\)</span> you need a gain of <span class="math inline">\(d/(1-d)\)</span>:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Loss</th>
+<th>Gain needed to recover</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>10%</td>
+<td>11.1%</td>
+</tr>
+<tr class="even">
+<td>20%</td>
+<td>25%</td>
+</tr>
+<tr class="odd">
+<td>33%</td>
+<td>50%</td>
+</tr>
+<tr class="even">
+<td>50%</td>
+<td>100%</td>
+</tr>
+<tr class="odd">
+<td>80%</td>
+<td>400%</td>
+</tr>
+<tr class="even">
+<td>90%</td>
+<td>900%</td>
+</tr>
+</tbody>
+</table>
+<p>The relationship is convex and it accelerates viciously past about 30%. This is why a strategy with a 60% maximum drawdown is not “a bit worse” than one with a 30% maximum drawdown at the same average return. It is in a different business.</p>
+<p>It is also why volatility targeting — scaling positions to hold portfolio volatility roughly constant — frequently <em>raises</em> compounded returns rather than lowering them. It is not a hedge against fear. It is a direct attack on the <span class="math inline">\(\sigma^2/2\)</span> term. Q12 develops this.</p>
+</section>
+<section id="annualization-and-where-it-breaks" class="level3">
+<h3 class="anchored" data-anchor-id="annualization-and-where-it-breaks">Annualization and where it breaks</h3>
+<p>To annualize from a higher frequency:</p>
+<p><span class="math display">\[
+\mu_{\text{ann}} = \mu_{\text{period}} \times k, \qquad
+\sigma_{\text{ann}} = \sigma_{\text{period}} \times \sqrt{k}
+\]</span></p>
+<p>with <span class="math inline">\(k\)</span> periods per year (252 trading days, 52 weeks, 12 months). Mean scales linearly, volatility with the square root.</p>
+<p>That difference in scaling is worth a moment, because it drives the next result. The <strong>Sharpe ratio</strong> is the standard way to score a strategy — how much return you earned per unit of risk you took:</p>
+<p><span class="math display">\[
+S = \frac{\mathbb{E}[r] - r_f}{\sigma_r}
+\]</span></p>
+<p>Excess return over the risk-free rate <span class="math inline">\(r_f\)</span> (what you could have earned holding Treasury bills, doing nothing), divided by volatility. Two strategies both returning 10% are not equally good if one did it at 5% volatility and the other at 30%; the ratio is what makes them comparable. Q3 takes this apart properly — what it assumes, what it hides, and how badly it is estimated. For now you need only the arithmetic: the numerator scales with <span class="math inline">\(k\)</span> and the denominator with <span class="math inline">\(\sqrt{k}\)</span>, so the ratio itself scales as <span class="math inline">\(k/\sqrt{k} = \sqrt{k}\)</span>. An annualized Sharpe is a daily Sharpe multiplied by <span class="math inline">\(\sqrt{252}\)</span>, which is why a tiny daily edge annualizes into a respectable-looking number.</p>
+<p>The <span class="math inline">\(\sqrt{k}\)</span> rule assumes returns are <strong>serially uncorrelated</strong> — that today’s return tells you nothing about tomorrow’s. That assumption is doing real work, so it needs a name and a measurement.</p>
+<p><strong>Autocorrelation</strong> is the correlation of a series with a lagged copy of itself. Line up the return series next to the same series shifted forward one day, and correlate the two columns: that number is the first-order autocorrelation, written <strong>AR(1)</strong>. If it is near zero, days are effectively independent draws and the <span class="math inline">\(\sqrt{k}\)</span> rule holds. If it is positive, up days tend to follow up days and down days follow down days, so the series trends and moves accumulate instead of cancelling. If it is negative, moves tend to reverse.</p>
+<p>One line of code, and you will compute it constantly: <code>np.corrcoef(r[:-1], r[1:])[0,1]</code>.</p>
+<p>When returns are not serially uncorrelated, the <span class="math inline">\(\sqrt{k}\)</span> rule is wrong, and the direction of the error matters:</p>
+<ul>
+<li><strong>Positive autocorrelation</strong> (trending) means the <span class="math inline">\(\sqrt{k}\)</span> rule <em>understates</em> true annual volatility. Your risk is worse than reported.</li>
+<li><strong>Negative autocorrelation</strong> (mean-reverting) means it <em>overstates</em> volatility.</li>
+</ul>
+<p>The first case is where people get hurt. Any strategy holding illiquid or stale-priced assets shows artificially smooth returns because the prices themselves are smoothed. Its reported Sharpe is inflated, sometimes dramatically. Getzmann, Ingersoll, Spiegel and Welch’s manipulation-proof performance measure and Lo’s autocorrelation-adjusted Sharpe both exist to address this. <strong>Whenever you see a suspiciously high Sharpe on anything illiquid, check the autocorrelation of the returns first.</strong></p>
+</section>
+</section>
+<section id="the-math-derived-slowly" class="level2">
+<h2 class="anchored" data-anchor-id="the-math-derived-slowly">4. The math, derived slowly</h2>
+<p><strong>Deriving <span class="math inline">\(g \approx \mu - \sigma^2/2\)</span>.</strong></p>
+<p>Wealth after <span class="math inline">\(T\)</span> periods with simple returns <span class="math inline">\(r_t\)</span>: <span class="math display">\[
+W_T = W_0 \prod_{t=1}^{T}(1 + r_t)
+\]</span></p>
+<p>The geometric growth rate per period <span class="math inline">\(g\)</span> is defined by <span class="math inline">\(W_T = W_0(1+g)^T\)</span>. Take logs: <span class="math display">\[
+T\ln(1+g) = \sum_{t=1}^{T} \ln(1 + r_t)
+\quad\Longrightarrow\quad
+\ln(1+g) = \frac{1}{T}\sum_{t=1}^T \ln(1+r_t) = \overline{\ell}
+\]</span></p>
+<p>So the compounded growth rate is governed by the <em>mean log return</em>, not the mean simple return. Now expand <span class="math inline">\(\ln(1+r)\)</span> in a Taylor series about <span class="math inline">\(r = 0\)</span>: <span class="math display">\[
+\ln(1+r) = r - \frac{r^2}{2} + \frac{r^3}{3} - \cdots
+\]</span></p>
+<p>Take expectations, dropping third-order and higher terms: <span class="math display">\[
+\mathbb{E}[\ln(1+r)] \approx \mathbb{E}[r] - \frac{1}{2}\mathbb{E}[r^2]
+\]</span></p>
+<p>And since <span class="math inline">\(\mathbb{E}[r^2] = \text{Var}(r) + (\mathbb{E}[r])^2 = \sigma^2 + \mu^2\)</span>, with <span class="math inline">\(\mu^2\)</span> negligible for small <span class="math inline">\(\mu\)</span>: <span class="math display">\[
+\boxed{\;g \approx \mu - \frac{\sigma^2}{2}\;}
+\]</span></p>
+<p>Every symbol: <span class="math inline">\(\mu\)</span> is the arithmetic mean of simple returns, <span class="math inline">\(\sigma^2\)</span> their variance, <span class="math inline">\(g\)</span> the realized compounded growth rate.</p>
+<p><strong>Sanity check on the +50%/−50% case.</strong> <span class="math inline">\(\mu = 0\)</span>. The two outcomes are <span class="math inline">\(\pm 0.5\)</span>, so <span class="math inline">\(\sigma^2 = 0.25\)</span> and the drag is <span class="math inline">\(0.125\)</span>. Predicted <span class="math inline">\(g \approx -0.125\)</span> per period, so over two periods <span class="math inline">\(e^{-0.25} = 0.779\)</span>. The true answer is <span class="math inline">\(0.75\)</span>. The approximation is imperfect here because a 50% move is far too large for a second-order Taylor expansion — which is itself worth knowing. The formula is excellent for daily and monthly returns and degrades as moves get large.</p>
+</section>
+<section id="worked-example" class="level2">
+<h2 class="anchored" data-anchor-id="worked-example">5. Worked example</h2>
+<div id="cell-vol-drag" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">3</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> sigma <span class="kw">in</span> [<span class="fl">0.05</span>, <span class="fl">0.10</span>, <span class="fl">0.20</span>, <span class="fl">0.40</span>, <span class="fl">0.60</span>]:</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 20,000 years of monthly returns, same arithmetic mean, different vol</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> rng.normal(<span class="fl">0.08</span><span class="op">/</span><span class="dv">12</span>, sigma<span class="op">/</span>np.sqrt(<span class="dv">12</span>), size<span class="op">=</span>(<span class="dv">20_000</span>, <span class="dv">12</span>))</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    ann <span class="op">=</span> (<span class="dv">1</span> <span class="op">+</span> r).prod(axis<span class="op">=</span><span class="dv">1</span>) <span class="op">-</span> <span class="dv">1</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    arith, geo <span class="op">=</span> ann.mean(), np.expm1(np.log1p(ann).mean())</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    rows.append({</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>        <span class="st">"vol"</span>: <span class="ss">f"</span><span class="sc">{</span>sigma<span class="sc">:.0%}</span><span class="ss">"</span>,</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>        <span class="st">"arith mean"</span>: <span class="ss">f"</span><span class="sc">{</span>arith<span class="sc">:.2%}</span><span class="ss">"</span>,</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>        <span class="st">"geo mean"</span>: <span class="ss">f"</span><span class="sc">{</span>geo<span class="sc">:.2%}</span><span class="ss">"</span>,</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>        <span class="st">"drag"</span>: <span class="ss">f"</span><span class="sc">{</span>arith<span class="op">-</span>geo<span class="sc">:.2%}</span><span class="ss">"</span>,</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>        <span class="st">"σ²/2"</span>: <span class="ss">f"</span><span class="sc">{</span>sigma<span class="op">**</span><span class="dv">2</span><span class="op">/</span><span class="dv">2</span><span class="sc">:.2%}</span><span class="ss">"</span>,</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    })</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(rows)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="vol-drag" class="cell-output cell-output-display" data-execution_count="4">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">vol</th>
+<th data-quarto-table-cell-role="th">arith mean</th>
+<th data-quarto-table-cell-role="th">geo mean</th>
+<th data-quarto-table-cell-role="th">drag</th>
+<th data-quarto-table-cell-role="th">σ²/2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>5%</td>
+<td>8.30%</td>
+<td>8.17%</td>
+<td>0.13%</td>
+<td>0.13%</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>10%</td>
+<td>8.37%</td>
+<td>7.83%</td>
+<td>0.54%</td>
+<td>0.50%</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>20%</td>
+<td>8.27%</td>
+<td>6.15%</td>
+<td>2.12%</td>
+<td>2.00%</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>40%</td>
+<td>8.45%</td>
+<td>-0.01%</td>
+<td>8.46%</td>
+<td>8.00%</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>60%</td>
+<td>8.24%</td>
+<td>-10.17%</td>
+<td>18.41%</td>
+<td>18.00%</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>The measured drag tracks <span class="math inline">\(\sigma^2/2\)</span> closely at low volatility and diverges upward as volatility grows, exactly as the truncated Taylor expansion predicts. Two assets with identical arithmetic mean returns and different volatilities do not deliver the same wealth, and the gap widens quadratically.</p>
+<div id="kelly-leverage" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>mu, sigma <span class="op">=</span> <span class="fl">0.08</span>, <span class="fl">0.16</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>L <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">8</span>, <span class="dv">200</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>g <span class="op">=</span> L<span class="op">*</span>mu <span class="op">-</span> (L<span class="op">**</span><span class="dv">2</span> <span class="op">*</span> sigma<span class="op">**</span><span class="dv">2</span>)<span class="op">/</span><span class="dv">2</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Growth-maximizing leverage L* = mu/sigma^2 = </span><span class="sc">{</span>mu<span class="op">/</span>sigma<span class="op">**</span><span class="dv">2</span><span class="sc">:.2f}</span><span class="ss">x"</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Leverage at which growth returns to zero  = </span><span class="sc">{</span><span class="dv">2</span><span class="op">*</span>mu<span class="op">/</span>sigma<span class="op">**</span><span class="dv">2</span><span class="sc">:.2f}</span><span class="ss">x"</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Max growth rate </span><span class="sc">{</span>g<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.2%}</span><span class="ss"> at L = </span><span class="sc">{</span>L[g.argmax()]<span class="sc">:.2f}</span><span class="ss">x"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Growth-maximizing leverage L* = mu/sigma^2 = 3.12x
+Leverage at which growth returns to zero  = 6.25x
+Max growth rate 12.50% at L = 3.14x</code></pre>
+</div>
+</div>
+<p>Two things to notice. Growth peaks at roughly 3x leverage here and hits zero at 6x — past that point, more leverage produces <em>less</em> wealth despite a higher expected return. And the peak is flat near the top but the cliff on the right is steep, which is the practical argument for running well below full Kelly: the cost of being under-levered is small and the cost of being over-levered is catastrophic. Also note that <span class="math inline">\(L^*\)</span> depends on <span class="math inline">\(\mu\)</span>, which per Q0 you cannot estimate — so full Kelly requires knowing precisely the one number you never know.</p>
+</section>
+<section id="exercise-set" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-set">6. Exercise set</h2>
+<p><strong>2.1</strong> Pull 20 years of daily data for SPY, TLT, GLD, and a high-volatility single name. For each: compute the arithmetic mean, the geometric mean, the realized drag, and <span class="math inline">\(\sigma^2/2\)</span>. Show that drag scales with <span class="math inline">\(\sigma^2\)</span> across the four.</p>
+<p><em>On getting the data.</em> WRDS, the research database this club runs on, is not covered until Track E7, and your access may still be pending. You do not need it here. Daily adjusted closes for four liquid tickers are freely available — <code>yfinance</code> (<code>pip install yfinance</code>, then <code>yf.download(["SPY","TLT","GLD"], period="20y")</code>) is the shortest path, and Stooq via <code>pandas-datareader</code> works if <code>yfinance</code> is rate-limited. Use adjusted closes, not raw closes, or dividends and splits will corrupt every number you compute. Redo this on WRDS data after E7 if you want to see how much the vendor choice moves the answer; it moves it less than you would guess for liquid ETFs and more than you would guess for the single name.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Answer — 2.1
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>You should find the four assets line up in order of volatility, and that realized drag tracks <span class="math inline">\(\sigma^2/2\)</span> closely for the ETFs and less closely for the single name.</p>
+<p>Expect roughly: GLD and TLT in the 13–17% annualized volatility range, SPY near 18–20%, and your single name anywhere from 35% to 60% depending on what you picked. Exact numbers depend on your window and vendor, so do not chase a specific figure — what you are checking is the <em>relationship</em>, that drag rises with the square of volatility rather than proportionally to it.</p>
+<p>Two things to verify in your own output:</p>
+<ol type="1">
+<li><code>arithmetic mean − geometric mean ≈ σ²/2</code> for the low-volatility assets, with the approximation degrading for the high-volatility one. That degradation is the truncated Taylor expansion from §4 showing up in real data, and it always errs in the same direction — actual drag exceeds <span class="math inline">\(\sigma^2/2\)</span>, because the dropped third-order term is negative.</li>
+<li>The single name almost certainly has a <em>higher</em> arithmetic mean and a <em>lower</em> geometric mean than SPY. That combination is the entire unit in one row of a table: it is the asset that looks best in an average and worst in a wealth path.</li>
+</ol>
+<p>If your drag comes out negative anywhere, you have mixed up log and simple returns, which is landmine L-021.</p>
+</div>
+</div>
+</div>
+<p><strong>2.2</strong> Reproduce the recovery table by hand, then plot required-gain against loss from 0% to 95%. Identify where the curve’s slope exceeds 2.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Answer — 2.2
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The recovery function is <span class="math inline">\(g(d) = d/(1-d)\)</span>. Differentiate it with the quotient rule:</p>
+<p><span class="math display">\[
+g'(d) = \frac{(1-d) + d}{(1-d)^2} = \frac{1}{(1-d)^2}
+\]</span></p>
+<p>Set that greater than 2 and solve:</p>
+<p><span class="math display">\[
+\frac{1}{(1-d)^2} &gt; 2
+\quad\Longleftrightarrow\quad
+(1-d)^2 &lt; \tfrac{1}{2}
+\quad\Longleftrightarrow\quad
+d &gt; 1 - \frac{1}{\sqrt{2}} = 0.2929
+\]</span></p>
+<p><strong>The slope passes 2 at a drawdown of about 29.3%.</strong> Past that point every additional percentage point of loss costs you more than two percentage points of required gain, and the penalty keeps accelerating — by 50% the slope is 4, and by 80% it is 25.</p>
+<p>This is the quantitative version of the claim in §3 that a 60% drawdown is not “a bit worse” than a 30% one. Thirty percent is roughly where the curve stops being approximately linear and starts being the thing that ends funds.</p>
+</div>
+</div>
+</div>
+<p><strong>2.3</strong> Take a real return series. Compute its Sharpe from daily data annualized by <span class="math inline">\(\sqrt{252}\)</span>, and separately compute it from non-overlapping annual returns. Explain any gap using the series’ autocorrelation.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Answer — 2.3
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>For a liquid ETF the two numbers should come out close — within a few tenths — and the AR(1) of daily returns should be small, typically between <span class="math inline">\(-0.10\)</span> and <span class="math inline">\(+0.05\)</span>. Close agreement is the expected result, and it is what makes the disagreement diagnostic when you meet it.</p>
+<p>The logic connecting the two, which is the actual point of the exercise:</p>
+<ul>
+<li><strong>AR(1) near zero.</strong> Days are effectively independent, the <span class="math inline">\(\sqrt{252}\)</span> rule is valid, and the two Sharpes agree. Nothing to explain.</li>
+<li><strong>AR(1) positive.</strong> Moves accumulate rather than cancel, so true annual volatility is <em>higher</em> than <span class="math inline">\(\sigma_{\text{daily}}\sqrt{252}\)</span> suggests. The daily-annualized Sharpe is therefore <strong>overstated</strong>, and the annual-return computation — which cannot be fooled, because it measures the annual variation directly — comes in lower. This is the §7 demolition in real data.</li>
+<li><strong>AR(1) negative.</strong> Moves partly reverse, true annual volatility is lower than the rule implies, and the daily-annualized Sharpe is <strong>understated</strong>. Short-horizon mean-reverting strategies often sit here, and they are penalized by the naive annualization rather than flattered by it.</li>
+</ul>
+<p>Note the sample-size problem you have just walked into: twenty years gives you twenty non-overlapping annual returns, so the annual-return Sharpe is itself estimated with enormous error. Both numbers are noisy. You are comparing two uncertain estimates, and Q3 is about exactly how uncertain.</p>
+</div>
+</div>
+</div>
+<p><strong>2.4</strong> Simulate a strategy with <span class="math inline">\(\mu = 10\%\)</span>, <span class="math inline">\(\sigma = 20\%\)</span>. Compute compounded growth across leverage 0x to 10x. Find <span class="math inline">\(L^*\)</span> empirically and compare to <span class="math inline">\(\mu/\sigma^2\)</span>. Then re-run assuming you estimated <span class="math inline">\(\mu\)</span> from only 5 years of data: draw your <span class="math inline">\(\hat\mu\)</span> from its sampling distribution, size at <span class="math inline">\(\hat\mu/\sigma^2\)</span>, and report the distribution of realized growth. This is the practical case against full Kelly and it should be uncomfortable.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Answer — 2.4
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Part one, known <span class="math inline">\(\mu\)</span>.</strong> <span class="math inline">\(L^* = \mu/\sigma^2 = 0.10/0.04 = \mathbf{2.5\times}\)</span>, growth returns to zero at <span class="math inline">\(2L^* = 5.0\times\)</span>, and the maximum growth rate is <span class="math inline">\(\mu^2/(2\sigma^2) = 0.125\)</span>, i.e.&nbsp;12.5% per year. Your empirical grid search should land on 2.5 to within the grid resolution.</p>
+<p><strong>Part two, estimated <span class="math inline">\(\mu\)</span>.</strong> The standard error of a five-year mean estimate is <span class="math inline">\(\sigma/\sqrt{5} = 0.20/\sqrt{5} \approx 0.0894\)</span> — very nearly as large as <span class="math inline">\(\mu\)</span> itself. So <span class="math inline">\(\hat\mu\)</span> is drawn from a distribution roughly <span class="math inline">\(N(0.10,\ 0.089^2)\)</span>, and sizing at <span class="math inline">\(\hat\mu/\sigma^2\)</span> inherits all of that error, amplified by the factor <span class="math inline">\(1/\sigma^2 = 25\)</span>.</p>
+<p>Simulating that, sizing at full Kelly on the estimate:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Quantity</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Growth if you knew <span class="math inline">\(\mu\)</span></td>
+<td>12.5%</td>
+</tr>
+<tr class="even">
+<td>Mean realized growth, full Kelly on 5y estimate</td>
+<td>~4.6%</td>
+</tr>
+<tr class="odd">
+<td>Median realized growth</td>
+<td>~7.9%</td>
+</tr>
+<tr class="even">
+<td>Share of draws with <strong>negative</strong> growth</td>
+<td>~13%</td>
+</tr>
+<tr class="odd">
+<td>Mean realized growth, <strong>half</strong> Kelly on same estimate</td>
+<td>~7.8%</td>
+</tr>
+<tr class="even">
+<td>Share of draws negative at half Kelly</td>
+<td>~0%</td>
+</tr>
+</tbody>
+</table>
+<p>Read the last two rows against the first two. Betting half of what the formula tells you delivers <em>higher average growth than betting all of it</em>, and eliminates the negative-growth outcomes entirely. That is not a risk-aversion preference; it is a direct consequence of the growth curve being asymmetric around its peak — overshooting costs far more than undershooting, and an unbiased estimate of <span class="math inline">\(\mu\)</span> overshoots half the time.</p>
+<p>This is the practical case against full Kelly, and it is why the standard is a quarter to a half. Note what the exercise did <em>not</em> assume: no bias, no bad estimator, no misbehavior. Just an honest five-year estimate of the one number Q0 told you that you cannot pin down.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="the-demolition" class="level2">
+<h2 class="anchored" data-anchor-id="the-demolition">7. The demolition</h2>
+<p><strong>The <span class="math inline">\(\sqrt{252}\)</span> rule inflates the Sharpe of anything smoothed.</strong></p>
+<div id="cell-demolition-q2" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">5</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>true <span class="op">=</span> rng.normal(<span class="fl">0.0004</span>, <span class="fl">0.012</span>, <span class="dv">5040</span>)          <span class="co"># 20y of honest daily returns</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Same economics, but reported prices are stale: each day is a 3-day moving average.</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="co"># This is what illiquid marks, appraisal-based NAVs, and thin quotes actually do.</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>smoothed <span class="op">=</span> np.convolve(true, np.ones(<span class="dv">3</span>)<span class="op">/</span><span class="dv">3</span>, mode<span class="op">=</span><span class="st">"same"</span>)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> sharpe(x): <span class="cf">return</span> x.mean()<span class="op">/</span>x.std()<span class="op">*</span>np.sqrt(<span class="dv">252</span>)</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Non-overlapping annual returns: immune to the smoothing artifact</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>ann_t <span class="op">=</span> (<span class="dv">1</span><span class="op">+</span>true.reshape(<span class="dv">20</span>,<span class="dv">252</span>)).prod(axis<span class="op">=</span><span class="dv">1</span>)<span class="op">-</span><span class="dv">1</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>ann_s <span class="op">=</span> (<span class="dv">1</span><span class="op">+</span>smoothed.reshape(<span class="dv">20</span>,<span class="dv">252</span>)).prod(axis<span class="op">=</span><span class="dv">1</span>)<span class="op">-</span><span class="dv">1</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>pd.DataFrame([</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>        <span class="st">"series"</span>: <span class="st">"true"</span>,</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>        <span class="st">"daily-annualized Sharpe"</span>: <span class="bu">round</span>(sharpe(true), <span class="dv">2</span>),</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>        <span class="st">"from annual returns"</span>: <span class="bu">round</span>(ann_t.mean()<span class="op">/</span>ann_t.std(), <span class="dv">2</span>),</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>        <span class="st">"AR(1)"</span>: <span class="bu">round</span>(np.corrcoef(true[:<span class="op">-</span><span class="dv">1</span>], true[<span class="dv">1</span>:])[<span class="dv">0</span>, <span class="dv">1</span>], <span class="dv">2</span>),</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>    },</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>        <span class="st">"series"</span>: <span class="st">"smoothed"</span>,</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>        <span class="st">"daily-annualized Sharpe"</span>: <span class="bu">round</span>(sharpe(smoothed), <span class="dv">2</span>),</span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>        <span class="st">"from annual returns"</span>: <span class="bu">round</span>(ann_s.mean()<span class="op">/</span>ann_s.std(), <span class="dv">2</span>),</span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>        <span class="st">"AR(1)"</span>: <span class="bu">round</span>(np.corrcoef(smoothed[:<span class="op">-</span><span class="dv">1</span>], smoothed[<span class="dv">1</span>:])[<span class="dv">0</span>, <span class="dv">1</span>], <span class="dv">2</span>),</span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>    },</span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="demolition-q2" class="cell-output cell-output-display" data-execution_count="6">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">series</th>
+<th data-quarto-table-cell-role="th">daily-annualized Sharpe</th>
+<th data-quarto-table-cell-role="th">from annual returns</th>
+<th data-quarto-table-cell-role="th">AR(1)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>true</td>
+<td>1.03</td>
+<td>1.27</td>
+<td>0.02</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>smoothed</td>
+<td>1.76</td>
+<td>1.36</td>
+<td>0.68</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>The two series describe the same underlying economics. The smoothed one reports a daily- annualized Sharpe roughly 70% higher, while the computation from non-overlapping annual returns — which the smoothing cannot fool — shows the two are close. The tell is the autocorrelation: near zero for the honest series, strongly positive for the smoothed one.</p>
+<p>This is not a hypothetical. It is the mechanism by which a great many private credit funds, real estate vehicles, and anything marked by appraisal rather than transaction report Sharpe ratios that no liquid strategy could achieve. When an asset trades every second, its price is whatever someone just paid. When it does not — a building, a private loan — somebody must instead <em>estimate</em> what it is worth to strike the fund’s NAV (net asset value, the per-share value the fund reports to investors). Those appraisals update slowly and lean on the last one, which is exactly the moving average simulated above. The returns are not smoother; the <em>prices</em> are. Whenever a Sharpe looks too good, compute the AR(1) coefficient of the returns before you compute anything else.</p>
+</section>
+<section id="landmines" class="level2">
+<h2 class="anchored" data-anchor-id="landmines">8. Landmines</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Landmine</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>L-021</td>
+<td>Adding log returns across assets, or simple returns across time. Silent, and the numbers stay plausible.</td>
+</tr>
+<tr class="even">
+<td>L-022</td>
+<td>Reporting arithmetic mean as “annual return.” Investors compound; report the geometric mean or report both and label them.</td>
+</tr>
+<tr class="odd">
+<td>L-023</td>
+<td>Annualizing by <span class="math inline">\(\sqrt{k}\)</span> without checking autocorrelation. See §7.</td>
+</tr>
+<tr class="even">
+<td>L-024</td>
+<td>Full Kelly sizing. <span class="math inline">\(L^* = \mu/\sigma^2\)</span> requires knowing <span class="math inline">\(\mu\)</span>, which Q0 established you do not. Overestimating <span class="math inline">\(\mu\)</span> by 50% at full Kelly puts you past the growth peak. Standard practice is a quarter to a half of Kelly.</td>
+</tr>
+<tr class="odd">
+<td>L-025</td>
+<td>Rebalancing assumptions hidden inside a backtest. Daily-rebalanced leverage and buy-and-hold leverage are different products with different compounding.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="interview-translation" class="level2">
+<h2 class="anchored" data-anchor-id="interview-translation">9. Interview translation</h2>
+<ul>
+<li><strong>“A stock goes up 10% then down 10%. Where are you?”</strong> Down 1%. Then the follow-up that earns the point: <em>“and the drag is roughly <span class="math inline">\(\sigma^2/2\)</span> per period, so this compounds against you at higher volatility — it’s why leveraged ETFs decay in choppy markets even when the underlying ends flat.”</em></li>
+<li><strong>“When would you prefer a lower-expected-return asset?”</strong> When its volatility is enough lower that geometric growth is higher, or when it improves portfolio-level geometric growth through correlation. This connects Q2 to Q4 and the connection is the point.</li>
+<li><strong>“How much leverage should you run?”</strong> <span class="math inline">\(\mu/\sigma^2\)</span> maximizes growth, but <span class="math inline">\(\mu\)</span> is estimated with enormous error, the growth function is asymmetric around the peak, and real constraints (margin calls, path dependency) bite before the theoretical optimum. Fractional Kelly. If you can say why the asymmetry matters, you have said more than most.</li>
+</ul>
+</section>
+<section id="club-connection" class="level2">
+<h2 class="anchored" data-anchor-id="club-connection">10. Club connection</h2>
+<ul>
+<li><code>src/hqg/perf/returns.py</code> — <code>to_log()</code>, <code>to_simple()</code>, <code>annualize()</code>, <code>geometric_mean()</code></li>
+<li><code>src/hqg/perf/tearsheet.py</code> — reports arithmetic and geometric side by side, always</li>
+<li>The library refuses to annualize a series whose AR(1) exceeds 0.15 without an explicit override flag. That guard exists because of §7.</li>
+</ul>
+</section>
+<section id="self-check" class="level2">
+<h2 class="anchored" data-anchor-id="self-check">11. Self-check</h2>
+<ol type="1">
+<li>When do you use log returns and when simple returns?</li>
+<li>Two strategies have identical arithmetic mean returns; one has twice the volatility. Which compounds to more wealth, and by roughly how much?</li>
+<li>What gain is needed to recover from a 40% drawdown?</li>
+<li>Why does volatility targeting sometimes increase returns?</li>
+<li>A private fund reports Sharpe 2.5 on monthly marks. What do you check first?</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Answers
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Log across time (they add), simple across assets (they add). Never the reverse.</li>
+<li>The lower-volatility one, by roughly <span class="math inline">\(\frac{1}{2}(\sigma_{hi}^2 - \sigma_{lo}^2)\)</span> per period. At 10% versus 20% vol that is about 1.5% per year, compounding.</li>
+<li><span class="math inline">\(0.4/0.6 = 66.7\%\)</span>.</li>
+<li>It reduces <span class="math inline">\(\sigma^2\)</span>, and geometric growth is <span class="math inline">\(\mu - \sigma^2/2\)</span>. If it does not reduce <span class="math inline">\(\mu\)</span> proportionally, growth rises.</li>
+<li>The autocorrelation of the monthly returns. Positive AR(1) implies smoothed marks and an inflated Sharpe.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="going-deeper" class="level2">
+<h2 class="anchored" data-anchor-id="going-deeper">12. Going deeper</h2>
+<ul>
+<li>Lo, A. (2002). “The Statistics of Sharpe Ratios.” <em>Financial Analysts Journal</em>, 58(4). — Both the standard error (Q3’s central result) and the autocorrelation correction.</li>
+<li>Thorp, E. (2006). “The Kelly Criterion in Blackjack, Sports Betting, and the Stock Market.” — Growth-optimal sizing from someone who used it with real money.</li>
+</ul>
+</section>
+<section id="metadata" class="level2">
+<h2 class="anchored" data-anchor-id="metadata">13. Metadata</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Owner</td>
+<td>TBD</td>
+</tr>
+<tr class="even">
+<td>Successor</td>
+<td>TBD</td>
+</tr>
+<tr class="odd">
+<td>Last reviewed</td>
+<td>2026-07-26</td>
+</tr>
+<tr class="even">
+<td>Estimated hours</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>Prerequisites</td>
+<td>Q0, E1, E2</td>
+</tr>
+</tbody>
+</table>
+
+
+<!-- -->
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
+        for (let i=0; i<cellDetails.length; i++) {
+          const details = cellDetails[i];
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Q2. The Arithmetic of Returns"</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Why volatility costs you money even when it is symmetric"</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> last-modified</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="an">params:</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co">  owner: "TBD"</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co">  successor: "TBD"</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co">  last_reviewed: "2026-07-26"</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="co">  est_hours: 3</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co">  prereqs: ["Q0", "E1", "E2"]</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1. The claim</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>You will understand that volatility is not merely a measure of discomfort but a direct</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>deduction from compounded return, and you will therefore see risk management as a</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>return-enhancing activity rather than a defensive one.</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a><span class="fu">## 2. Why this exists</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>Two errors, both common, both expensive.</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>The first is averaging returns arithmetically and reporting the result as what an investor</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>earned. Nobody earns the arithmetic mean. A fund reporting "average annual return of 12%"</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>while its investors compounded at 8% is not necessarily lying; it may simply be reporting a</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>number that does not correspond to anyone's experience.</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>The second is treating drawdown control as risk aversion — something the timid do at the</span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>expense of return. The arithmetic below shows it is not a tradeoff at all in the region</span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>that matters.</span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a><span class="fu">## 3. Concept note</span></span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a><span class="fu">### Two ways to write a return</span></span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>**Simple (arithmetic) return** over a period:</span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a>r_t = \frac{P_t - P_{t-1}}{P_{t-1}} = \frac{P_t}{P_{t-1}} - 1</span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a>**Log (continuously compounded) return:**</span>
+<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a>\ell_t = \ln\left(\frac{P_t}{P_{t-1}}\right) = \ln(1 + r_t)</span>
+<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a>Which you use is not a matter of taste; each has one property the other lacks.</span>
+<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a>**Log returns add across time.** The total log return over $T$ periods is</span>
+<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a>$\sum_t \ell_t$, because logs turn products into sums. Simple returns do not: total simple</span>
+<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a>return is $\prod_t (1 + r_t) - 1$.</span>
+<span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-52"><a href="#cb5-52" aria-hidden="true" tabindex="-1"></a>**Simple returns add across assets.** A portfolio's simple return is</span>
+<span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a>$\sum_i w_i r_i$. The log return of a portfolio is *not* the weighted average of log</span>
+<span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a>returns.</span>
+<span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a>So: **log for time aggregation, simple for cross-sectional aggregation.** Mixing them up is</span>
+<span id="cb5-57"><a href="#cb5-57" aria-hidden="true" tabindex="-1"></a>one of the most common bugs in student backtests, and it is silent — the numbers stay</span>
+<span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a>plausible, they are just wrong. For small returns the two are close, since</span>
+<span id="cb5-59"><a href="#cb5-59" aria-hidden="true" tabindex="-1"></a>$\ln(1+r) \approx r - r^2/2$, which is why the bug survives casual inspection and shows up</span>
+<span id="cb5-60"><a href="#cb5-60" aria-hidden="true" tabindex="-1"></a>only when volatility is high.</span>
+<span id="cb5-61"><a href="#cb5-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-62"><a href="#cb5-62" aria-hidden="true" tabindex="-1"></a><span class="fu">### Volatility drag</span></span>
+<span id="cb5-63"><a href="#cb5-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-64"><a href="#cb5-64" aria-hidden="true" tabindex="-1"></a>Here is the central fact of this unit. Take a strategy that returns +50% and then −50%. The</span>
+<span id="cb5-65"><a href="#cb5-65" aria-hidden="true" tabindex="-1"></a>arithmetic mean is zero. You have 75% of your money.</span>
+<span id="cb5-66"><a href="#cb5-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-67"><a href="#cb5-67" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb5-68"><a href="#cb5-68" aria-hidden="true" tabindex="-1"></a>(1 + 0.50)(1 - 0.50) = 1.5 \times 0.5 = 0.75</span>
+<span id="cb5-69"><a href="#cb5-69" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb5-70"><a href="#cb5-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-71"><a href="#cb5-71" aria-hidden="true" tabindex="-1"></a>Nothing exotic happened. The 50% loss applied to a larger base than the 50% gain did. This</span>
+<span id="cb5-72"><a href="#cb5-72" aria-hidden="true" tabindex="-1"></a>is not a special case; it is the general behavior of multiplicative processes. **Symmetric</span>
+<span id="cb5-73"><a href="#cb5-73" aria-hidden="true" tabindex="-1"></a>percentage moves are not symmetric in wealth.**</span>
+<span id="cb5-74"><a href="#cb5-74" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-75"><a href="#cb5-75" aria-hidden="true" tabindex="-1"></a>The general relationship, derived in §4:</span>
+<span id="cb5-76"><a href="#cb5-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-77"><a href="#cb5-77" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb5-78"><a href="#cb5-78" aria-hidden="true" tabindex="-1"></a>g \approx \mu - \frac{\sigma^2}{2}</span>
+<span id="cb5-79"><a href="#cb5-79" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb5-80"><a href="#cb5-80" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-81"><a href="#cb5-81" aria-hidden="true" tabindex="-1"></a>where $g$ is the compounded (geometric) growth rate, $\mu$ the arithmetic mean return, and</span>
+<span id="cb5-82"><a href="#cb5-82" aria-hidden="true" tabindex="-1"></a>$\sigma$ the volatility. The term $\sigma^2/2$ is **volatility drag**, and it is a genuine</span>
+<span id="cb5-83"><a href="#cb5-83" aria-hidden="true" tabindex="-1"></a>subtraction from your wealth, not a psychological effect.</span>
+<span id="cb5-84"><a href="#cb5-84" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-85"><a href="#cb5-85" aria-hidden="true" tabindex="-1"></a>Note what this means for leverage. **Leverage** means controlling a position larger than your</span>
+<span id="cb5-86"><a href="#cb5-86" aria-hidden="true" tabindex="-1"></a>own capital by borrowing the difference — put up \$100, borrow another \$100, hold \$200 of</span>
+<span id="cb5-87"><a href="#cb5-87" aria-hidden="true" tabindex="-1"></a>the asset, and every move in it hits your \$100 twice as hard. Leverage $L$ is the multiple:</span>
+<span id="cb5-88"><a href="#cb5-88" aria-hidden="true" tabindex="-1"></a>$L = 1$ is unlevered, $L = 3$ means three dollars of exposure per dollar you own.</span>
+<span id="cb5-89"><a href="#cb5-89" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-90"><a href="#cb5-90" aria-hidden="true" tabindex="-1"></a>Here is why that is more dangerous than it looks. Leverage scales $\mu$ linearly — triple the</span>
+<span id="cb5-91"><a href="#cb5-91" aria-hidden="true" tabindex="-1"></a>position, triple the expected return — but volatility scales linearly too, so *variance*,</span>
+<span id="cb5-92"><a href="#cb5-92" aria-hidden="true" tabindex="-1"></a>which is volatility squared, scales quadratically. Substituting $L\mu$ and $L^2\sigma^2$ into</span>
+<span id="cb5-93"><a href="#cb5-93" aria-hidden="true" tabindex="-1"></a>the growth formula above:</span>
+<span id="cb5-94"><a href="#cb5-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-95"><a href="#cb5-95" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb5-96"><a href="#cb5-96" aria-hidden="true" tabindex="-1"></a>g(L) \approx L\mu - \frac{L^2\sigma^2}{2}</span>
+<span id="cb5-97"><a href="#cb5-97" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb5-98"><a href="#cb5-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-99"><a href="#cb5-99" aria-hidden="true" tabindex="-1"></a>The gain term grows like $L$ and the drag term grows like $L^2$. A quadratic always</span>
+<span id="cb5-100"><a href="#cb5-100" aria-hidden="true" tabindex="-1"></a>eventually outruns a linear one, so growth rises with leverage, peaks, and then falls — and</span>
+<span id="cb5-101"><a href="#cb5-101" aria-hidden="true" tabindex="-1"></a>past a certain point, more leverage delivers *less* compounded wealth despite a higher</span>
+<span id="cb5-102"><a href="#cb5-102" aria-hidden="true" tabindex="-1"></a>expected return. Differentiating and setting to zero gives the growth-maximizing leverage</span>
+<span id="cb5-103"><a href="#cb5-103" aria-hidden="true" tabindex="-1"></a>$L^* = \mu/\sigma^2$. This is the **Kelly criterion** — the bet size that maximizes long-run</span>
+<span id="cb5-104"><a href="#cb5-104" aria-hidden="true" tabindex="-1"></a>growth rather than next-period expected return — in its continuous form, and it is the reason</span>
+<span id="cb5-105"><a href="#cb5-105" aria-hidden="true" tabindex="-1"></a>"more leverage means more return" is false beyond a computable point.</span>
+<span id="cb5-106"><a href="#cb5-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-107"><a href="#cb5-107" aria-hidden="true" tabindex="-1"></a><span class="fu">### Why the asymmetry of losses matters</span></span>
+<span id="cb5-108"><a href="#cb5-108" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-109"><a href="#cb5-109" aria-hidden="true" tabindex="-1"></a>To recover from a loss of $d$ you need a gain of $d/(1-d)$:</span>
+<span id="cb5-110"><a href="#cb5-110" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-111"><a href="#cb5-111" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Loss <span class="pp">|</span> Gain needed to recover <span class="pp">|</span></span>
+<span id="cb5-112"><a href="#cb5-112" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|</span></span>
+<span id="cb5-113"><a href="#cb5-113" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 10% <span class="pp">|</span> 11.1% <span class="pp">|</span></span>
+<span id="cb5-114"><a href="#cb5-114" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 20% <span class="pp">|</span> 25% <span class="pp">|</span></span>
+<span id="cb5-115"><a href="#cb5-115" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 33% <span class="pp">|</span> 50% <span class="pp">|</span></span>
+<span id="cb5-116"><a href="#cb5-116" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 50% <span class="pp">|</span> 100% <span class="pp">|</span></span>
+<span id="cb5-117"><a href="#cb5-117" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 80% <span class="pp">|</span> 400% <span class="pp">|</span></span>
+<span id="cb5-118"><a href="#cb5-118" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> 90% <span class="pp">|</span> 900% <span class="pp">|</span></span>
+<span id="cb5-119"><a href="#cb5-119" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-120"><a href="#cb5-120" aria-hidden="true" tabindex="-1"></a>The relationship is convex and it accelerates viciously past about 30%. This is why a</span>
+<span id="cb5-121"><a href="#cb5-121" aria-hidden="true" tabindex="-1"></a>strategy with a 60% maximum drawdown is not "a bit worse" than one with a 30% maximum</span>
+<span id="cb5-122"><a href="#cb5-122" aria-hidden="true" tabindex="-1"></a>drawdown at the same average return. It is in a different business.</span>
+<span id="cb5-123"><a href="#cb5-123" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-124"><a href="#cb5-124" aria-hidden="true" tabindex="-1"></a>It is also why volatility targeting — scaling positions to hold portfolio volatility</span>
+<span id="cb5-125"><a href="#cb5-125" aria-hidden="true" tabindex="-1"></a>roughly constant — frequently *raises* compounded returns rather than lowering them. It is</span>
+<span id="cb5-126"><a href="#cb5-126" aria-hidden="true" tabindex="-1"></a>not a hedge against fear. It is a direct attack on the $\sigma^2/2$ term. Q12 develops this.</span>
+<span id="cb5-127"><a href="#cb5-127" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-128"><a href="#cb5-128" aria-hidden="true" tabindex="-1"></a><span class="fu">### Annualization and where it breaks</span></span>
+<span id="cb5-129"><a href="#cb5-129" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-130"><a href="#cb5-130" aria-hidden="true" tabindex="-1"></a>To annualize from a higher frequency:</span>
+<span id="cb5-131"><a href="#cb5-131" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-132"><a href="#cb5-132" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb5-133"><a href="#cb5-133" aria-hidden="true" tabindex="-1"></a>\mu_{\text{ann}} = \mu_{\text{period}} \times k, \qquad</span>
+<span id="cb5-134"><a href="#cb5-134" aria-hidden="true" tabindex="-1"></a>\sigma_{\text{ann}} = \sigma_{\text{period}} \times \sqrt{k}</span>
+<span id="cb5-135"><a href="#cb5-135" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb5-136"><a href="#cb5-136" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-137"><a href="#cb5-137" aria-hidden="true" tabindex="-1"></a>with $k$ periods per year (252 trading days, 52 weeks, 12 months). Mean scales linearly,</span>
+<span id="cb5-138"><a href="#cb5-138" aria-hidden="true" tabindex="-1"></a>volatility with the square root.</span>
+<span id="cb5-139"><a href="#cb5-139" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-140"><a href="#cb5-140" aria-hidden="true" tabindex="-1"></a>That difference in scaling is worth a moment, because it drives the next result. The</span>
+<span id="cb5-141"><a href="#cb5-141" aria-hidden="true" tabindex="-1"></a>**Sharpe ratio** is the standard way to score a strategy — how much return you earned per</span>
+<span id="cb5-142"><a href="#cb5-142" aria-hidden="true" tabindex="-1"></a>unit of risk you took:</span>
+<span id="cb5-143"><a href="#cb5-143" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-144"><a href="#cb5-144" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb5-145"><a href="#cb5-145" aria-hidden="true" tabindex="-1"></a>S = \frac{\mathbb{E}<span class="co">[</span><span class="ot">r</span><span class="co">]</span> - r_f}{\sigma_r}</span>
+<span id="cb5-146"><a href="#cb5-146" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb5-147"><a href="#cb5-147" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-148"><a href="#cb5-148" aria-hidden="true" tabindex="-1"></a>Excess return over the risk-free rate $r_f$ (what you could have earned holding Treasury</span>
+<span id="cb5-149"><a href="#cb5-149" aria-hidden="true" tabindex="-1"></a>bills, doing nothing), divided by volatility. Two strategies both returning 10% are not</span>
+<span id="cb5-150"><a href="#cb5-150" aria-hidden="true" tabindex="-1"></a>equally good if one did it at 5% volatility and the other at 30%; the ratio is what makes</span>
+<span id="cb5-151"><a href="#cb5-151" aria-hidden="true" tabindex="-1"></a>them comparable. Q3 takes this apart properly — what it assumes, what it hides, and how</span>
+<span id="cb5-152"><a href="#cb5-152" aria-hidden="true" tabindex="-1"></a>badly it is estimated. For now you need only the arithmetic: the numerator scales with $k$</span>
+<span id="cb5-153"><a href="#cb5-153" aria-hidden="true" tabindex="-1"></a>and the denominator with $\sqrt{k}$, so the ratio itself scales as $k/\sqrt{k} = \sqrt{k}$.</span>
+<span id="cb5-154"><a href="#cb5-154" aria-hidden="true" tabindex="-1"></a>An annualized Sharpe is a daily Sharpe multiplied by $\sqrt{252}$, which is why a tiny daily</span>
+<span id="cb5-155"><a href="#cb5-155" aria-hidden="true" tabindex="-1"></a>edge annualizes into a respectable-looking number.</span>
+<span id="cb5-156"><a href="#cb5-156" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-157"><a href="#cb5-157" aria-hidden="true" tabindex="-1"></a>The $\sqrt{k}$ rule assumes returns are **serially uncorrelated** — that today's return tells</span>
+<span id="cb5-158"><a href="#cb5-158" aria-hidden="true" tabindex="-1"></a>you nothing about tomorrow's. That assumption is doing real work, so it needs a name and a</span>
+<span id="cb5-159"><a href="#cb5-159" aria-hidden="true" tabindex="-1"></a>measurement.</span>
+<span id="cb5-160"><a href="#cb5-160" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-161"><a href="#cb5-161" aria-hidden="true" tabindex="-1"></a>**Autocorrelation** is the correlation of a series with a lagged copy of itself. Line up the</span>
+<span id="cb5-162"><a href="#cb5-162" aria-hidden="true" tabindex="-1"></a>return series next to the same series shifted forward one day, and correlate the two columns:</span>
+<span id="cb5-163"><a href="#cb5-163" aria-hidden="true" tabindex="-1"></a>that number is the first-order autocorrelation, written **AR(1)**. If it is near zero, days</span>
+<span id="cb5-164"><a href="#cb5-164" aria-hidden="true" tabindex="-1"></a>are effectively independent draws and the $\sqrt{k}$ rule holds. If it is positive, up days</span>
+<span id="cb5-165"><a href="#cb5-165" aria-hidden="true" tabindex="-1"></a>tend to follow up days and down days follow down days, so the series trends and moves</span>
+<span id="cb5-166"><a href="#cb5-166" aria-hidden="true" tabindex="-1"></a>accumulate instead of cancelling. If it is negative, moves tend to reverse.</span>
+<span id="cb5-167"><a href="#cb5-167" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-168"><a href="#cb5-168" aria-hidden="true" tabindex="-1"></a>One line of code, and you will compute it constantly: <span class="in">`np.corrcoef(r[:-1], r[1:])[0,1]`</span>.</span>
+<span id="cb5-169"><a href="#cb5-169" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-170"><a href="#cb5-170" aria-hidden="true" tabindex="-1"></a>When returns are not serially uncorrelated, the $\sqrt{k}$ rule is wrong, and the direction</span>
+<span id="cb5-171"><a href="#cb5-171" aria-hidden="true" tabindex="-1"></a>of the error matters:</span>
+<span id="cb5-172"><a href="#cb5-172" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-173"><a href="#cb5-173" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Positive autocorrelation** (trending) means the $\sqrt{k}$ rule *understates* true</span>
+<span id="cb5-174"><a href="#cb5-174" aria-hidden="true" tabindex="-1"></a>  annual volatility. Your risk is worse than reported.</span>
+<span id="cb5-175"><a href="#cb5-175" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Negative autocorrelation** (mean-reverting) means it *overstates* volatility.</span>
+<span id="cb5-176"><a href="#cb5-176" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-177"><a href="#cb5-177" aria-hidden="true" tabindex="-1"></a>The first case is where people get hurt. Any strategy holding illiquid or stale-priced</span>
+<span id="cb5-178"><a href="#cb5-178" aria-hidden="true" tabindex="-1"></a>assets shows artificially smooth returns because the prices themselves are smoothed. Its</span>
+<span id="cb5-179"><a href="#cb5-179" aria-hidden="true" tabindex="-1"></a>reported Sharpe is inflated, sometimes dramatically. Getzmann, Ingersoll, Spiegel and</span>
+<span id="cb5-180"><a href="#cb5-180" aria-hidden="true" tabindex="-1"></a>Welch's manipulation-proof performance measure and Lo's autocorrelation-adjusted Sharpe both</span>
+<span id="cb5-181"><a href="#cb5-181" aria-hidden="true" tabindex="-1"></a>exist to address this. **Whenever you see a suspiciously high Sharpe on anything</span>
+<span id="cb5-182"><a href="#cb5-182" aria-hidden="true" tabindex="-1"></a>illiquid, check the autocorrelation of the returns first.**</span>
+<span id="cb5-183"><a href="#cb5-183" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-184"><a href="#cb5-184" aria-hidden="true" tabindex="-1"></a><span class="fu">## 4. The math, derived slowly</span></span>
+<span id="cb5-185"><a href="#cb5-185" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-186"><a href="#cb5-186" aria-hidden="true" tabindex="-1"></a>**Deriving $g \approx \mu - \sigma^2/2$.**</span>
+<span id="cb5-187"><a href="#cb5-187" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-188"><a href="#cb5-188" aria-hidden="true" tabindex="-1"></a>Wealth after $T$ periods with simple returns $r_t$:</span>
+<span id="cb5-189"><a href="#cb5-189" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb5-190"><a href="#cb5-190" aria-hidden="true" tabindex="-1"></a>W_T = W_0 \prod_{t=1}^{T}(1 + r_t)</span>
+<span id="cb5-191"><a href="#cb5-191" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb5-192"><a href="#cb5-192" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-193"><a href="#cb5-193" aria-hidden="true" tabindex="-1"></a>The geometric growth rate per period $g$ is defined by $W_T = W_0(1+g)^T$. Take logs:</span>
+<span id="cb5-194"><a href="#cb5-194" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb5-195"><a href="#cb5-195" aria-hidden="true" tabindex="-1"></a>T\ln(1+g) = \sum_{t=1}^{T} \ln(1 + r_t)</span>
+<span id="cb5-196"><a href="#cb5-196" aria-hidden="true" tabindex="-1"></a>\quad\Longrightarrow\quad</span>
+<span id="cb5-197"><a href="#cb5-197" aria-hidden="true" tabindex="-1"></a>\ln(1+g) = \frac{1}{T}\sum_{t=1}^T \ln(1+r_t) = \overline{\ell}</span>
+<span id="cb5-198"><a href="#cb5-198" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb5-199"><a href="#cb5-199" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-200"><a href="#cb5-200" aria-hidden="true" tabindex="-1"></a>So the compounded growth rate is governed by the *mean log return*, not the mean simple</span>
+<span id="cb5-201"><a href="#cb5-201" aria-hidden="true" tabindex="-1"></a>return. Now expand $\ln(1+r)$ in a Taylor series about $r = 0$:</span>
+<span id="cb5-202"><a href="#cb5-202" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb5-203"><a href="#cb5-203" aria-hidden="true" tabindex="-1"></a>\ln(1+r) = r - \frac{r^2}{2} + \frac{r^3}{3} - \cdots</span>
+<span id="cb5-204"><a href="#cb5-204" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb5-205"><a href="#cb5-205" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-206"><a href="#cb5-206" aria-hidden="true" tabindex="-1"></a>Take expectations, dropping third-order and higher terms:</span>
+<span id="cb5-207"><a href="#cb5-207" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb5-208"><a href="#cb5-208" aria-hidden="true" tabindex="-1"></a>\mathbb{E}<span class="co">[</span><span class="ot">\ln(1+r)</span><span class="co">]</span> \approx \mathbb{E}<span class="co">[</span><span class="ot">r</span><span class="co">]</span> - \frac{1}{2}\mathbb{E}<span class="co">[</span><span class="ot">r^2</span><span class="co">]</span></span>
+<span id="cb5-209"><a href="#cb5-209" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb5-210"><a href="#cb5-210" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-211"><a href="#cb5-211" aria-hidden="true" tabindex="-1"></a>And since $\mathbb{E}<span class="co">[</span><span class="ot">r^2</span><span class="co">]</span> = \text{Var}(r) + (\mathbb{E}<span class="co">[</span><span class="ot">r</span><span class="co">]</span>)^2 = \sigma^2 + \mu^2$, with</span>
+<span id="cb5-212"><a href="#cb5-212" aria-hidden="true" tabindex="-1"></a>$\mu^2$ negligible for small $\mu$:</span>
+<span id="cb5-213"><a href="#cb5-213" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb5-214"><a href="#cb5-214" aria-hidden="true" tabindex="-1"></a>\boxed{\;g \approx \mu - \frac{\sigma^2}{2}\;}</span>
+<span id="cb5-215"><a href="#cb5-215" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb5-216"><a href="#cb5-216" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-217"><a href="#cb5-217" aria-hidden="true" tabindex="-1"></a>Every symbol: $\mu$ is the arithmetic mean of simple returns, $\sigma^2$ their variance, $g$</span>
+<span id="cb5-218"><a href="#cb5-218" aria-hidden="true" tabindex="-1"></a>the realized compounded growth rate.</span>
+<span id="cb5-219"><a href="#cb5-219" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-220"><a href="#cb5-220" aria-hidden="true" tabindex="-1"></a>**Sanity check on the +50%/−50% case.** $\mu = 0$. The two outcomes are $\pm 0.5$, so</span>
+<span id="cb5-221"><a href="#cb5-221" aria-hidden="true" tabindex="-1"></a>$\sigma^2 = 0.25$ and the drag is $0.125$. Predicted $g \approx -0.125$ per period, so over</span>
+<span id="cb5-222"><a href="#cb5-222" aria-hidden="true" tabindex="-1"></a>two periods $e^{-0.25} = 0.779$. The true answer is $0.75$. The approximation is imperfect</span>
+<span id="cb5-223"><a href="#cb5-223" aria-hidden="true" tabindex="-1"></a>here because a 50% move is far too large for a second-order Taylor expansion — which is</span>
+<span id="cb5-224"><a href="#cb5-224" aria-hidden="true" tabindex="-1"></a>itself worth knowing. The formula is excellent for daily and monthly returns and degrades as</span>
+<span id="cb5-225"><a href="#cb5-225" aria-hidden="true" tabindex="-1"></a>moves get large.</span>
+<span id="cb5-226"><a href="#cb5-226" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-227"><a href="#cb5-227" aria-hidden="true" tabindex="-1"></a><span class="fu">## 5. Worked example</span></span>
+<span id="cb5-228"><a href="#cb5-228" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-231"><a href="#cb5-231" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb5-232"><a href="#cb5-232" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: vol-drag</span></span>
+<span id="cb5-233"><a href="#cb5-233" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb5-234"><a href="#cb5-234" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb5-235"><a href="#cb5-235" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">3</span>)</span>
+<span id="cb5-236"><a href="#cb5-236" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-237"><a href="#cb5-237" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
+<span id="cb5-238"><a href="#cb5-238" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> sigma <span class="kw">in</span> [<span class="fl">0.05</span>, <span class="fl">0.10</span>, <span class="fl">0.20</span>, <span class="fl">0.40</span>, <span class="fl">0.60</span>]:</span>
+<span id="cb5-239"><a href="#cb5-239" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 20,000 years of monthly returns, same arithmetic mean, different vol</span></span>
+<span id="cb5-240"><a href="#cb5-240" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> rng.normal(<span class="fl">0.08</span><span class="op">/</span><span class="dv">12</span>, sigma<span class="op">/</span>np.sqrt(<span class="dv">12</span>), size<span class="op">=</span>(<span class="dv">20_000</span>, <span class="dv">12</span>))</span>
+<span id="cb5-241"><a href="#cb5-241" aria-hidden="true" tabindex="-1"></a>    ann <span class="op">=</span> (<span class="dv">1</span> <span class="op">+</span> r).prod(axis<span class="op">=</span><span class="dv">1</span>) <span class="op">-</span> <span class="dv">1</span></span>
+<span id="cb5-242"><a href="#cb5-242" aria-hidden="true" tabindex="-1"></a>    arith, geo <span class="op">=</span> ann.mean(), np.expm1(np.log1p(ann).mean())</span>
+<span id="cb5-243"><a href="#cb5-243" aria-hidden="true" tabindex="-1"></a>    rows.append({</span>
+<span id="cb5-244"><a href="#cb5-244" aria-hidden="true" tabindex="-1"></a>        <span class="st">"vol"</span>: <span class="ss">f"</span><span class="sc">{</span>sigma<span class="sc">:.0%}</span><span class="ss">"</span>,</span>
+<span id="cb5-245"><a href="#cb5-245" aria-hidden="true" tabindex="-1"></a>        <span class="st">"arith mean"</span>: <span class="ss">f"</span><span class="sc">{</span>arith<span class="sc">:.2%}</span><span class="ss">"</span>,</span>
+<span id="cb5-246"><a href="#cb5-246" aria-hidden="true" tabindex="-1"></a>        <span class="st">"geo mean"</span>: <span class="ss">f"</span><span class="sc">{</span>geo<span class="sc">:.2%}</span><span class="ss">"</span>,</span>
+<span id="cb5-247"><a href="#cb5-247" aria-hidden="true" tabindex="-1"></a>        <span class="st">"drag"</span>: <span class="ss">f"</span><span class="sc">{</span>arith<span class="op">-</span>geo<span class="sc">:.2%}</span><span class="ss">"</span>,</span>
+<span id="cb5-248"><a href="#cb5-248" aria-hidden="true" tabindex="-1"></a>        <span class="st">"σ²/2"</span>: <span class="ss">f"</span><span class="sc">{</span>sigma<span class="op">**</span><span class="dv">2</span><span class="op">/</span><span class="dv">2</span><span class="sc">:.2%}</span><span class="ss">"</span>,</span>
+<span id="cb5-249"><a href="#cb5-249" aria-hidden="true" tabindex="-1"></a>    })</span>
+<span id="cb5-250"><a href="#cb5-250" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(rows)</span>
+<span id="cb5-251"><a href="#cb5-251" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-252"><a href="#cb5-252" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-253"><a href="#cb5-253" aria-hidden="true" tabindex="-1"></a>The measured drag tracks $\sigma^2/2$ closely at low volatility and diverges upward as</span>
+<span id="cb5-254"><a href="#cb5-254" aria-hidden="true" tabindex="-1"></a>volatility grows, exactly as the truncated Taylor expansion predicts. Two assets with</span>
+<span id="cb5-255"><a href="#cb5-255" aria-hidden="true" tabindex="-1"></a>identical arithmetic mean returns and different volatilities do not deliver the same wealth,</span>
+<span id="cb5-256"><a href="#cb5-256" aria-hidden="true" tabindex="-1"></a>and the gap widens quadratically.</span>
+<span id="cb5-257"><a href="#cb5-257" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-260"><a href="#cb5-260" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb5-261"><a href="#cb5-261" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: kelly-leverage</span></span>
+<span id="cb5-262"><a href="#cb5-262" aria-hidden="true" tabindex="-1"></a>mu, sigma <span class="op">=</span> <span class="fl">0.08</span>, <span class="fl">0.16</span></span>
+<span id="cb5-263"><a href="#cb5-263" aria-hidden="true" tabindex="-1"></a>L <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">8</span>, <span class="dv">200</span>)</span>
+<span id="cb5-264"><a href="#cb5-264" aria-hidden="true" tabindex="-1"></a>g <span class="op">=</span> L<span class="op">*</span>mu <span class="op">-</span> (L<span class="op">**</span><span class="dv">2</span> <span class="op">*</span> sigma<span class="op">**</span><span class="dv">2</span>)<span class="op">/</span><span class="dv">2</span></span>
+<span id="cb5-265"><a href="#cb5-265" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Growth-maximizing leverage L* = mu/sigma^2 = </span><span class="sc">{</span>mu<span class="op">/</span>sigma<span class="op">**</span><span class="dv">2</span><span class="sc">:.2f}</span><span class="ss">x"</span>)</span>
+<span id="cb5-266"><a href="#cb5-266" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Leverage at which growth returns to zero  = </span><span class="sc">{</span><span class="dv">2</span><span class="op">*</span>mu<span class="op">/</span>sigma<span class="op">**</span><span class="dv">2</span><span class="sc">:.2f}</span><span class="ss">x"</span>)</span>
+<span id="cb5-267"><a href="#cb5-267" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Max growth rate </span><span class="sc">{</span>g<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.2%}</span><span class="ss"> at L = </span><span class="sc">{</span>L[g.argmax()]<span class="sc">:.2f}</span><span class="ss">x"</span>)</span>
+<span id="cb5-268"><a href="#cb5-268" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-269"><a href="#cb5-269" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-270"><a href="#cb5-270" aria-hidden="true" tabindex="-1"></a>Two things to notice. Growth peaks at roughly 3x leverage here and hits zero at 6x — past</span>
+<span id="cb5-271"><a href="#cb5-271" aria-hidden="true" tabindex="-1"></a>that point, more leverage produces *less* wealth despite a higher expected return. And the</span>
+<span id="cb5-272"><a href="#cb5-272" aria-hidden="true" tabindex="-1"></a>peak is flat near the top but the cliff on the right is steep, which is the practical</span>
+<span id="cb5-273"><a href="#cb5-273" aria-hidden="true" tabindex="-1"></a>argument for running well below full Kelly: the cost of being under-levered is small and</span>
+<span id="cb5-274"><a href="#cb5-274" aria-hidden="true" tabindex="-1"></a>the cost of being over-levered is catastrophic. Also note that $L^*$ depends on $\mu$, which</span>
+<span id="cb5-275"><a href="#cb5-275" aria-hidden="true" tabindex="-1"></a>per Q0 you cannot estimate — so full Kelly requires knowing precisely the one number you</span>
+<span id="cb5-276"><a href="#cb5-276" aria-hidden="true" tabindex="-1"></a>never know.</span>
+<span id="cb5-277"><a href="#cb5-277" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-278"><a href="#cb5-278" aria-hidden="true" tabindex="-1"></a><span class="fu">## 6. Exercise set</span></span>
+<span id="cb5-279"><a href="#cb5-279" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-280"><a href="#cb5-280" aria-hidden="true" tabindex="-1"></a>**2.1** Pull 20 years of daily data for SPY, TLT, GLD, and a high-volatility single name.</span>
+<span id="cb5-281"><a href="#cb5-281" aria-hidden="true" tabindex="-1"></a>For each: compute the arithmetic mean, the geometric mean, the realized drag, and $\sigma^2/2$.</span>
+<span id="cb5-282"><a href="#cb5-282" aria-hidden="true" tabindex="-1"></a>Show that drag scales with $\sigma^2$ across the four.</span>
+<span id="cb5-283"><a href="#cb5-283" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-284"><a href="#cb5-284" aria-hidden="true" tabindex="-1"></a>*On getting the data.* WRDS, the research database this club runs on, is not covered until</span>
+<span id="cb5-285"><a href="#cb5-285" aria-hidden="true" tabindex="-1"></a>Track E7, and your access may still be pending. You do not need it here. Daily adjusted</span>
+<span id="cb5-286"><a href="#cb5-286" aria-hidden="true" tabindex="-1"></a>closes for four liquid tickers are freely available — <span class="in">`yfinance`</span> (<span class="in">`pip install yfinance`</span>,</span>
+<span id="cb5-287"><a href="#cb5-287" aria-hidden="true" tabindex="-1"></a>then <span class="in">`yf.download(["SPY","TLT","GLD"], period="20y")`</span>) is the shortest path, and Stooq via</span>
+<span id="cb5-288"><a href="#cb5-288" aria-hidden="true" tabindex="-1"></a><span class="in">`pandas-datareader`</span> works if <span class="in">`yfinance`</span> is rate-limited. Use adjusted closes, not raw</span>
+<span id="cb5-289"><a href="#cb5-289" aria-hidden="true" tabindex="-1"></a>closes, or dividends and splits will corrupt every number you compute. Redo this on WRDS</span>
+<span id="cb5-290"><a href="#cb5-290" aria-hidden="true" tabindex="-1"></a>data after E7 if you want to see how much the vendor choice moves the answer; it moves it</span>
+<span id="cb5-291"><a href="#cb5-291" aria-hidden="true" tabindex="-1"></a>less than you would guess for liquid ETFs and more than you would guess for the single name.</span>
+<span id="cb5-292"><a href="#cb5-292" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-293"><a href="#cb5-293" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true"}</span>
+<span id="cb5-294"><a href="#cb5-294" aria-hidden="true" tabindex="-1"></a><span class="fu">## Answer — 2.1</span></span>
+<span id="cb5-295"><a href="#cb5-295" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-296"><a href="#cb5-296" aria-hidden="true" tabindex="-1"></a>You should find the four assets line up in order of volatility, and that realized drag</span>
+<span id="cb5-297"><a href="#cb5-297" aria-hidden="true" tabindex="-1"></a>tracks $\sigma^2/2$ closely for the ETFs and less closely for the single name.</span>
+<span id="cb5-298"><a href="#cb5-298" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-299"><a href="#cb5-299" aria-hidden="true" tabindex="-1"></a>Expect roughly: GLD and TLT in the 13–17% annualized volatility range, SPY near 18–20%, and</span>
+<span id="cb5-300"><a href="#cb5-300" aria-hidden="true" tabindex="-1"></a>your single name anywhere from 35% to 60% depending on what you picked. Exact numbers depend</span>
+<span id="cb5-301"><a href="#cb5-301" aria-hidden="true" tabindex="-1"></a>on your window and vendor, so do not chase a specific figure — what you are checking is the</span>
+<span id="cb5-302"><a href="#cb5-302" aria-hidden="true" tabindex="-1"></a>*relationship*, that drag rises with the square of volatility rather than proportionally to</span>
+<span id="cb5-303"><a href="#cb5-303" aria-hidden="true" tabindex="-1"></a>it.</span>
+<span id="cb5-304"><a href="#cb5-304" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-305"><a href="#cb5-305" aria-hidden="true" tabindex="-1"></a>Two things to verify in your own output:</span>
+<span id="cb5-306"><a href="#cb5-306" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-307"><a href="#cb5-307" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span><span class="in">`arithmetic mean − geometric mean ≈ σ²/2`</span> for the low-volatility assets, with the</span>
+<span id="cb5-308"><a href="#cb5-308" aria-hidden="true" tabindex="-1"></a>   approximation degrading for the high-volatility one. That degradation is the truncated</span>
+<span id="cb5-309"><a href="#cb5-309" aria-hidden="true" tabindex="-1"></a>   Taylor expansion from §4 showing up in real data, and it always errs in the same</span>
+<span id="cb5-310"><a href="#cb5-310" aria-hidden="true" tabindex="-1"></a>   direction — actual drag exceeds $\sigma^2/2$, because the dropped third-order term is</span>
+<span id="cb5-311"><a href="#cb5-311" aria-hidden="true" tabindex="-1"></a>   negative.</span>
+<span id="cb5-312"><a href="#cb5-312" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>The single name almost certainly has a *higher* arithmetic mean and a *lower* geometric</span>
+<span id="cb5-313"><a href="#cb5-313" aria-hidden="true" tabindex="-1"></a>   mean than SPY. That combination is the entire unit in one row of a table: it is the asset</span>
+<span id="cb5-314"><a href="#cb5-314" aria-hidden="true" tabindex="-1"></a>   that looks best in an average and worst in a wealth path.</span>
+<span id="cb5-315"><a href="#cb5-315" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-316"><a href="#cb5-316" aria-hidden="true" tabindex="-1"></a>If your drag comes out negative anywhere, you have mixed up log and simple returns, which is</span>
+<span id="cb5-317"><a href="#cb5-317" aria-hidden="true" tabindex="-1"></a>landmine L-021.</span>
+<span id="cb5-318"><a href="#cb5-318" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-319"><a href="#cb5-319" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-320"><a href="#cb5-320" aria-hidden="true" tabindex="-1"></a>**2.2** Reproduce the recovery table by hand, then plot required-gain against loss from 0%</span>
+<span id="cb5-321"><a href="#cb5-321" aria-hidden="true" tabindex="-1"></a>to 95%. Identify where the curve's slope exceeds 2.</span>
+<span id="cb5-322"><a href="#cb5-322" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-323"><a href="#cb5-323" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true"}</span>
+<span id="cb5-324"><a href="#cb5-324" aria-hidden="true" tabindex="-1"></a><span class="fu">## Answer — 2.2</span></span>
+<span id="cb5-325"><a href="#cb5-325" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-326"><a href="#cb5-326" aria-hidden="true" tabindex="-1"></a>The recovery function is $g(d) = d/(1-d)$. Differentiate it with the quotient rule:</span>
+<span id="cb5-327"><a href="#cb5-327" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-328"><a href="#cb5-328" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb5-329"><a href="#cb5-329" aria-hidden="true" tabindex="-1"></a>g'(d) = \frac{(1-d) + d}{(1-d)^2} = \frac{1}{(1-d)^2}</span>
+<span id="cb5-330"><a href="#cb5-330" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb5-331"><a href="#cb5-331" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-332"><a href="#cb5-332" aria-hidden="true" tabindex="-1"></a>Set that greater than 2 and solve:</span>
+<span id="cb5-333"><a href="#cb5-333" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-334"><a href="#cb5-334" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb5-335"><a href="#cb5-335" aria-hidden="true" tabindex="-1"></a>\frac{1}{(1-d)^2} &gt; 2</span>
+<span id="cb5-336"><a href="#cb5-336" aria-hidden="true" tabindex="-1"></a>\quad\Longleftrightarrow\quad</span>
+<span id="cb5-337"><a href="#cb5-337" aria-hidden="true" tabindex="-1"></a>(1-d)^2 &lt; \tfrac{1}{2}</span>
+<span id="cb5-338"><a href="#cb5-338" aria-hidden="true" tabindex="-1"></a>\quad\Longleftrightarrow\quad</span>
+<span id="cb5-339"><a href="#cb5-339" aria-hidden="true" tabindex="-1"></a>d &gt; 1 - \frac{1}{\sqrt{2}} = 0.2929</span>
+<span id="cb5-340"><a href="#cb5-340" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb5-341"><a href="#cb5-341" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-342"><a href="#cb5-342" aria-hidden="true" tabindex="-1"></a>**The slope passes 2 at a drawdown of about 29.3%.** Past that point every additional</span>
+<span id="cb5-343"><a href="#cb5-343" aria-hidden="true" tabindex="-1"></a>percentage point of loss costs you more than two percentage points of required gain, and the</span>
+<span id="cb5-344"><a href="#cb5-344" aria-hidden="true" tabindex="-1"></a>penalty keeps accelerating — by 50% the slope is 4, and by 80% it is 25.</span>
+<span id="cb5-345"><a href="#cb5-345" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-346"><a href="#cb5-346" aria-hidden="true" tabindex="-1"></a>This is the quantitative version of the claim in §3 that a 60% drawdown is not "a bit worse"</span>
+<span id="cb5-347"><a href="#cb5-347" aria-hidden="true" tabindex="-1"></a>than a 30% one. Thirty percent is roughly where the curve stops being approximately linear</span>
+<span id="cb5-348"><a href="#cb5-348" aria-hidden="true" tabindex="-1"></a>and starts being the thing that ends funds.</span>
+<span id="cb5-349"><a href="#cb5-349" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-350"><a href="#cb5-350" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-351"><a href="#cb5-351" aria-hidden="true" tabindex="-1"></a>**2.3** Take a real return series. Compute its Sharpe from daily data annualized by</span>
+<span id="cb5-352"><a href="#cb5-352" aria-hidden="true" tabindex="-1"></a>$\sqrt{252}$, and separately compute it from non-overlapping annual returns. Explain any</span>
+<span id="cb5-353"><a href="#cb5-353" aria-hidden="true" tabindex="-1"></a>gap using the series' autocorrelation.</span>
+<span id="cb5-354"><a href="#cb5-354" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-355"><a href="#cb5-355" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true"}</span>
+<span id="cb5-356"><a href="#cb5-356" aria-hidden="true" tabindex="-1"></a><span class="fu">## Answer — 2.3</span></span>
+<span id="cb5-357"><a href="#cb5-357" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-358"><a href="#cb5-358" aria-hidden="true" tabindex="-1"></a>For a liquid ETF the two numbers should come out close — within a few tenths — and the AR(1)</span>
+<span id="cb5-359"><a href="#cb5-359" aria-hidden="true" tabindex="-1"></a>of daily returns should be small, typically between $-0.10$ and $+0.05$. Close agreement is</span>
+<span id="cb5-360"><a href="#cb5-360" aria-hidden="true" tabindex="-1"></a>the expected result, and it is what makes the disagreement diagnostic when you meet it.</span>
+<span id="cb5-361"><a href="#cb5-361" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-362"><a href="#cb5-362" aria-hidden="true" tabindex="-1"></a>The logic connecting the two, which is the actual point of the exercise:</span>
+<span id="cb5-363"><a href="#cb5-363" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-364"><a href="#cb5-364" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**AR(1) near zero.** Days are effectively independent, the $\sqrt{252}$ rule is valid, and</span>
+<span id="cb5-365"><a href="#cb5-365" aria-hidden="true" tabindex="-1"></a>  the two Sharpes agree. Nothing to explain.</span>
+<span id="cb5-366"><a href="#cb5-366" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**AR(1) positive.** Moves accumulate rather than cancel, so true annual volatility is</span>
+<span id="cb5-367"><a href="#cb5-367" aria-hidden="true" tabindex="-1"></a>  *higher* than $\sigma_{\text{daily}}\sqrt{252}$ suggests. The daily-annualized Sharpe is</span>
+<span id="cb5-368"><a href="#cb5-368" aria-hidden="true" tabindex="-1"></a>  therefore **overstated**, and the annual-return computation — which cannot be fooled,</span>
+<span id="cb5-369"><a href="#cb5-369" aria-hidden="true" tabindex="-1"></a>  because it measures the annual variation directly — comes in lower. This is the §7</span>
+<span id="cb5-370"><a href="#cb5-370" aria-hidden="true" tabindex="-1"></a>  demolition in real data.</span>
+<span id="cb5-371"><a href="#cb5-371" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**AR(1) negative.** Moves partly reverse, true annual volatility is lower than the rule</span>
+<span id="cb5-372"><a href="#cb5-372" aria-hidden="true" tabindex="-1"></a>  implies, and the daily-annualized Sharpe is **understated**. Short-horizon mean-reverting</span>
+<span id="cb5-373"><a href="#cb5-373" aria-hidden="true" tabindex="-1"></a>  strategies often sit here, and they are penalized by the naive annualization rather than</span>
+<span id="cb5-374"><a href="#cb5-374" aria-hidden="true" tabindex="-1"></a>  flattered by it.</span>
+<span id="cb5-375"><a href="#cb5-375" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-376"><a href="#cb5-376" aria-hidden="true" tabindex="-1"></a>Note the sample-size problem you have just walked into: twenty years gives you twenty</span>
+<span id="cb5-377"><a href="#cb5-377" aria-hidden="true" tabindex="-1"></a>non-overlapping annual returns, so the annual-return Sharpe is itself estimated with enormous</span>
+<span id="cb5-378"><a href="#cb5-378" aria-hidden="true" tabindex="-1"></a>error. Both numbers are noisy. You are comparing two uncertain estimates, and Q3 is about</span>
+<span id="cb5-379"><a href="#cb5-379" aria-hidden="true" tabindex="-1"></a>exactly how uncertain.</span>
+<span id="cb5-380"><a href="#cb5-380" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-381"><a href="#cb5-381" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-382"><a href="#cb5-382" aria-hidden="true" tabindex="-1"></a>**2.4** Simulate a strategy with $\mu = 10\%$, $\sigma = 20\%$. Compute compounded growth</span>
+<span id="cb5-383"><a href="#cb5-383" aria-hidden="true" tabindex="-1"></a>across leverage 0x to 10x. Find $L^*$ empirically and compare to $\mu/\sigma^2$. Then</span>
+<span id="cb5-384"><a href="#cb5-384" aria-hidden="true" tabindex="-1"></a>re-run assuming you estimated $\mu$ from only 5 years of data: draw your $\hat\mu$ from its</span>
+<span id="cb5-385"><a href="#cb5-385" aria-hidden="true" tabindex="-1"></a>sampling distribution, size at $\hat\mu/\sigma^2$, and report the distribution of realized</span>
+<span id="cb5-386"><a href="#cb5-386" aria-hidden="true" tabindex="-1"></a>growth. This is the practical case against full Kelly and it should be uncomfortable.</span>
+<span id="cb5-387"><a href="#cb5-387" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-388"><a href="#cb5-388" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true"}</span>
+<span id="cb5-389"><a href="#cb5-389" aria-hidden="true" tabindex="-1"></a><span class="fu">## Answer — 2.4</span></span>
+<span id="cb5-390"><a href="#cb5-390" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-391"><a href="#cb5-391" aria-hidden="true" tabindex="-1"></a>**Part one, known $\mu$.** $L^* = \mu/\sigma^2 = 0.10/0.04 = \mathbf{2.5\times}$, growth</span>
+<span id="cb5-392"><a href="#cb5-392" aria-hidden="true" tabindex="-1"></a>returns to zero at $2L^* = 5.0\times$, and the maximum growth rate is</span>
+<span id="cb5-393"><a href="#cb5-393" aria-hidden="true" tabindex="-1"></a>$\mu^2/(2\sigma^2) = 0.125$, i.e. 12.5% per year. Your empirical grid search should land on</span>
+<span id="cb5-394"><a href="#cb5-394" aria-hidden="true" tabindex="-1"></a>2.5 to within the grid resolution.</span>
+<span id="cb5-395"><a href="#cb5-395" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-396"><a href="#cb5-396" aria-hidden="true" tabindex="-1"></a>**Part two, estimated $\mu$.** The standard error of a five-year mean estimate is</span>
+<span id="cb5-397"><a href="#cb5-397" aria-hidden="true" tabindex="-1"></a>$\sigma/\sqrt{5} = 0.20/\sqrt{5} \approx 0.0894$ — very nearly as large as $\mu$ itself. So</span>
+<span id="cb5-398"><a href="#cb5-398" aria-hidden="true" tabindex="-1"></a>$\hat\mu$ is drawn from a distribution roughly $N(0.10,\ 0.089^2)$, and sizing at</span>
+<span id="cb5-399"><a href="#cb5-399" aria-hidden="true" tabindex="-1"></a>$\hat\mu/\sigma^2$ inherits all of that error, amplified by the factor $1/\sigma^2 = 25$.</span>
+<span id="cb5-400"><a href="#cb5-400" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-401"><a href="#cb5-401" aria-hidden="true" tabindex="-1"></a>Simulating that, sizing at full Kelly on the estimate:</span>
+<span id="cb5-402"><a href="#cb5-402" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-403"><a href="#cb5-403" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Quantity <span class="pp">|</span> Value <span class="pp">|</span></span>
+<span id="cb5-404"><a href="#cb5-404" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|</span></span>
+<span id="cb5-405"><a href="#cb5-405" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Growth if you knew $\mu$ <span class="pp">|</span> 12.5% <span class="pp">|</span></span>
+<span id="cb5-406"><a href="#cb5-406" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Mean realized growth, full Kelly on 5y estimate <span class="pp">|</span> ~4.6% <span class="pp">|</span></span>
+<span id="cb5-407"><a href="#cb5-407" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Median realized growth <span class="pp">|</span> ~7.9% <span class="pp">|</span></span>
+<span id="cb5-408"><a href="#cb5-408" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Share of draws with **negative** growth <span class="pp">|</span> ~13% <span class="pp">|</span></span>
+<span id="cb5-409"><a href="#cb5-409" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Mean realized growth, **half** Kelly on same estimate <span class="pp">|</span> ~7.8% <span class="pp">|</span></span>
+<span id="cb5-410"><a href="#cb5-410" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Share of draws negative at half Kelly <span class="pp">|</span> ~0% <span class="pp">|</span></span>
+<span id="cb5-411"><a href="#cb5-411" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-412"><a href="#cb5-412" aria-hidden="true" tabindex="-1"></a>Read the last two rows against the first two. Betting half of what the formula tells you</span>
+<span id="cb5-413"><a href="#cb5-413" aria-hidden="true" tabindex="-1"></a>delivers *higher average growth than betting all of it*, and eliminates the negative-growth</span>
+<span id="cb5-414"><a href="#cb5-414" aria-hidden="true" tabindex="-1"></a>outcomes entirely. That is not a risk-aversion preference; it is a direct consequence of the</span>
+<span id="cb5-415"><a href="#cb5-415" aria-hidden="true" tabindex="-1"></a>growth curve being asymmetric around its peak — overshooting costs far more than</span>
+<span id="cb5-416"><a href="#cb5-416" aria-hidden="true" tabindex="-1"></a>undershooting, and an unbiased estimate of $\mu$ overshoots half the time.</span>
+<span id="cb5-417"><a href="#cb5-417" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-418"><a href="#cb5-418" aria-hidden="true" tabindex="-1"></a>This is the practical case against full Kelly, and it is why the standard is a quarter to a</span>
+<span id="cb5-419"><a href="#cb5-419" aria-hidden="true" tabindex="-1"></a>half. Note what the exercise did *not* assume: no bias, no bad estimator, no misbehavior.</span>
+<span id="cb5-420"><a href="#cb5-420" aria-hidden="true" tabindex="-1"></a>Just an honest five-year estimate of the one number Q0 told you that you cannot pin down.</span>
+<span id="cb5-421"><a href="#cb5-421" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-422"><a href="#cb5-422" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-423"><a href="#cb5-423" aria-hidden="true" tabindex="-1"></a><span class="fu">## 7. The demolition</span></span>
+<span id="cb5-424"><a href="#cb5-424" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-425"><a href="#cb5-425" aria-hidden="true" tabindex="-1"></a>**The $\sqrt{252}$ rule inflates the Sharpe of anything smoothed.**</span>
+<span id="cb5-426"><a href="#cb5-426" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-429"><a href="#cb5-429" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb5-430"><a href="#cb5-430" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: demolition-q2</span></span>
+<span id="cb5-431"><a href="#cb5-431" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb5-432"><a href="#cb5-432" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">5</span>)</span>
+<span id="cb5-433"><a href="#cb5-433" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-434"><a href="#cb5-434" aria-hidden="true" tabindex="-1"></a>true <span class="op">=</span> rng.normal(<span class="fl">0.0004</span>, <span class="fl">0.012</span>, <span class="dv">5040</span>)          <span class="co"># 20y of honest daily returns</span></span>
+<span id="cb5-435"><a href="#cb5-435" aria-hidden="true" tabindex="-1"></a><span class="co"># Same economics, but reported prices are stale: each day is a 3-day moving average.</span></span>
+<span id="cb5-436"><a href="#cb5-436" aria-hidden="true" tabindex="-1"></a><span class="co"># This is what illiquid marks, appraisal-based NAVs, and thin quotes actually do.</span></span>
+<span id="cb5-437"><a href="#cb5-437" aria-hidden="true" tabindex="-1"></a>smoothed <span class="op">=</span> np.convolve(true, np.ones(<span class="dv">3</span>)<span class="op">/</span><span class="dv">3</span>, mode<span class="op">=</span><span class="st">"same"</span>)</span>
+<span id="cb5-438"><a href="#cb5-438" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-439"><a href="#cb5-439" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> sharpe(x): <span class="cf">return</span> x.mean()<span class="op">/</span>x.std()<span class="op">*</span>np.sqrt(<span class="dv">252</span>)</span>
+<span id="cb5-440"><a href="#cb5-440" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-441"><a href="#cb5-441" aria-hidden="true" tabindex="-1"></a><span class="co"># Non-overlapping annual returns: immune to the smoothing artifact</span></span>
+<span id="cb5-442"><a href="#cb5-442" aria-hidden="true" tabindex="-1"></a>ann_t <span class="op">=</span> (<span class="dv">1</span><span class="op">+</span>true.reshape(<span class="dv">20</span>,<span class="dv">252</span>)).prod(axis<span class="op">=</span><span class="dv">1</span>)<span class="op">-</span><span class="dv">1</span></span>
+<span id="cb5-443"><a href="#cb5-443" aria-hidden="true" tabindex="-1"></a>ann_s <span class="op">=</span> (<span class="dv">1</span><span class="op">+</span>smoothed.reshape(<span class="dv">20</span>,<span class="dv">252</span>)).prod(axis<span class="op">=</span><span class="dv">1</span>)<span class="op">-</span><span class="dv">1</span></span>
+<span id="cb5-444"><a href="#cb5-444" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-445"><a href="#cb5-445" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb5-446"><a href="#cb5-446" aria-hidden="true" tabindex="-1"></a>pd.DataFrame([</span>
+<span id="cb5-447"><a href="#cb5-447" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb5-448"><a href="#cb5-448" aria-hidden="true" tabindex="-1"></a>        <span class="st">"series"</span>: <span class="st">"true"</span>,</span>
+<span id="cb5-449"><a href="#cb5-449" aria-hidden="true" tabindex="-1"></a>        <span class="st">"daily-annualized Sharpe"</span>: <span class="bu">round</span>(sharpe(true), <span class="dv">2</span>),</span>
+<span id="cb5-450"><a href="#cb5-450" aria-hidden="true" tabindex="-1"></a>        <span class="st">"from annual returns"</span>: <span class="bu">round</span>(ann_t.mean()<span class="op">/</span>ann_t.std(), <span class="dv">2</span>),</span>
+<span id="cb5-451"><a href="#cb5-451" aria-hidden="true" tabindex="-1"></a>        <span class="st">"AR(1)"</span>: <span class="bu">round</span>(np.corrcoef(true[:<span class="op">-</span><span class="dv">1</span>], true[<span class="dv">1</span>:])[<span class="dv">0</span>, <span class="dv">1</span>], <span class="dv">2</span>),</span>
+<span id="cb5-452"><a href="#cb5-452" aria-hidden="true" tabindex="-1"></a>    },</span>
+<span id="cb5-453"><a href="#cb5-453" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb5-454"><a href="#cb5-454" aria-hidden="true" tabindex="-1"></a>        <span class="st">"series"</span>: <span class="st">"smoothed"</span>,</span>
+<span id="cb5-455"><a href="#cb5-455" aria-hidden="true" tabindex="-1"></a>        <span class="st">"daily-annualized Sharpe"</span>: <span class="bu">round</span>(sharpe(smoothed), <span class="dv">2</span>),</span>
+<span id="cb5-456"><a href="#cb5-456" aria-hidden="true" tabindex="-1"></a>        <span class="st">"from annual returns"</span>: <span class="bu">round</span>(ann_s.mean()<span class="op">/</span>ann_s.std(), <span class="dv">2</span>),</span>
+<span id="cb5-457"><a href="#cb5-457" aria-hidden="true" tabindex="-1"></a>        <span class="st">"AR(1)"</span>: <span class="bu">round</span>(np.corrcoef(smoothed[:<span class="op">-</span><span class="dv">1</span>], smoothed[<span class="dv">1</span>:])[<span class="dv">0</span>, <span class="dv">1</span>], <span class="dv">2</span>),</span>
+<span id="cb5-458"><a href="#cb5-458" aria-hidden="true" tabindex="-1"></a>    },</span>
+<span id="cb5-459"><a href="#cb5-459" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb5-460"><a href="#cb5-460" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-461"><a href="#cb5-461" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-462"><a href="#cb5-462" aria-hidden="true" tabindex="-1"></a>The two series describe the same underlying economics. The smoothed one reports a daily-</span>
+<span id="cb5-463"><a href="#cb5-463" aria-hidden="true" tabindex="-1"></a>annualized Sharpe roughly 70% higher, while the computation from non-overlapping annual</span>
+<span id="cb5-464"><a href="#cb5-464" aria-hidden="true" tabindex="-1"></a>returns — which the smoothing cannot fool — shows the two are close. The tell is the</span>
+<span id="cb5-465"><a href="#cb5-465" aria-hidden="true" tabindex="-1"></a>autocorrelation: near zero for the honest series, strongly positive for the smoothed one.</span>
+<span id="cb5-466"><a href="#cb5-466" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-467"><a href="#cb5-467" aria-hidden="true" tabindex="-1"></a>This is not a hypothetical. It is the mechanism by which a great many private credit funds,</span>
+<span id="cb5-468"><a href="#cb5-468" aria-hidden="true" tabindex="-1"></a>real estate vehicles, and anything marked by appraisal rather than transaction report</span>
+<span id="cb5-469"><a href="#cb5-469" aria-hidden="true" tabindex="-1"></a>Sharpe ratios that no liquid strategy could achieve. When an asset trades every second, its</span>
+<span id="cb5-470"><a href="#cb5-470" aria-hidden="true" tabindex="-1"></a>price is whatever someone just paid. When it does not — a building, a private loan — somebody</span>
+<span id="cb5-471"><a href="#cb5-471" aria-hidden="true" tabindex="-1"></a>must instead *estimate* what it is worth to strike the fund's NAV (net asset value, the</span>
+<span id="cb5-472"><a href="#cb5-472" aria-hidden="true" tabindex="-1"></a>per-share value the fund reports to investors). Those appraisals update slowly and lean on</span>
+<span id="cb5-473"><a href="#cb5-473" aria-hidden="true" tabindex="-1"></a>the last one, which is exactly the moving average simulated above. The returns are not</span>
+<span id="cb5-474"><a href="#cb5-474" aria-hidden="true" tabindex="-1"></a>smoother; the *prices* are. Whenever a Sharpe looks too good, compute the AR(1) coefficient of the</span>
+<span id="cb5-475"><a href="#cb5-475" aria-hidden="true" tabindex="-1"></a>returns before you compute anything else.</span>
+<span id="cb5-476"><a href="#cb5-476" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-477"><a href="#cb5-477" aria-hidden="true" tabindex="-1"></a><span class="fu">## 8. Landmines</span></span>
+<span id="cb5-478"><a href="#cb5-478" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-479"><a href="#cb5-479" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> ID <span class="pp">|</span> Landmine <span class="pp">|</span></span>
+<span id="cb5-480"><a href="#cb5-480" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|</span></span>
+<span id="cb5-481"><a href="#cb5-481" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> L-021 <span class="pp">|</span> Adding log returns across assets, or simple returns across time. Silent, and the numbers stay plausible. <span class="pp">|</span></span>
+<span id="cb5-482"><a href="#cb5-482" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> L-022 <span class="pp">|</span> Reporting arithmetic mean as "annual return." Investors compound; report the geometric mean or report both and label them. <span class="pp">|</span></span>
+<span id="cb5-483"><a href="#cb5-483" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> L-023 <span class="pp">|</span> Annualizing by $\sqrt{k}$ without checking autocorrelation. See §7. <span class="pp">|</span></span>
+<span id="cb5-484"><a href="#cb5-484" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> L-024 <span class="pp">|</span> Full Kelly sizing. $L^* = \mu/\sigma^2$ requires knowing $\mu$, which Q0 established you do not. Overestimating $\mu$ by 50% at full Kelly puts you past the growth peak. Standard practice is a quarter to a half of Kelly. <span class="pp">|</span></span>
+<span id="cb5-485"><a href="#cb5-485" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> L-025 <span class="pp">|</span> Rebalancing assumptions hidden inside a backtest. Daily-rebalanced leverage and buy-and-hold leverage are different products with different compounding. <span class="pp">|</span></span>
+<span id="cb5-486"><a href="#cb5-486" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-487"><a href="#cb5-487" aria-hidden="true" tabindex="-1"></a><span class="fu">## 9. Interview translation</span></span>
+<span id="cb5-488"><a href="#cb5-488" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-489"><a href="#cb5-489" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**"A stock goes up 10% then down 10%. Where are you?"** Down 1%. Then the follow-up that</span>
+<span id="cb5-490"><a href="#cb5-490" aria-hidden="true" tabindex="-1"></a>  earns the point: *"and the drag is roughly $\sigma^2/2$ per period, so this compounds</span>
+<span id="cb5-491"><a href="#cb5-491" aria-hidden="true" tabindex="-1"></a>  against you at higher volatility — it's why leveraged ETFs decay in choppy markets even</span>
+<span id="cb5-492"><a href="#cb5-492" aria-hidden="true" tabindex="-1"></a>  when the underlying ends flat."*</span>
+<span id="cb5-493"><a href="#cb5-493" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**"When would you prefer a lower-expected-return asset?"** When its volatility is enough</span>
+<span id="cb5-494"><a href="#cb5-494" aria-hidden="true" tabindex="-1"></a>  lower that geometric growth is higher, or when it improves portfolio-level geometric</span>
+<span id="cb5-495"><a href="#cb5-495" aria-hidden="true" tabindex="-1"></a>  growth through correlation. This connects Q2 to Q4 and the connection is the point.</span>
+<span id="cb5-496"><a href="#cb5-496" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**"How much leverage should you run?"** $\mu/\sigma^2$ maximizes growth, but $\mu$ is</span>
+<span id="cb5-497"><a href="#cb5-497" aria-hidden="true" tabindex="-1"></a>  estimated with enormous error, the growth function is asymmetric around the peak, and</span>
+<span id="cb5-498"><a href="#cb5-498" aria-hidden="true" tabindex="-1"></a>  real constraints (margin calls, path dependency) bite before the theoretical optimum.</span>
+<span id="cb5-499"><a href="#cb5-499" aria-hidden="true" tabindex="-1"></a>  Fractional Kelly. If you can say why the asymmetry matters, you have said more than most.</span>
+<span id="cb5-500"><a href="#cb5-500" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-501"><a href="#cb5-501" aria-hidden="true" tabindex="-1"></a><span class="fu">## 10. Club connection</span></span>
+<span id="cb5-502"><a href="#cb5-502" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-503"><a href="#cb5-503" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`src/hqg/perf/returns.py`</span> — <span class="in">`to_log()`</span>, <span class="in">`to_simple()`</span>, <span class="in">`annualize()`</span>, <span class="in">`geometric_mean()`</span></span>
+<span id="cb5-504"><a href="#cb5-504" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`src/hqg/perf/tearsheet.py`</span> — reports arithmetic and geometric side by side, always</span>
+<span id="cb5-505"><a href="#cb5-505" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The library refuses to annualize a series whose AR(1) exceeds 0.15 without an explicit</span>
+<span id="cb5-506"><a href="#cb5-506" aria-hidden="true" tabindex="-1"></a>  override flag. That guard exists because of §7.</span>
+<span id="cb5-507"><a href="#cb5-507" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-508"><a href="#cb5-508" aria-hidden="true" tabindex="-1"></a><span class="fu">## 11. Self-check</span></span>
+<span id="cb5-509"><a href="#cb5-509" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-510"><a href="#cb5-510" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>When do you use log returns and when simple returns?</span>
+<span id="cb5-511"><a href="#cb5-511" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Two strategies have identical arithmetic mean returns; one has twice the volatility.</span>
+<span id="cb5-512"><a href="#cb5-512" aria-hidden="true" tabindex="-1"></a>   Which compounds to more wealth, and by roughly how much?</span>
+<span id="cb5-513"><a href="#cb5-513" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>What gain is needed to recover from a 40% drawdown?</span>
+<span id="cb5-514"><a href="#cb5-514" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Why does volatility targeting sometimes increase returns?</span>
+<span id="cb5-515"><a href="#cb5-515" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>A private fund reports Sharpe 2.5 on monthly marks. What do you check first?</span>
+<span id="cb5-516"><a href="#cb5-516" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-517"><a href="#cb5-517" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true"}</span>
+<span id="cb5-518"><a href="#cb5-518" aria-hidden="true" tabindex="-1"></a><span class="fu">## Answers</span></span>
+<span id="cb5-519"><a href="#cb5-519" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Log across time (they add), simple across assets (they add). Never the reverse.</span>
+<span id="cb5-520"><a href="#cb5-520" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>The lower-volatility one, by roughly $\frac{1}{2}(\sigma_{hi}^2 - \sigma_{lo}^2)$ per</span>
+<span id="cb5-521"><a href="#cb5-521" aria-hidden="true" tabindex="-1"></a>   period. At 10% versus 20% vol that is about 1.5% per year, compounding.</span>
+<span id="cb5-522"><a href="#cb5-522" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>$0.4/0.6 = 66.7\%$.</span>
+<span id="cb5-523"><a href="#cb5-523" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>It reduces $\sigma^2$, and geometric growth is $\mu - \sigma^2/2$. If it does not reduce</span>
+<span id="cb5-524"><a href="#cb5-524" aria-hidden="true" tabindex="-1"></a>   $\mu$ proportionally, growth rises.</span>
+<span id="cb5-525"><a href="#cb5-525" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>The autocorrelation of the monthly returns. Positive AR(1) implies smoothed marks and an</span>
+<span id="cb5-526"><a href="#cb5-526" aria-hidden="true" tabindex="-1"></a>   inflated Sharpe.</span>
+<span id="cb5-527"><a href="#cb5-527" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-528"><a href="#cb5-528" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-529"><a href="#cb5-529" aria-hidden="true" tabindex="-1"></a><span class="fu">## 12. Going deeper</span></span>
+<span id="cb5-530"><a href="#cb5-530" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-531"><a href="#cb5-531" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Lo, A. (2002). "The Statistics of Sharpe Ratios." *Financial Analysts Journal*, 58(4). —</span>
+<span id="cb5-532"><a href="#cb5-532" aria-hidden="true" tabindex="-1"></a>  Both the standard error (Q3's central result) and the autocorrelation correction.</span>
+<span id="cb5-533"><a href="#cb5-533" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Thorp, E. (2006). "The Kelly Criterion in Blackjack, Sports Betting, and the Stock</span>
+<span id="cb5-534"><a href="#cb5-534" aria-hidden="true" tabindex="-1"></a>  Market." — Growth-optimal sizing from someone who used it with real money.</span>
+<span id="cb5-535"><a href="#cb5-535" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-536"><a href="#cb5-536" aria-hidden="true" tabindex="-1"></a><span class="fu">## 13. Metadata</span></span>
+<span id="cb5-537"><a href="#cb5-537" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-538"><a href="#cb5-538" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Field <span class="pp">|</span> Value <span class="pp">|</span></span>
+<span id="cb5-539"><a href="#cb5-539" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|</span></span>
+<span id="cb5-540"><a href="#cb5-540" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Owner <span class="pp">|</span> TBD <span class="pp">|</span></span>
+<span id="cb5-541"><a href="#cb5-541" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Successor <span class="pp">|</span> TBD <span class="pp">|</span></span>
+<span id="cb5-542"><a href="#cb5-542" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Last reviewed <span class="pp">|</span> 2026-07-26 <span class="pp">|</span></span>
+<span id="cb5-543"><a href="#cb5-543" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Estimated hours <span class="pp">|</span> 3 <span class="pp">|</span></span>
+<span id="cb5-544"><a href="#cb5-544" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Prerequisites <span class="pp">|</span> Q0, E1, E2 <span class="pp">|</span></span>
+</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

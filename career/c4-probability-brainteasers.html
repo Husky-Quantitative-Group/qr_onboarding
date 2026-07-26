@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-07-26">
+
+<title>C4. Probability and Brainteasers – HQG Quantitative Research</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-445b8638c3d06994fee0907d791121c4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">HQG Quantitative Research</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-track-q" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Track Q</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-track-q">    
+        <li>
+    <a class="dropdown-item" href="../curriculum/q0-prerequisites.html">
+ <span class="dropdown-text">Q0. Prerequisites and Diagnostic</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../curriculum/q1-whose-money.html">
+ <span class="dropdown-text">Q1. Whose Money Are You Taking?</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../curriculum/q2-return-arithmetic.html">
+ <span class="dropdown-text">Q2. The Arithmetic of Returns</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../curriculum/q3-track-records.html">
+ <span class="dropdown-text">Q3. What a Track Record Actually Tells You</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../curriculum/q4-diversification.html">
+ <span class="dropdown-text">Q4. Why Diversification Is the Only Free Lunch</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-track-c" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Track C</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-track-c">    
+        <li>
+    <a class="dropdown-item" href="../career/c4-probability-brainteasers.html">
+ <span class="dropdown-text">C4. Probability and Brainteasers</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../career/c6-market-making-games.html">
+ <span class="dropdown-text">C6. Market Making and Trading Games</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../curriculum/SPECS.html"> 
+<span class="menu-text">Unwritten Units (specs)</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/husky-quant/onboarding"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#what-this-trains-and-why-its-not-the-same-skill-as-track-q" id="toc-what-this-trains-and-why-its-not-the-same-skill-as-track-q" class="nav-link active" data-scroll-target="#what-this-trains-and-why-its-not-the-same-skill-as-track-q">What this trains, and why it’s not the same skill as Track Q</a></li>
+  <li><a href="#how-to-use-this" id="toc-how-to-use-this" class="nav-link" data-scroll-target="#how-to-use-this">How to use this</a></li>
+  <li><a href="#the-narration-protocol" id="toc-the-narration-protocol" class="nav-link" data-scroll-target="#the-narration-protocol">The narration protocol</a></li>
+  <li><a href="#the-five-categories" id="toc-the-five-categories" class="nav-link" data-scroll-target="#the-five-categories">The five categories</a>
+  <ul class="collapse">
+  <li><a href="#expected-value-and-decision-making" id="toc-expected-value-and-decision-making" class="nav-link" data-scroll-target="#expected-value-and-decision-making">1. Expected value and decision-making</a></li>
+  <li><a href="#bayesian-updating" id="toc-bayesian-updating" class="nav-link" data-scroll-target="#bayesian-updating">2. Bayesian updating</a></li>
+  <li><a href="#combinatorics-and-counting" id="toc-combinatorics-and-counting" class="nav-link" data-scroll-target="#combinatorics-and-counting">3. Combinatorics and counting</a></li>
+  <li><a href="#symmetry-and-linearity-of-expectation" id="toc-symmetry-and-linearity-of-expectation" class="nav-link" data-scroll-target="#symmetry-and-linearity-of-expectation">4. Symmetry and linearity of expectation</a></li>
+  <li><a href="#estimation-fermi-problems" id="toc-estimation-fermi-problems" class="nav-link" data-scroll-target="#estimation-fermi-problems">5. Estimation (Fermi problems)</a></li>
+  </ul></li>
+  <li><a href="#self-check" id="toc-self-check" class="nav-link" data-scroll-target="#self-check">Self-check</a></li>
+  <li><a href="#going-deeper" id="toc-going-deeper" class="nav-link" data-scroll-target="#going-deeper">Going deeper</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title">C4. Probability and Brainteasers</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<p class="subtitle lead">The drilling track for EV, Bayesian updating, and thinking out loud under time pressure</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">July 26, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="what-this-trains-and-why-its-not-the-same-skill-as-track-q" class="level2">
+<h2 class="anchored" data-anchor-id="what-this-trains-and-why-its-not-the-same-skill-as-track-q">What this trains, and why it’s not the same skill as Track Q</h2>
+<p>Track Q trains you to spend a week on one question and be right. This trains something almost opposite: getting a probability question right in under two minutes, out loud, while someone watches you think.</p>
+<p>Both are real quant skills. They are not the same skill, and they are not tested by the same interviews. If you’re aiming at a trading seat — SIG, Optiver, Jane Street, IMC, HRT, Citadel Securities, DRW — this is closer to what you’ll actually face than anything in Q0–Q14. Those interviews lean on probability, expected value, and decision-making under uncertainty, and a large fraction of candidates go through at least one round built around exactly this: reasoning about EV, sizing, and information under social pressure, often without warning that a piece of information is about to change mid-problem. Interviewers consistently say they care more about <em>how</em> you get to an answer than the answer itself. That’s what this track drills.</p>
+<p>If you’re aiming at a research seat instead, this still matters, just less — research interviews go deeper into statistics and methodology and lighter on rapid mental arithmetic. But every quant interview, on either track, starts with someone asking you a probability question to see how you think. This track makes sure the answer to that isn’t “badly.”</p>
+</section>
+<section id="how-to-use-this" class="level2">
+<h2 class="anchored" data-anchor-id="how-to-use-this">How to use this</h2>
+<p><strong>Weekly, not once.</strong> A five-question set every week, same day, treated like a standing commitment rather than something you get to eventually. Speed and composure under a clock are trained by repetition, not by understanding a concept once.</p>
+<p><strong>Out loud, every time — even alone.</strong> Talk through your reasoning as you go, not just at the end. If you’re working through a set solo, narrate anyway; the habit doesn’t form if you only practice it live. Meetings should include a rotating pair exercise: one person solves out loud, the other times and grades against the rubric below.</p>
+<p><strong>Track your misses.</strong> Keep a running log — problem, your answer, the right answer, what you actually got wrong (arithmetic slip, wrong setup, missed a conditional, panicked). Most people plateau because they re-drill the same category of mistake without ever naming it.</p>
+</section>
+<section id="the-narration-protocol" class="level2">
+<h2 class="anchored" data-anchor-id="the-narration-protocol">The narration protocol</h2>
+<p>This is what a grader — human or interviewer — is actually listening for. Five steps, said out loud, in this order:</p>
+<ol type="1">
+<li><strong>Restate the problem in your own words.</strong> Confirms you parsed it correctly before you commit to an approach.</li>
+<li><strong>Name what’s actually being asked.</strong> A probability? An expected value? A decision (fold/call, bid/pass)? These want different tools, and naming it first stops you from solving the wrong thing quickly.</li>
+<li><strong>State your first approach, even if you’re not sure it’s right.</strong> Silence reads as “I have nothing.” A stated approach that turns out wrong, corrected out loud, reads as exactly what it is — someone thinking in real time.</li>
+<li><strong>Compute, then sanity-check.</strong> Extremes and symmetry are your fastest checks: does the answer make sense as a probability goes to 0 or 1? Does an argument that assumed nothing special about the setup produce a suspiciously clean number? (See Ace-before-King below — that clean 1/2 should make you look for the symmetry argument, not just accept the messier one.)</li>
+<li><strong>State the answer, and if it’s a decision problem, state the decision.</strong> “The EV is $3.20” is not a complete answer to “should you play this game?” Say what you’d actually do.</li>
+</ol>
+</section>
+<section id="the-five-categories" class="level2">
+<h2 class="anchored" data-anchor-id="the-five-categories">The five categories</h2>
+<p>Five fully worked examples below, one per category, showing the narration in the shape you should be producing. The weekly problem sets pull from these categories in rotation.</p>
+<section id="expected-value-and-decision-making" class="level3">
+<h3 class="anchored" data-anchor-id="expected-value-and-decision-making">1. Expected value and decision-making</h3>
+<p>The core move: compute EV, then ask whether EV is even the right thing to be maximizing given your constraints (bankroll, risk of ruin, repeated play). This is where the trading interviews live.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Worked example
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>You can take a guaranteed $40, or flip a fair coin for $0 or $100. Which do you take?</strong></p>
+<p>EV of the flip: <span class="math inline">\(0.5(0) + 0.5(100) = \$50\)</span>. EV of the guarantee: $40. The flip has the higher EV by $10.</p>
+<p>But EV alone doesn’t answer “which do you take” — that depends on whether this is a one-shot decision or a repeated one, and what your bankroll looks like. One-shot with a small bankroll, a rational risk-averse person might take the guaranteed $40 anyway; that’s not a math error, it’s a utility function that isn’t linear in money. Repeated many times with enough capital to survive variance, you take the flip every time — this is the same logic behind Q2’s Kelly criterion: maximize <em>growth</em>, not raw EV, when you’re compounding.</p>
+<p>State the decision: <em>“If this is one-shot and $40 matters to me, I might take the guarantee. If I’m doing this a hundred times with a bankroll that can absorb the swings, I take the flip — the $10 of edge compounds, and Kelly logic says I should be sizing into positive-EV bets, not avoiding their variance.”</em></p>
+</div>
+</div>
+</section>
+<section id="bayesian-updating" class="level3">
+<h3 class="anchored" data-anchor-id="bayesian-updating">2. Bayesian updating</h3>
+<p>The move interviewers are actually testing: do you update your belief correctly when new information arrives mid-problem, or do you anchor on your prior?</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Worked example
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>A disease affects 1 in 10,000 people. A test for it is 99% accurate in both directions — 99% of sick people test positive, and 99% of healthy people test negative. You test positive. What’s the probability you actually have the disease?</strong></p>
+<p>Name what’s being asked: this is <span class="math inline">\(P(\text{disease} \mid \text{positive test})\)</span>, not <span class="math inline">\(P(\text{positive} \mid \text{disease})\)</span> — the test’s stated accuracy is the second thing, not the first, and confusing them is the whole trap.</p>
+<p>Bayes’ rule: <span class="math display">\[
+P(D\mid +) = \frac{P(+\mid D)\,P(D)}{P(+\mid D)\,P(D) + P(+\mid \neg D)\,P(\neg D)}
+\]</span></p>
+<div id="disease-bayes" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>p_d <span class="op">=</span> <span class="fl">0.0001</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>p_pos_given_d <span class="op">=</span> <span class="fl">0.99</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>p_pos_given_nd <span class="op">=</span> <span class="fl">0.01</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>p_pos <span class="op">=</span> p_pos_given_d<span class="op">*</span>p_d <span class="op">+</span> p_pos_given_nd<span class="op">*</span>(<span class="dv">1</span><span class="op">-</span>p_d)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>p_d_given_pos <span class="op">=</span> p_pos_given_d<span class="op">*</span>p_d <span class="op">/</span> p_pos</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(disease | positive test) = </span><span class="sc">{</span>p_d_given_pos<span class="sc">:.4f}</span><span class="ss"> (</span><span class="sc">{</span>p_d_given_pos<span class="sc">:.1%}</span><span class="ss">)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>P(disease | positive test) = 0.0098 (1.0%)</code></pre>
+</div>
+</div>
+<p>Under 1%. The base rate — how rare the disease is — dominates the test’s accuracy, because there are vastly more healthy people to generate false positives from than sick people to generate true positives. This is base-rate neglect, and it’s the single most common trap in this category. Sanity check: if the disease were common (say, 50% prevalence) this same test would give a very different, much higher posterior — the base rate is doing almost all the work here specifically because the disease is rare.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Worked example — updating twice, live
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>You’re given one of two coins at random: a fair coin, or a two-headed coin. You flip it and get heads. What’s the probability you have the two-headed coin? You flip again — also heads. Update again.</strong></p>
+<div id="two-coin-bayes" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>p_dh, p_fair <span class="op">=</span> <span class="fl">0.5</span>, <span class="fl">0.5</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>p_h_dh, p_h_fair <span class="op">=</span> <span class="fl">1.0</span>, <span class="fl">0.5</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>post1 <span class="op">=</span> (p_h_dh<span class="op">*</span>p_dh) <span class="op">/</span> (p_h_dh<span class="op">*</span>p_dh <span class="op">+</span> p_h_fair<span class="op">*</span>p_fair)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(double-headed | 1 heads) = </span><span class="sc">{</span>post1<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co"># use the posterior as the new prior for the second flip</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>p_dh2, p_fair2 <span class="op">=</span> post1, <span class="dv">1</span> <span class="op">-</span> post1</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>post2 <span class="op">=</span> (p_h_dh<span class="op">*</span>p_dh2) <span class="op">/</span> (p_h_dh<span class="op">*</span>p_dh2 <span class="op">+</span> p_h_fair<span class="op">*</span>p_fair2)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(double-headed | 2 heads) = </span><span class="sc">{</span>post2<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>P(double-headed | 1 heads) = 0.6667
+P(double-headed | 2 heads) = 0.8000</code></pre>
+</div>
+</div>
+<p>After one heads: 2/3. After two: 4/5. The posterior after the first flip becomes the prior for the second — that’s the whole mechanism of sequential updating, and it’s exactly what an interviewer revealing information mid-problem is testing: do you recompute from the new starting point, or do you re-run the calculation from scratch as if you’d learned nothing the first time?</p>
+</div>
+</div>
+</section>
+<section id="combinatorics-and-counting" class="level3">
+<h3 class="anchored" data-anchor-id="combinatorics-and-counting">3. Combinatorics and counting</h3>
+<p>Less about cleverness, more about not making an arithmetic error under time pressure. The key skill is recognizing which counting structure a problem actually has.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Worked example
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>How many distinct arrangements of the letters in MISSISSIPPI are there?</strong></p>
+<p>11 letters total, with repeats: M(1), I(4), S(4), P(2). Divide out the repeats:</p>
+<p><span class="math display">\[
+\frac{11!}{4!\,4!\,2!}
+\]</span></p>
+<div id="mississippi" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> factorial</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(factorial(<span class="dv">11</span>) <span class="op">//</span> (factorial(<span class="dv">4</span>)<span class="op">*</span>factorial(<span class="dv">4</span>)<span class="op">*</span>factorial(<span class="dv">2</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>34650</code></pre>
+</div>
+</div>
+<p>34,650. Sanity check on the mechanism, not the number: if all 11 letters were distinct, you’d have <span class="math inline">\(11!\)</span> arrangements; every group of identical letters overcounts by its own factorial because swapping identical letters produces an arrangement that looks the same but got counted separately — hence dividing by each group’s factorial.</p>
+</div>
+</div>
+</section>
+<section id="symmetry-and-linearity-of-expectation" class="level3">
+<h3 class="anchored" data-anchor-id="symmetry-and-linearity-of-expectation">4. Symmetry and linearity of expectation</h3>
+<p>The fastest tool in this whole list, and the one people reach for least. If a problem has a symmetric structure, you often don’t need to compute a distribution at all.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Worked example — symmetry
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>A standard 52-card deck is shuffled. What’s the probability that the first Ace appears before the first King, as you deal through the deck?</strong></p>
+<p>The long way: condition on positions, sum a series. The fast way: only the relative order of the 4 Aces and 4 Kings among themselves matters — every other card is irrelevant to the question. Among those 8 cards in a random shuffle, by symmetry the first one is equally likely to be any of the 8, so it’s an Ace with probability <span class="math inline">\(4/8 = 1/2\)</span>.</p>
+<div id="ace-before-king" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">0</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>trials <span class="op">=</span> <span class="dv">200_000</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>ace_first <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(trials):</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    cards <span class="op">=</span> [<span class="st">'A'</span>]<span class="op">*</span><span class="dv">4</span> <span class="op">+</span> [<span class="st">'K'</span>]<span class="op">*</span><span class="dv">4</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    rng.shuffle(cards)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    ace_first <span class="op">+=</span> (cards[<span class="dv">0</span>] <span class="op">==</span> <span class="st">'A'</span>)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(Ace before King), simulated: </span><span class="sc">{</span>ace_first<span class="op">/</span>trials<span class="sc">:.4f}</span><span class="ss">  (theory: 0.5)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>P(Ace before King), simulated: 0.5002  (theory: 0.5)</code></pre>
+</div>
+</div>
+<p>The clean 1/2 is itself a signal — a suspiciously round answer to a question that looked like it needed a messy calculation is a cue to go looking for the symmetry argument.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Worked example — linearity of expectation
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>A shuffled deck of 52 cards is dealt into 52 positions. What’s the expected number of cards that land in their “correct” position (card <span class="math inline">\(k\)</span> in position <span class="math inline">\(k\)</span>)?</strong></p>
+<p>Define an indicator <span class="math inline">\(X_i = 1\)</span> if card <span class="math inline">\(i\)</span> is in position <span class="math inline">\(i\)</span>, else 0. You want <span class="math inline">\(\mathbb{E}\left[\sum_i X_i\right]\)</span>. Linearity of expectation says this equals <span class="math inline">\(\sum_i \mathbb{E}[X_i]\)</span> <strong>regardless of whether the <span class="math inline">\(X_i\)</span> are independent</strong> — and here they very much aren’t (fixing one card’s position changes the odds for the rest). That’s the whole point of the tool: it doesn’t care.</p>
+<p><span class="math inline">\(\mathbb{E}[X_i] = P(\text{card } i \text{ in position } i) = 1/52\)</span> for every <span class="math inline">\(i\)</span>, so the sum is <span class="math inline">\(52 \times 1/52 = 1\)</span>.</p>
+<div id="fixed-points" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">1</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>n, trials <span class="op">=</span> <span class="dv">52</span>, <span class="dv">200_000</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>counts <span class="op">=</span> [np.<span class="bu">sum</span>(rng.permutation(n) <span class="op">==</span> np.arange(n)) <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(trials)]</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"E[fixed points], simulated: </span><span class="sc">{</span>np<span class="sc">.</span>mean(counts)<span class="sc">:.4f}</span><span class="ss">  (theory: 1.0)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>E[fixed points], simulated: 1.0001  (theory: 1.0)</code></pre>
+</div>
+</div>
+<p>Expected number of matches: exactly 1, independent of deck size, which is itself worth noticing — the same argument gives expectation 1 for a shuffled deck of 6 cards or 6,000.</p>
+</div>
+</div>
+</section>
+<section id="estimation-fermi-problems" class="level3">
+<h3 class="anchored" data-anchor-id="estimation-fermi-problems">5. Estimation (Fermi problems)</h3>
+<p>No exact answer exists to check against. What’s being graded is whether your assumptions are reasonable and your arithmetic is fast and clean — not whether you land on the “right” number, because there isn’t one.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Worked example
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Estimate the total daily dollar volume traded in SPY options.</strong></p>
+<p>Build it from pieces you can actually estimate, state each assumption out loud, and don’t apologize for the roughness:</p>
+<ul>
+<li>SPY itself trades roughly 60–80 million shares a day at a price around $550 → roughly $35–40B in daily equity volume.</li>
+<li>Options volume on a heavily-traded underlying like SPY is commonly on the same order of magnitude as the equity volume itself, sometimes larger given how liquid SPY options specifically are — call it comparable, so another $30–40B notional in options.</li>
+<li>Options premiums (what actually changes hands, not notional) are typically a few percent of notional for near-the-money contracts — so actual premium dollar volume is more like $1–3B a day.</li>
+</ul>
+<p>Final answer: “on the order of a few billion dollars a day in premium.” The value of this answer isn’t the number — it’s that every step was a stated, checkable assumption, so someone listening can tell you exactly where they’d push back, which is the entire point of doing this out loud.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="self-check" class="level2">
+<h2 class="anchored" data-anchor-id="self-check">Self-check</h2>
+<p>Try these cold, then check yourself against the categories above:</p>
+<ol type="1">
+<li>You flip a fair coin 100 times and get 60 heads. Is the coin biased?</li>
+<li>Three prisoners, one will be pardoned. The guard, asked to name a prisoner (not you) who will <em>not</em> be pardoned, names one. Does your probability of being pardoned change?</li>
+<li>Estimate the number of piano tuners in your city, out loud, in under 90 seconds.</li>
+<li>You’re shown 3 cards face down: two black, one red. You pick one and it’s red without looking at the others. Should you switch to reasoning about the remaining two, and if so, how does this differ from Monty Hall?</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Answers
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>SE of a proportion at <span class="math inline">\(n=100\)</span>, <span class="math inline">\(p=0.5\)</span> is <span class="math inline">\(\sqrt{0.25/100}=0.05\)</span>. 0.60 is two SEs from 0.50, <span class="math inline">\(p\approx0.046\)</span> — marginal. The complete answer names the multiple-testing caveat: <em>“marginal on its own, and it depends heavily on my prior — if this is the only coin you’ve shown me, I still mostly think it’s fair; if it’s the most extreme of a hundred coins you tested, this is unremarkable.”</em></li>
+<li>No.&nbsp;This is the Three Prisoners problem, structurally identical to Monty Hall — the guard’s answer is constrained (he can’t name you, and if two others are doomed he picks one at random) and carries the same conditional-probability trap. Your own odds of pardon were <span class="math inline">\(1/3\)</span> and remain <span class="math inline">\(1/3\)</span>; the guard’s revealed information changes the <em>other</em> prisoner’s odds, not yours.</li>
+<li>Graded on process, not the number — did you break it into a population estimate, a pianos-per-household estimate, a tuning-frequency estimate, and a tuners’-throughput estimate, stating each assumption out loud?</li>
+<li>This is <em>not</em> Monty Hall — nobody with knowledge of the other cards revealed information to you by choosing what to show. You just observed a random draw. There’s no update to make beyond the trivial one (you now know your card is red); the remaining two cards are still one black, one black-or-red depending on setup — work through why the <em>mechanism</em> of revealing information is what makes Monty Hall work, and its absence here is what makes this different, not the surface similarity of “cards get revealed.”</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="going-deeper" class="level2">
+<h2 class="anchored" data-anchor-id="going-deeper">Going deeper</h2>
+<ul>
+<li>Neller, T. and Lanctot, M. (2013). “An Introduction to Counterfactual Regret Minimization.” — Uses Kuhn Poker as its running example; useful background for C6.</li>
+<li>Any collection of quant interview brainteasers (widely available) is fine as extra material for this track specifically — unlike Track Q, where you should be wary of fitting to someone else’s answer key, drilling other people’s brainteaser banks is exactly the point here.</li>
+</ul>
+
+
+<!-- -->
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
+        for (let i=0; i<cellDetails.length; i++) {
+          const details = cellDetails[i];
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "C4. Probability and Brainteasers"</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "The drilling track for EV, Bayesian updating, and thinking out loud under time pressure"</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> last-modified</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="an">params:</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="co">  owner: "TBD"</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="co">  successor: "TBD"</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="co">  last_reviewed: "2026-07-26"</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="co">  cadence: "weekly, ongoing"</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## What this trains, and why it's not the same skill as Track Q</span></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>Track Q trains you to spend a week on one question and be right. This trains something</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>almost opposite: getting a probability question right in under two minutes, out loud, while</span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>someone watches you think.</span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>Both are real quant skills. They are not the same skill, and they are not tested by the</span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>same interviews. If you're aiming at a trading seat — SIG, Optiver, Jane Street, IMC, HRT,</span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>Citadel Securities, DRW — this is closer to what you'll actually face than anything in</span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>Q0–Q14. Those interviews lean on probability, expected value, and decision-making under</span>
+<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a>uncertainty, and a large fraction of candidates go through at least one round built around</span>
+<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a>exactly this: reasoning about EV, sizing, and information under social pressure, often</span>
+<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a>without warning that a piece of information is about to change mid-problem. Interviewers</span>
+<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a>consistently say they care more about *how* you get to an answer than the answer itself.</span>
+<span id="cb11-26"><a href="#cb11-26" aria-hidden="true" tabindex="-1"></a>That's what this track drills.</span>
+<span id="cb11-27"><a href="#cb11-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-28"><a href="#cb11-28" aria-hidden="true" tabindex="-1"></a>If you're aiming at a research seat instead, this still matters, just less — research</span>
+<span id="cb11-29"><a href="#cb11-29" aria-hidden="true" tabindex="-1"></a>interviews go deeper into statistics and methodology and lighter on rapid mental arithmetic.</span>
+<span id="cb11-30"><a href="#cb11-30" aria-hidden="true" tabindex="-1"></a>But every quant interview, on either track, starts with someone asking you a probability</span>
+<span id="cb11-31"><a href="#cb11-31" aria-hidden="true" tabindex="-1"></a>question to see how you think. This track makes sure the answer to that isn't "badly."</span>
+<span id="cb11-32"><a href="#cb11-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-33"><a href="#cb11-33" aria-hidden="true" tabindex="-1"></a><span class="fu">## How to use this</span></span>
+<span id="cb11-34"><a href="#cb11-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-35"><a href="#cb11-35" aria-hidden="true" tabindex="-1"></a>**Weekly, not once.** A five-question set every week, same day, treated like a standing</span>
+<span id="cb11-36"><a href="#cb11-36" aria-hidden="true" tabindex="-1"></a>commitment rather than something you get to eventually. Speed and composure under a clock</span>
+<span id="cb11-37"><a href="#cb11-37" aria-hidden="true" tabindex="-1"></a>are trained by repetition, not by understanding a concept once.</span>
+<span id="cb11-38"><a href="#cb11-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-39"><a href="#cb11-39" aria-hidden="true" tabindex="-1"></a>**Out loud, every time — even alone.** Talk through your reasoning as you go, not just at</span>
+<span id="cb11-40"><a href="#cb11-40" aria-hidden="true" tabindex="-1"></a>the end. If you're working through a set solo, narrate anyway; the habit doesn't form if</span>
+<span id="cb11-41"><a href="#cb11-41" aria-hidden="true" tabindex="-1"></a>you only practice it live. Meetings should include a rotating pair exercise: one person</span>
+<span id="cb11-42"><a href="#cb11-42" aria-hidden="true" tabindex="-1"></a>solves out loud, the other times and grades against the rubric below.</span>
+<span id="cb11-43"><a href="#cb11-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-44"><a href="#cb11-44" aria-hidden="true" tabindex="-1"></a>**Track your misses.** Keep a running log — problem, your answer, the right answer, what</span>
+<span id="cb11-45"><a href="#cb11-45" aria-hidden="true" tabindex="-1"></a>you actually got wrong (arithmetic slip, wrong setup, missed a conditional, panicked). Most</span>
+<span id="cb11-46"><a href="#cb11-46" aria-hidden="true" tabindex="-1"></a>people plateau because they re-drill the same category of mistake without ever naming it.</span>
+<span id="cb11-47"><a href="#cb11-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-48"><a href="#cb11-48" aria-hidden="true" tabindex="-1"></a><span class="fu">## The narration protocol</span></span>
+<span id="cb11-49"><a href="#cb11-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-50"><a href="#cb11-50" aria-hidden="true" tabindex="-1"></a>This is what a grader — human or interviewer — is actually listening for. Five steps, said</span>
+<span id="cb11-51"><a href="#cb11-51" aria-hidden="true" tabindex="-1"></a>out loud, in this order:</span>
+<span id="cb11-52"><a href="#cb11-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-53"><a href="#cb11-53" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Restate the problem in your own words.** Confirms you parsed it correctly before you</span>
+<span id="cb11-54"><a href="#cb11-54" aria-hidden="true" tabindex="-1"></a>   commit to an approach.</span>
+<span id="cb11-55"><a href="#cb11-55" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Name what's actually being asked.** A probability? An expected value? A decision</span>
+<span id="cb11-56"><a href="#cb11-56" aria-hidden="true" tabindex="-1"></a>   (fold/call, bid/pass)? These want different tools, and naming it first stops you from</span>
+<span id="cb11-57"><a href="#cb11-57" aria-hidden="true" tabindex="-1"></a>   solving the wrong thing quickly.</span>
+<span id="cb11-58"><a href="#cb11-58" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**State your first approach, even if you're not sure it's right.** Silence reads as</span>
+<span id="cb11-59"><a href="#cb11-59" aria-hidden="true" tabindex="-1"></a>   "I have nothing." A stated approach that turns out wrong, corrected out loud, reads as</span>
+<span id="cb11-60"><a href="#cb11-60" aria-hidden="true" tabindex="-1"></a>   exactly what it is — someone thinking in real time.</span>
+<span id="cb11-61"><a href="#cb11-61" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**Compute, then sanity-check.** Extremes and symmetry are your fastest checks: does the</span>
+<span id="cb11-62"><a href="#cb11-62" aria-hidden="true" tabindex="-1"></a>   answer make sense as a probability goes to 0 or 1? Does an argument that assumed nothing</span>
+<span id="cb11-63"><a href="#cb11-63" aria-hidden="true" tabindex="-1"></a>   special about the setup produce a suspiciously clean number? (See Ace-before-King below —</span>
+<span id="cb11-64"><a href="#cb11-64" aria-hidden="true" tabindex="-1"></a>   that clean 1/2 should make you look for the symmetry argument, not just accept the</span>
+<span id="cb11-65"><a href="#cb11-65" aria-hidden="true" tabindex="-1"></a>   messier one.)</span>
+<span id="cb11-66"><a href="#cb11-66" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>**State the answer, and if it's a decision problem, state the decision.** "The EV is</span>
+<span id="cb11-67"><a href="#cb11-67" aria-hidden="true" tabindex="-1"></a>   $3.20" is not a complete answer to "should you play this game?" Say what you'd actually</span>
+<span id="cb11-68"><a href="#cb11-68" aria-hidden="true" tabindex="-1"></a>   do.</span>
+<span id="cb11-69"><a href="#cb11-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-70"><a href="#cb11-70" aria-hidden="true" tabindex="-1"></a><span class="fu">## The five categories</span></span>
+<span id="cb11-71"><a href="#cb11-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-72"><a href="#cb11-72" aria-hidden="true" tabindex="-1"></a>Five fully worked examples below, one per category, showing the narration in the shape you</span>
+<span id="cb11-73"><a href="#cb11-73" aria-hidden="true" tabindex="-1"></a>should be producing. The weekly problem sets pull from these categories in rotation.</span>
+<span id="cb11-74"><a href="#cb11-74" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-75"><a href="#cb11-75" aria-hidden="true" tabindex="-1"></a><span class="fu">### 1. Expected value and decision-making</span></span>
+<span id="cb11-76"><a href="#cb11-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-77"><a href="#cb11-77" aria-hidden="true" tabindex="-1"></a>The core move: compute EV, then ask whether EV is even the right thing to be maximizing given</span>
+<span id="cb11-78"><a href="#cb11-78" aria-hidden="true" tabindex="-1"></a>your constraints (bankroll, risk of ruin, repeated play). This is where the trading</span>
+<span id="cb11-79"><a href="#cb11-79" aria-hidden="true" tabindex="-1"></a>interviews live.</span>
+<span id="cb11-80"><a href="#cb11-80" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-81"><a href="#cb11-81" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
+<span id="cb11-82"><a href="#cb11-82" aria-hidden="true" tabindex="-1"></a><span class="fu">## Worked example</span></span>
+<span id="cb11-83"><a href="#cb11-83" aria-hidden="true" tabindex="-1"></a>**You can take a guaranteed \$40, or flip a fair coin for \$0 or \$100. Which do you take?**</span>
+<span id="cb11-84"><a href="#cb11-84" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-85"><a href="#cb11-85" aria-hidden="true" tabindex="-1"></a>EV of the flip: $0.5(0) + 0.5(100) = \$50$. EV of the guarantee: \$40. The flip has the</span>
+<span id="cb11-86"><a href="#cb11-86" aria-hidden="true" tabindex="-1"></a>higher EV by \$10.</span>
+<span id="cb11-87"><a href="#cb11-87" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-88"><a href="#cb11-88" aria-hidden="true" tabindex="-1"></a>But EV alone doesn't answer "which do you take" — that depends on whether this is a one-shot</span>
+<span id="cb11-89"><a href="#cb11-89" aria-hidden="true" tabindex="-1"></a>decision or a repeated one, and what your bankroll looks like. One-shot with a small</span>
+<span id="cb11-90"><a href="#cb11-90" aria-hidden="true" tabindex="-1"></a>bankroll, a rational risk-averse person might take the guaranteed \$40 anyway; that's not a</span>
+<span id="cb11-91"><a href="#cb11-91" aria-hidden="true" tabindex="-1"></a>math error, it's a utility function that isn't linear in money. Repeated many times with</span>
+<span id="cb11-92"><a href="#cb11-92" aria-hidden="true" tabindex="-1"></a>enough capital to survive variance, you take the flip every time — this is the same</span>
+<span id="cb11-93"><a href="#cb11-93" aria-hidden="true" tabindex="-1"></a>logic behind Q2's Kelly criterion: maximize *growth*, not raw EV, when you're compounding.</span>
+<span id="cb11-94"><a href="#cb11-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-95"><a href="#cb11-95" aria-hidden="true" tabindex="-1"></a>State the decision: *"If this is one-shot and \$40 matters to me, I might take the</span>
+<span id="cb11-96"><a href="#cb11-96" aria-hidden="true" tabindex="-1"></a>guarantee. If I'm doing this a hundred times with a bankroll that can absorb the swings, I</span>
+<span id="cb11-97"><a href="#cb11-97" aria-hidden="true" tabindex="-1"></a>take the flip — the \$10 of edge compounds, and Kelly logic says I should be sizing into</span>
+<span id="cb11-98"><a href="#cb11-98" aria-hidden="true" tabindex="-1"></a>positive-EV bets, not avoiding their variance."*</span>
+<span id="cb11-99"><a href="#cb11-99" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb11-100"><a href="#cb11-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-101"><a href="#cb11-101" aria-hidden="true" tabindex="-1"></a><span class="fu">### 2. Bayesian updating</span></span>
+<span id="cb11-102"><a href="#cb11-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-103"><a href="#cb11-103" aria-hidden="true" tabindex="-1"></a>The move interviewers are actually testing: do you update your belief correctly when new</span>
+<span id="cb11-104"><a href="#cb11-104" aria-hidden="true" tabindex="-1"></a>information arrives mid-problem, or do you anchor on your prior?</span>
+<span id="cb11-105"><a href="#cb11-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-106"><a href="#cb11-106" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
+<span id="cb11-107"><a href="#cb11-107" aria-hidden="true" tabindex="-1"></a><span class="fu">## Worked example</span></span>
+<span id="cb11-108"><a href="#cb11-108" aria-hidden="true" tabindex="-1"></a>**A disease affects 1 in 10,000 people. A test for it is 99% accurate in both directions —</span>
+<span id="cb11-109"><a href="#cb11-109" aria-hidden="true" tabindex="-1"></a>99% of sick people test positive, and 99% of healthy people test negative. You test</span>
+<span id="cb11-110"><a href="#cb11-110" aria-hidden="true" tabindex="-1"></a>positive. What's the probability you actually have the disease?**</span>
+<span id="cb11-111"><a href="#cb11-111" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-112"><a href="#cb11-112" aria-hidden="true" tabindex="-1"></a>Name what's being asked: this is $P(\text{disease} \mid \text{positive test})$, not</span>
+<span id="cb11-113"><a href="#cb11-113" aria-hidden="true" tabindex="-1"></a>$P(\text{positive} \mid \text{disease})$ — the test's stated accuracy is the second thing,</span>
+<span id="cb11-114"><a href="#cb11-114" aria-hidden="true" tabindex="-1"></a>not the first, and confusing them is the whole trap.</span>
+<span id="cb11-115"><a href="#cb11-115" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-116"><a href="#cb11-116" aria-hidden="true" tabindex="-1"></a>Bayes' rule:</span>
+<span id="cb11-117"><a href="#cb11-117" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb11-118"><a href="#cb11-118" aria-hidden="true" tabindex="-1"></a>P(D\mid +) = \frac{P(+\mid D)\,P(D)}{P(+\mid D)\,P(D) + P(+\mid \neg D)\,P(\neg D)}</span>
+<span id="cb11-119"><a href="#cb11-119" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb11-120"><a href="#cb11-120" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-123"><a href="#cb11-123" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb11-124"><a href="#cb11-124" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: disease-bayes</span></span>
+<span id="cb11-125"><a href="#cb11-125" aria-hidden="true" tabindex="-1"></a>p_d <span class="op">=</span> <span class="fl">0.0001</span></span>
+<span id="cb11-126"><a href="#cb11-126" aria-hidden="true" tabindex="-1"></a>p_pos_given_d <span class="op">=</span> <span class="fl">0.99</span></span>
+<span id="cb11-127"><a href="#cb11-127" aria-hidden="true" tabindex="-1"></a>p_pos_given_nd <span class="op">=</span> <span class="fl">0.01</span></span>
+<span id="cb11-128"><a href="#cb11-128" aria-hidden="true" tabindex="-1"></a>p_pos <span class="op">=</span> p_pos_given_d<span class="op">*</span>p_d <span class="op">+</span> p_pos_given_nd<span class="op">*</span>(<span class="dv">1</span><span class="op">-</span>p_d)</span>
+<span id="cb11-129"><a href="#cb11-129" aria-hidden="true" tabindex="-1"></a>p_d_given_pos <span class="op">=</span> p_pos_given_d<span class="op">*</span>p_d <span class="op">/</span> p_pos</span>
+<span id="cb11-130"><a href="#cb11-130" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(disease | positive test) = </span><span class="sc">{</span>p_d_given_pos<span class="sc">:.4f}</span><span class="ss"> (</span><span class="sc">{</span>p_d_given_pos<span class="sc">:.1%}</span><span class="ss">)"</span>)</span>
+<span id="cb11-131"><a href="#cb11-131" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb11-132"><a href="#cb11-132" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-133"><a href="#cb11-133" aria-hidden="true" tabindex="-1"></a>Under 1%. The base rate — how rare the disease is — dominates the test's accuracy, because</span>
+<span id="cb11-134"><a href="#cb11-134" aria-hidden="true" tabindex="-1"></a>there are vastly more healthy people to generate false positives from than sick people to</span>
+<span id="cb11-135"><a href="#cb11-135" aria-hidden="true" tabindex="-1"></a>generate true positives. This is base-rate neglect, and it's the single most common trap in</span>
+<span id="cb11-136"><a href="#cb11-136" aria-hidden="true" tabindex="-1"></a>this category. Sanity check: if the disease were common (say, 50% prevalence) this same test</span>
+<span id="cb11-137"><a href="#cb11-137" aria-hidden="true" tabindex="-1"></a>would give a very different, much higher posterior — the base rate is doing almost all the</span>
+<span id="cb11-138"><a href="#cb11-138" aria-hidden="true" tabindex="-1"></a>work here specifically because the disease is rare.</span>
+<span id="cb11-139"><a href="#cb11-139" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb11-140"><a href="#cb11-140" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-141"><a href="#cb11-141" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
+<span id="cb11-142"><a href="#cb11-142" aria-hidden="true" tabindex="-1"></a><span class="fu">## Worked example — updating twice, live</span></span>
+<span id="cb11-143"><a href="#cb11-143" aria-hidden="true" tabindex="-1"></a>**You're given one of two coins at random: a fair coin, or a two-headed coin. You flip it</span>
+<span id="cb11-144"><a href="#cb11-144" aria-hidden="true" tabindex="-1"></a>and get heads. What's the probability you have the two-headed coin? You flip again — also</span>
+<span id="cb11-145"><a href="#cb11-145" aria-hidden="true" tabindex="-1"></a>heads. Update again.**</span>
+<span id="cb11-146"><a href="#cb11-146" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-149"><a href="#cb11-149" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb11-150"><a href="#cb11-150" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: two-coin-bayes</span></span>
+<span id="cb11-151"><a href="#cb11-151" aria-hidden="true" tabindex="-1"></a>p_dh, p_fair <span class="op">=</span> <span class="fl">0.5</span>, <span class="fl">0.5</span></span>
+<span id="cb11-152"><a href="#cb11-152" aria-hidden="true" tabindex="-1"></a>p_h_dh, p_h_fair <span class="op">=</span> <span class="fl">1.0</span>, <span class="fl">0.5</span></span>
+<span id="cb11-153"><a href="#cb11-153" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-154"><a href="#cb11-154" aria-hidden="true" tabindex="-1"></a>post1 <span class="op">=</span> (p_h_dh<span class="op">*</span>p_dh) <span class="op">/</span> (p_h_dh<span class="op">*</span>p_dh <span class="op">+</span> p_h_fair<span class="op">*</span>p_fair)</span>
+<span id="cb11-155"><a href="#cb11-155" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(double-headed | 1 heads) = </span><span class="sc">{</span>post1<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb11-156"><a href="#cb11-156" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-157"><a href="#cb11-157" aria-hidden="true" tabindex="-1"></a><span class="co"># use the posterior as the new prior for the second flip</span></span>
+<span id="cb11-158"><a href="#cb11-158" aria-hidden="true" tabindex="-1"></a>p_dh2, p_fair2 <span class="op">=</span> post1, <span class="dv">1</span> <span class="op">-</span> post1</span>
+<span id="cb11-159"><a href="#cb11-159" aria-hidden="true" tabindex="-1"></a>post2 <span class="op">=</span> (p_h_dh<span class="op">*</span>p_dh2) <span class="op">/</span> (p_h_dh<span class="op">*</span>p_dh2 <span class="op">+</span> p_h_fair<span class="op">*</span>p_fair2)</span>
+<span id="cb11-160"><a href="#cb11-160" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(double-headed | 2 heads) = </span><span class="sc">{</span>post2<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb11-161"><a href="#cb11-161" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb11-162"><a href="#cb11-162" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-163"><a href="#cb11-163" aria-hidden="true" tabindex="-1"></a>After one heads: 2/3. After two: 4/5. The posterior after the first flip becomes the prior</span>
+<span id="cb11-164"><a href="#cb11-164" aria-hidden="true" tabindex="-1"></a>for the second — that's the whole mechanism of sequential updating, and it's exactly what an</span>
+<span id="cb11-165"><a href="#cb11-165" aria-hidden="true" tabindex="-1"></a>interviewer revealing information mid-problem is testing: do you recompute from the new</span>
+<span id="cb11-166"><a href="#cb11-166" aria-hidden="true" tabindex="-1"></a>starting point, or do you re-run the calculation from scratch as if you'd learned nothing the</span>
+<span id="cb11-167"><a href="#cb11-167" aria-hidden="true" tabindex="-1"></a>first time?</span>
+<span id="cb11-168"><a href="#cb11-168" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb11-169"><a href="#cb11-169" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-170"><a href="#cb11-170" aria-hidden="true" tabindex="-1"></a><span class="fu">### 3. Combinatorics and counting</span></span>
+<span id="cb11-171"><a href="#cb11-171" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-172"><a href="#cb11-172" aria-hidden="true" tabindex="-1"></a>Less about cleverness, more about not making an arithmetic error under time pressure. The</span>
+<span id="cb11-173"><a href="#cb11-173" aria-hidden="true" tabindex="-1"></a>key skill is recognizing which counting structure a problem actually has.</span>
+<span id="cb11-174"><a href="#cb11-174" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-175"><a href="#cb11-175" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
+<span id="cb11-176"><a href="#cb11-176" aria-hidden="true" tabindex="-1"></a><span class="fu">## Worked example</span></span>
+<span id="cb11-177"><a href="#cb11-177" aria-hidden="true" tabindex="-1"></a>**How many distinct arrangements of the letters in MISSISSIPPI are there?**</span>
+<span id="cb11-178"><a href="#cb11-178" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-179"><a href="#cb11-179" aria-hidden="true" tabindex="-1"></a>11 letters total, with repeats: M(1), I(4), S(4), P(2). Divide out the repeats:</span>
+<span id="cb11-180"><a href="#cb11-180" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-181"><a href="#cb11-181" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb11-182"><a href="#cb11-182" aria-hidden="true" tabindex="-1"></a>\frac{11!}{4!\,4!\,2!}</span>
+<span id="cb11-183"><a href="#cb11-183" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb11-184"><a href="#cb11-184" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-187"><a href="#cb11-187" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb11-188"><a href="#cb11-188" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: mississippi</span></span>
+<span id="cb11-189"><a href="#cb11-189" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> factorial</span>
+<span id="cb11-190"><a href="#cb11-190" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(factorial(<span class="dv">11</span>) <span class="op">//</span> (factorial(<span class="dv">4</span>)<span class="op">*</span>factorial(<span class="dv">4</span>)<span class="op">*</span>factorial(<span class="dv">2</span>)))</span>
+<span id="cb11-191"><a href="#cb11-191" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb11-192"><a href="#cb11-192" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-193"><a href="#cb11-193" aria-hidden="true" tabindex="-1"></a>34,650. Sanity check on the mechanism, not the number: if all 11 letters were distinct, you'd</span>
+<span id="cb11-194"><a href="#cb11-194" aria-hidden="true" tabindex="-1"></a>have $11!$ arrangements; every group of identical letters overcounts by its own factorial</span>
+<span id="cb11-195"><a href="#cb11-195" aria-hidden="true" tabindex="-1"></a>because swapping identical letters produces an arrangement that looks the same but got</span>
+<span id="cb11-196"><a href="#cb11-196" aria-hidden="true" tabindex="-1"></a>counted separately — hence dividing by each group's factorial.</span>
+<span id="cb11-197"><a href="#cb11-197" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb11-198"><a href="#cb11-198" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-199"><a href="#cb11-199" aria-hidden="true" tabindex="-1"></a><span class="fu">### 4. Symmetry and linearity of expectation</span></span>
+<span id="cb11-200"><a href="#cb11-200" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-201"><a href="#cb11-201" aria-hidden="true" tabindex="-1"></a>The fastest tool in this whole list, and the one people reach for least. If a problem has a</span>
+<span id="cb11-202"><a href="#cb11-202" aria-hidden="true" tabindex="-1"></a>symmetric structure, you often don't need to compute a distribution at all.</span>
+<span id="cb11-203"><a href="#cb11-203" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-204"><a href="#cb11-204" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
+<span id="cb11-205"><a href="#cb11-205" aria-hidden="true" tabindex="-1"></a><span class="fu">## Worked example — symmetry</span></span>
+<span id="cb11-206"><a href="#cb11-206" aria-hidden="true" tabindex="-1"></a>**A standard 52-card deck is shuffled. What's the probability that the first Ace appears</span>
+<span id="cb11-207"><a href="#cb11-207" aria-hidden="true" tabindex="-1"></a>before the first King, as you deal through the deck?**</span>
+<span id="cb11-208"><a href="#cb11-208" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-209"><a href="#cb11-209" aria-hidden="true" tabindex="-1"></a>The long way: condition on positions, sum a series. The fast way: only the relative order of</span>
+<span id="cb11-210"><a href="#cb11-210" aria-hidden="true" tabindex="-1"></a>the 4 Aces and 4 Kings among themselves matters — every other card is irrelevant to the</span>
+<span id="cb11-211"><a href="#cb11-211" aria-hidden="true" tabindex="-1"></a>question. Among those 8 cards in a random shuffle, by symmetry the first one is equally</span>
+<span id="cb11-212"><a href="#cb11-212" aria-hidden="true" tabindex="-1"></a>likely to be any of the 8, so it's an Ace with probability $4/8 = 1/2$.</span>
+<span id="cb11-213"><a href="#cb11-213" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-216"><a href="#cb11-216" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb11-217"><a href="#cb11-217" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: ace-before-king</span></span>
+<span id="cb11-218"><a href="#cb11-218" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb11-219"><a href="#cb11-219" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">0</span>)</span>
+<span id="cb11-220"><a href="#cb11-220" aria-hidden="true" tabindex="-1"></a>trials <span class="op">=</span> <span class="dv">200_000</span></span>
+<span id="cb11-221"><a href="#cb11-221" aria-hidden="true" tabindex="-1"></a>ace_first <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb11-222"><a href="#cb11-222" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(trials):</span>
+<span id="cb11-223"><a href="#cb11-223" aria-hidden="true" tabindex="-1"></a>    cards <span class="op">=</span> [<span class="st">'A'</span>]<span class="op">*</span><span class="dv">4</span> <span class="op">+</span> [<span class="st">'K'</span>]<span class="op">*</span><span class="dv">4</span></span>
+<span id="cb11-224"><a href="#cb11-224" aria-hidden="true" tabindex="-1"></a>    rng.shuffle(cards)</span>
+<span id="cb11-225"><a href="#cb11-225" aria-hidden="true" tabindex="-1"></a>    ace_first <span class="op">+=</span> (cards[<span class="dv">0</span>] <span class="op">==</span> <span class="st">'A'</span>)</span>
+<span id="cb11-226"><a href="#cb11-226" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"P(Ace before King), simulated: </span><span class="sc">{</span>ace_first<span class="op">/</span>trials<span class="sc">:.4f}</span><span class="ss">  (theory: 0.5)"</span>)</span>
+<span id="cb11-227"><a href="#cb11-227" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb11-228"><a href="#cb11-228" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-229"><a href="#cb11-229" aria-hidden="true" tabindex="-1"></a>The clean 1/2 is itself a signal — a suspiciously round answer to a question that looked like</span>
+<span id="cb11-230"><a href="#cb11-230" aria-hidden="true" tabindex="-1"></a>it needed a messy calculation is a cue to go looking for the symmetry argument.</span>
+<span id="cb11-231"><a href="#cb11-231" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb11-232"><a href="#cb11-232" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-233"><a href="#cb11-233" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
+<span id="cb11-234"><a href="#cb11-234" aria-hidden="true" tabindex="-1"></a><span class="fu">## Worked example — linearity of expectation</span></span>
+<span id="cb11-235"><a href="#cb11-235" aria-hidden="true" tabindex="-1"></a>**A shuffled deck of 52 cards is dealt into 52 positions. What's the expected number of</span>
+<span id="cb11-236"><a href="#cb11-236" aria-hidden="true" tabindex="-1"></a>cards that land in their "correct" position (card $k$ in position $k$)?**</span>
+<span id="cb11-237"><a href="#cb11-237" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-238"><a href="#cb11-238" aria-hidden="true" tabindex="-1"></a>Define an indicator $X_i = 1$ if card $i$ is in position $i$, else 0. You want</span>
+<span id="cb11-239"><a href="#cb11-239" aria-hidden="true" tabindex="-1"></a>$\mathbb{E}\left<span class="co">[</span><span class="ot">\sum_i X_i\right</span><span class="co">]</span>$. Linearity of expectation says this equals</span>
+<span id="cb11-240"><a href="#cb11-240" aria-hidden="true" tabindex="-1"></a>$\sum_i \mathbb{E}<span class="co">[</span><span class="ot">X_i</span><span class="co">]</span>$ **regardless of whether the $X_i$ are independent** — and here</span>
+<span id="cb11-241"><a href="#cb11-241" aria-hidden="true" tabindex="-1"></a>they very much aren't (fixing one card's position changes the odds for the rest). That's</span>
+<span id="cb11-242"><a href="#cb11-242" aria-hidden="true" tabindex="-1"></a>the whole point of the tool: it doesn't care.</span>
+<span id="cb11-243"><a href="#cb11-243" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-244"><a href="#cb11-244" aria-hidden="true" tabindex="-1"></a>$\mathbb{E}<span class="co">[</span><span class="ot">X_i</span><span class="co">]</span> = P(\text{card } i \text{ in position } i) = 1/52$ for every $i$, so the sum</span>
+<span id="cb11-245"><a href="#cb11-245" aria-hidden="true" tabindex="-1"></a>is $52 \times 1/52 = 1$.</span>
+<span id="cb11-246"><a href="#cb11-246" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-249"><a href="#cb11-249" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb11-250"><a href="#cb11-250" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fixed-points</span></span>
+<span id="cb11-251"><a href="#cb11-251" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb11-252"><a href="#cb11-252" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">1</span>)</span>
+<span id="cb11-253"><a href="#cb11-253" aria-hidden="true" tabindex="-1"></a>n, trials <span class="op">=</span> <span class="dv">52</span>, <span class="dv">200_000</span></span>
+<span id="cb11-254"><a href="#cb11-254" aria-hidden="true" tabindex="-1"></a>counts <span class="op">=</span> [np.<span class="bu">sum</span>(rng.permutation(n) <span class="op">==</span> np.arange(n)) <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(trials)]</span>
+<span id="cb11-255"><a href="#cb11-255" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"E[fixed points], simulated: </span><span class="sc">{</span>np<span class="sc">.</span>mean(counts)<span class="sc">:.4f}</span><span class="ss">  (theory: 1.0)"</span>)</span>
+<span id="cb11-256"><a href="#cb11-256" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb11-257"><a href="#cb11-257" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-258"><a href="#cb11-258" aria-hidden="true" tabindex="-1"></a>Expected number of matches: exactly 1, independent of deck size, which is itself worth</span>
+<span id="cb11-259"><a href="#cb11-259" aria-hidden="true" tabindex="-1"></a>noticing — the same argument gives expectation 1 for a shuffled deck of 6 cards or 6,000.</span>
+<span id="cb11-260"><a href="#cb11-260" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb11-261"><a href="#cb11-261" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-262"><a href="#cb11-262" aria-hidden="true" tabindex="-1"></a><span class="fu">### 5. Estimation (Fermi problems)</span></span>
+<span id="cb11-263"><a href="#cb11-263" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-264"><a href="#cb11-264" aria-hidden="true" tabindex="-1"></a>No exact answer exists to check against. What's being graded is whether your assumptions are</span>
+<span id="cb11-265"><a href="#cb11-265" aria-hidden="true" tabindex="-1"></a>reasonable and your arithmetic is fast and clean — not whether you land on the "right"</span>
+<span id="cb11-266"><a href="#cb11-266" aria-hidden="true" tabindex="-1"></a>number, because there isn't one.</span>
+<span id="cb11-267"><a href="#cb11-267" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-268"><a href="#cb11-268" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
+<span id="cb11-269"><a href="#cb11-269" aria-hidden="true" tabindex="-1"></a><span class="fu">## Worked example</span></span>
+<span id="cb11-270"><a href="#cb11-270" aria-hidden="true" tabindex="-1"></a>**Estimate the total daily dollar volume traded in SPY options.**</span>
+<span id="cb11-271"><a href="#cb11-271" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-272"><a href="#cb11-272" aria-hidden="true" tabindex="-1"></a>Build it from pieces you can actually estimate, state each assumption out loud, and don't</span>
+<span id="cb11-273"><a href="#cb11-273" aria-hidden="true" tabindex="-1"></a>apologize for the roughness:</span>
+<span id="cb11-274"><a href="#cb11-274" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-275"><a href="#cb11-275" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>SPY itself trades roughly 60–80 million shares a day at a price around \$550 → roughly</span>
+<span id="cb11-276"><a href="#cb11-276" aria-hidden="true" tabindex="-1"></a>  \$35–40B in daily equity volume.</span>
+<span id="cb11-277"><a href="#cb11-277" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Options volume on a heavily-traded underlying like SPY is commonly on the same order of</span>
+<span id="cb11-278"><a href="#cb11-278" aria-hidden="true" tabindex="-1"></a>  magnitude as the equity volume itself, sometimes larger given how liquid SPY options</span>
+<span id="cb11-279"><a href="#cb11-279" aria-hidden="true" tabindex="-1"></a>  specifically are — call it comparable, so another \$30–40B notional in options.</span>
+<span id="cb11-280"><a href="#cb11-280" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Options premiums (what actually changes hands, not notional) are typically a few percent</span>
+<span id="cb11-281"><a href="#cb11-281" aria-hidden="true" tabindex="-1"></a>  of notional for near-the-money contracts — so actual premium dollar volume is more like</span>
+<span id="cb11-282"><a href="#cb11-282" aria-hidden="true" tabindex="-1"></a>  \$1–3B a day.</span>
+<span id="cb11-283"><a href="#cb11-283" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-284"><a href="#cb11-284" aria-hidden="true" tabindex="-1"></a>Final answer: "on the order of a few billion dollars a day in premium." The value of this</span>
+<span id="cb11-285"><a href="#cb11-285" aria-hidden="true" tabindex="-1"></a>answer isn't the number — it's that every step was a stated, checkable assumption, so</span>
+<span id="cb11-286"><a href="#cb11-286" aria-hidden="true" tabindex="-1"></a>someone listening can tell you exactly where they'd push back, which is the entire point of</span>
+<span id="cb11-287"><a href="#cb11-287" aria-hidden="true" tabindex="-1"></a>doing this out loud.</span>
+<span id="cb11-288"><a href="#cb11-288" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb11-289"><a href="#cb11-289" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-290"><a href="#cb11-290" aria-hidden="true" tabindex="-1"></a><span class="fu">## Self-check</span></span>
+<span id="cb11-291"><a href="#cb11-291" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-292"><a href="#cb11-292" aria-hidden="true" tabindex="-1"></a>Try these cold, then check yourself against the categories above:</span>
+<span id="cb11-293"><a href="#cb11-293" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-294"><a href="#cb11-294" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>You flip a fair coin 100 times and get 60 heads. Is the coin biased?</span>
+<span id="cb11-295"><a href="#cb11-295" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Three prisoners, one will be pardoned. The guard, asked to name a prisoner (not you) who</span>
+<span id="cb11-296"><a href="#cb11-296" aria-hidden="true" tabindex="-1"></a>   will *not* be pardoned, names one. Does your probability of being pardoned change?</span>
+<span id="cb11-297"><a href="#cb11-297" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Estimate the number of piano tuners in your city, out loud, in under 90 seconds.</span>
+<span id="cb11-298"><a href="#cb11-298" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>You're shown 3 cards face down: two black, one red. You pick one and it's red without</span>
+<span id="cb11-299"><a href="#cb11-299" aria-hidden="true" tabindex="-1"></a>   looking at the others. Should you switch to reasoning about the remaining two, and if so,</span>
+<span id="cb11-300"><a href="#cb11-300" aria-hidden="true" tabindex="-1"></a>   how does this differ from Monty Hall?</span>
+<span id="cb11-301"><a href="#cb11-301" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-302"><a href="#cb11-302" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true"}</span>
+<span id="cb11-303"><a href="#cb11-303" aria-hidden="true" tabindex="-1"></a><span class="fu">## Answers</span></span>
+<span id="cb11-304"><a href="#cb11-304" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>SE of a proportion at $n=100$, $p=0.5$ is $\sqrt{0.25/100}=0.05$. 0.60 is two SEs from</span>
+<span id="cb11-305"><a href="#cb11-305" aria-hidden="true" tabindex="-1"></a>   0.50, $p\approx0.046$ — marginal. The complete answer names the multiple-testing caveat:</span>
+<span id="cb11-306"><a href="#cb11-306" aria-hidden="true" tabindex="-1"></a>   *"marginal on its own, and it depends heavily on my prior — if this is the only coin</span>
+<span id="cb11-307"><a href="#cb11-307" aria-hidden="true" tabindex="-1"></a>   you've shown me, I still mostly think it's fair; if it's the most extreme of a hundred</span>
+<span id="cb11-308"><a href="#cb11-308" aria-hidden="true" tabindex="-1"></a>   coins you tested, this is unremarkable."*</span>
+<span id="cb11-309"><a href="#cb11-309" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>No. This is the Three Prisoners problem, structurally identical to Monty Hall — the</span>
+<span id="cb11-310"><a href="#cb11-310" aria-hidden="true" tabindex="-1"></a>   guard's answer is constrained (he can't name you, and if two others are doomed he picks</span>
+<span id="cb11-311"><a href="#cb11-311" aria-hidden="true" tabindex="-1"></a>   one at random) and carries the same conditional-probability trap. Your own odds of</span>
+<span id="cb11-312"><a href="#cb11-312" aria-hidden="true" tabindex="-1"></a>   pardon were $1/3$ and remain $1/3$; the guard's revealed information changes the *other*</span>
+<span id="cb11-313"><a href="#cb11-313" aria-hidden="true" tabindex="-1"></a>   prisoner's odds, not yours.</span>
+<span id="cb11-314"><a href="#cb11-314" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Graded on process, not the number — did you break it into a population estimate, a</span>
+<span id="cb11-315"><a href="#cb11-315" aria-hidden="true" tabindex="-1"></a>   pianos-per-household estimate, a tuning-frequency estimate, and a tuners'-throughput</span>
+<span id="cb11-316"><a href="#cb11-316" aria-hidden="true" tabindex="-1"></a>   estimate, stating each assumption out loud?</span>
+<span id="cb11-317"><a href="#cb11-317" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>This is *not* Monty Hall — nobody with knowledge of the other cards revealed information</span>
+<span id="cb11-318"><a href="#cb11-318" aria-hidden="true" tabindex="-1"></a>   to you by choosing what to show. You just observed a random draw. There's no update to</span>
+<span id="cb11-319"><a href="#cb11-319" aria-hidden="true" tabindex="-1"></a>   make beyond the trivial one (you now know your card is red); the remaining two cards are</span>
+<span id="cb11-320"><a href="#cb11-320" aria-hidden="true" tabindex="-1"></a>   still one black, one black-or-red depending on setup — work through why the *mechanism*</span>
+<span id="cb11-321"><a href="#cb11-321" aria-hidden="true" tabindex="-1"></a>   of revealing information is what makes Monty Hall work, and its absence here is what</span>
+<span id="cb11-322"><a href="#cb11-322" aria-hidden="true" tabindex="-1"></a>   makes this different, not the surface similarity of "cards get revealed."</span>
+<span id="cb11-323"><a href="#cb11-323" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb11-324"><a href="#cb11-324" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-325"><a href="#cb11-325" aria-hidden="true" tabindex="-1"></a><span class="fu">## Going deeper</span></span>
+<span id="cb11-326"><a href="#cb11-326" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-327"><a href="#cb11-327" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Neller, T. and Lanctot, M. (2013). "An Introduction to Counterfactual Regret</span>
+<span id="cb11-328"><a href="#cb11-328" aria-hidden="true" tabindex="-1"></a>  Minimization." — Uses Kuhn Poker as its running example; useful background for C6.</span>
+<span id="cb11-329"><a href="#cb11-329" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Any collection of quant interview brainteasers (widely available) is fine as extra</span>
+<span id="cb11-330"><a href="#cb11-330" aria-hidden="true" tabindex="-1"></a>  material for this track specifically — unlike Track Q, where you should be wary of</span>
+<span id="cb11-331"><a href="#cb11-331" aria-hidden="true" tabindex="-1"></a>  fitting to someone else's answer key, drilling other people's brainteaser banks is exactly</span>
+<span id="cb11-332"><a href="#cb11-332" aria-hidden="true" tabindex="-1"></a>  the point here.</span>
+</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
