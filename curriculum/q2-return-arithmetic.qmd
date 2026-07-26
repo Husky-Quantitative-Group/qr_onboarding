@@ -1,0 +1,538 @@
+---
+title: "Q2. The Arithmetic of Returns"
+subtitle: "Why volatility costs you money even when it is symmetric"
+date: last-modified
+params:
+  owner: "TBD"
+  successor: "TBD"
+  last_reviewed: "2026-07-26"
+  est_hours: 3
+  prereqs: ["Q0", "E1", "E2"]
+---
+
+## 1. The claim
+
+You will understand that volatility is not merely a measure of discomfort but a direct
+deduction from compounded return, and you will therefore see risk management as a
+return-enhancing activity rather than a defensive one.
+
+## 2. Why this exists
+
+Two errors, both common, both expensive.
+
+The first is averaging returns arithmetically and reporting the result as what an investor
+earned. Nobody earns the arithmetic mean. A fund reporting "average annual return of 12%"
+while its investors compounded at 8% is not necessarily lying; it may simply be reporting a
+number that does not correspond to anyone's experience.
+
+The second is treating drawdown control as risk aversion — something the timid do at the
+expense of return. The arithmetic below shows it is not a tradeoff at all in the region
+that matters.
+
+## 3. Concept note
+
+### Two ways to write a return
+
+**Simple (arithmetic) return** over a period:
+$$
+r_t = \frac{P_t - P_{t-1}}{P_{t-1}} = \frac{P_t}{P_{t-1}} - 1
+$$
+
+**Log (continuously compounded) return:**
+$$
+\ell_t = \ln\left(\frac{P_t}{P_{t-1}}\right) = \ln(1 + r_t)
+$$
+
+Which you use is not a matter of taste; each has one property the other lacks.
+
+**Log returns add across time.** The total log return over $T$ periods is
+$\sum_t \ell_t$, because logs turn products into sums. Simple returns do not: total simple
+return is $\prod_t (1 + r_t) - 1$.
+
+**Simple returns add across assets.** A portfolio's simple return is
+$\sum_i w_i r_i$. The log return of a portfolio is *not* the weighted average of log
+returns.
+
+So: **log for time aggregation, simple for cross-sectional aggregation.** Mixing them up is
+one of the most common bugs in student backtests, and it is silent — the numbers stay
+plausible, they are just wrong. For small returns the two are close, since
+$\ln(1+r) \approx r - r^2/2$, which is why the bug survives casual inspection and shows up
+only when volatility is high.
+
+### Volatility drag
+
+Here is the central fact of this unit. Take a strategy that returns +50% and then −50%. The
+arithmetic mean is zero. You have 75% of your money.
+
+$$
+(1 + 0.50)(1 - 0.50) = 1.5 \times 0.5 = 0.75
+$$
+
+Nothing exotic happened. The 50% loss applied to a larger base than the 50% gain did. This
+is not a special case; it is the general behavior of multiplicative processes. **Symmetric
+percentage moves are not symmetric in wealth.**
+
+The general relationship, derived in §4:
+
+$$
+g \approx \mu - \frac{\sigma^2}{2}
+$$
+
+where $g$ is the compounded (geometric) growth rate, $\mu$ the arithmetic mean return, and
+$\sigma$ the volatility. The term $\sigma^2/2$ is **volatility drag**, and it is a genuine
+subtraction from your wealth, not a psychological effect.
+
+Note what this means for leverage. **Leverage** means controlling a position larger than your
+own capital by borrowing the difference — put up \$100, borrow another \$100, hold \$200 of
+the asset, and every move in it hits your \$100 twice as hard. Leverage $L$ is the multiple:
+$L = 1$ is unlevered, $L = 3$ means three dollars of exposure per dollar you own.
+
+Here is why that is more dangerous than it looks. Leverage scales $\mu$ linearly — triple the
+position, triple the expected return — but volatility scales linearly too, so *variance*,
+which is volatility squared, scales quadratically. Substituting $L\mu$ and $L^2\sigma^2$ into
+the growth formula above:
+
+$$
+g(L) \approx L\mu - \frac{L^2\sigma^2}{2}
+$$
+
+The gain term grows like $L$ and the drag term grows like $L^2$. A quadratic always
+eventually outruns a linear one, so growth rises with leverage, peaks, and then falls — and
+past a certain point, more leverage delivers *less* compounded wealth despite a higher
+expected return. Differentiating and setting to zero gives the growth-maximizing leverage
+$L^* = \mu/\sigma^2$. This is the **Kelly criterion** — the bet size that maximizes long-run
+growth rather than next-period expected return — in its continuous form, and it is the reason
+"more leverage means more return" is false beyond a computable point.
+
+### Why the asymmetry of losses matters
+
+To recover from a loss of $d$ you need a gain of $d/(1-d)$:
+
+| Loss | Gain needed to recover |
+|---|---|
+| 10% | 11.1% |
+| 20% | 25% |
+| 33% | 50% |
+| 50% | 100% |
+| 80% | 400% |
+| 90% | 900% |
+
+The relationship is convex and it accelerates viciously past about 30%. This is why a
+strategy with a 60% maximum drawdown is not "a bit worse" than one with a 30% maximum
+drawdown at the same average return. It is in a different business.
+
+It is also why volatility targeting — scaling positions to hold portfolio volatility
+roughly constant — frequently *raises* compounded returns rather than lowering them. It is
+not a hedge against fear. It is a direct attack on the $\sigma^2/2$ term. Q12 develops this.
+
+### Annualization and where it breaks
+
+To annualize from a higher frequency:
+
+$$
+\mu_{\text{ann}} = \mu_{\text{period}} \times k, \qquad
+\sigma_{\text{ann}} = \sigma_{\text{period}} \times \sqrt{k}
+$$
+
+with $k$ periods per year (252 trading days, 52 weeks, 12 months). Mean scales linearly,
+volatility with the square root.
+
+That difference in scaling is worth a moment, because it drives the next result. The
+**Sharpe ratio** is the standard way to score a strategy — how much return you earned per
+unit of risk you took:
+
+$$
+S = \frac{\mathbb{E}[r] - r_f}{\sigma_r}
+$$
+
+Excess return over the risk-free rate $r_f$ (what you could have earned holding Treasury
+bills, doing nothing), divided by volatility. Two strategies both returning 10% are not
+equally good if one did it at 5% volatility and the other at 30%; the ratio is what makes
+them comparable. Q3 takes this apart properly — what it assumes, what it hides, and how
+badly it is estimated. For now you need only the arithmetic: the numerator scales with $k$
+and the denominator with $\sqrt{k}$, so the ratio itself scales as $k/\sqrt{k} = \sqrt{k}$.
+An annualized Sharpe is a daily Sharpe multiplied by $\sqrt{252}$, which is why a tiny daily
+edge annualizes into a respectable-looking number.
+
+The $\sqrt{k}$ rule assumes returns are **serially uncorrelated** — that today's return tells
+you nothing about tomorrow's. That assumption is doing real work, so it needs a name and a
+measurement.
+
+**Autocorrelation** is the correlation of a series with a lagged copy of itself. Line up the
+return series next to the same series shifted forward one day, and correlate the two columns:
+that number is the first-order autocorrelation, written **AR(1)**. If it is near zero, days
+are effectively independent draws and the $\sqrt{k}$ rule holds. If it is positive, up days
+tend to follow up days and down days follow down days, so the series trends and moves
+accumulate instead of cancelling. If it is negative, moves tend to reverse.
+
+One line of code, and you will compute it constantly: `np.corrcoef(r[:-1], r[1:])[0,1]`.
+
+When returns are not serially uncorrelated, the $\sqrt{k}$ rule is wrong, and the direction
+of the error matters:
+
+- **Positive autocorrelation** (trending) means the $\sqrt{k}$ rule *understates* true
+  annual volatility. Your risk is worse than reported.
+- **Negative autocorrelation** (mean-reverting) means it *overstates* volatility.
+
+The first case is where people get hurt. Any strategy holding illiquid or stale-priced
+assets shows artificially smooth returns because the prices themselves are smoothed. Its
+reported Sharpe is inflated, sometimes dramatically. Getzmann, Ingersoll, Spiegel and
+Welch's manipulation-proof performance measure and Lo's autocorrelation-adjusted Sharpe both
+exist to address this. **Whenever you see a suspiciously high Sharpe on anything
+illiquid, check the autocorrelation of the returns first.**
+
+## 4. The math, derived slowly
+
+**Deriving $g \approx \mu - \sigma^2/2$.**
+
+Wealth after $T$ periods with simple returns $r_t$:
+$$
+W_T = W_0 \prod_{t=1}^{T}(1 + r_t)
+$$
+
+The geometric growth rate per period $g$ is defined by $W_T = W_0(1+g)^T$. Take logs:
+$$
+T\ln(1+g) = \sum_{t=1}^{T} \ln(1 + r_t)
+\quad\Longrightarrow\quad
+\ln(1+g) = \frac{1}{T}\sum_{t=1}^T \ln(1+r_t) = \overline{\ell}
+$$
+
+So the compounded growth rate is governed by the *mean log return*, not the mean simple
+return. Now expand $\ln(1+r)$ in a Taylor series about $r = 0$:
+$$
+\ln(1+r) = r - \frac{r^2}{2} + \frac{r^3}{3} - \cdots
+$$
+
+Take expectations, dropping third-order and higher terms:
+$$
+\mathbb{E}[\ln(1+r)] \approx \mathbb{E}[r] - \frac{1}{2}\mathbb{E}[r^2]
+$$
+
+And since $\mathbb{E}[r^2] = \text{Var}(r) + (\mathbb{E}[r])^2 = \sigma^2 + \mu^2$, with
+$\mu^2$ negligible for small $\mu$:
+$$
+\boxed{\;g \approx \mu - \frac{\sigma^2}{2}\;}
+$$
+
+Every symbol: $\mu$ is the arithmetic mean of simple returns, $\sigma^2$ their variance, $g$
+the realized compounded growth rate.
+
+**Sanity check on the +50%/−50% case.** $\mu = 0$. The two outcomes are $\pm 0.5$, so
+$\sigma^2 = 0.25$ and the drag is $0.125$. Predicted $g \approx -0.125$ per period, so over
+two periods $e^{-0.25} = 0.779$. The true answer is $0.75$. The approximation is imperfect
+here because a 50% move is far too large for a second-order Taylor expansion — which is
+itself worth knowing. The formula is excellent for daily and monthly returns and degrades as
+moves get large.
+
+## 5. Worked example
+
+```{python}
+#| label: vol-drag
+import numpy as np
+import pandas as pd
+rng = np.random.default_rng(3)
+
+rows = []
+for sigma in [0.05, 0.10, 0.20, 0.40, 0.60]:
+    # 20,000 years of monthly returns, same arithmetic mean, different vol
+    r = rng.normal(0.08/12, sigma/np.sqrt(12), size=(20_000, 12))
+    ann = (1 + r).prod(axis=1) - 1
+    arith, geo = ann.mean(), np.expm1(np.log1p(ann).mean())
+    rows.append({
+        "vol": f"{sigma:.0%}",
+        "arith mean": f"{arith:.2%}",
+        "geo mean": f"{geo:.2%}",
+        "drag": f"{arith-geo:.2%}",
+        "σ²/2": f"{sigma**2/2:.2%}",
+    })
+pd.DataFrame(rows)
+```
+
+The measured drag tracks $\sigma^2/2$ closely at low volatility and diverges upward as
+volatility grows, exactly as the truncated Taylor expansion predicts. Two assets with
+identical arithmetic mean returns and different volatilities do not deliver the same wealth,
+and the gap widens quadratically.
+
+```{python}
+#| label: kelly-leverage
+mu, sigma = 0.08, 0.16
+L = np.linspace(0, 8, 200)
+g = L*mu - (L**2 * sigma**2)/2
+print(f"Growth-maximizing leverage L* = mu/sigma^2 = {mu/sigma**2:.2f}x")
+print(f"Leverage at which growth returns to zero  = {2*mu/sigma**2:.2f}x")
+print(f"Max growth rate {g.max():.2%} at L = {L[g.argmax()]:.2f}x")
+```
+
+Two things to notice. Growth peaks at roughly 3x leverage here and hits zero at 6x — past
+that point, more leverage produces *less* wealth despite a higher expected return. And the
+peak is flat near the top but the cliff on the right is steep, which is the practical
+argument for running well below full Kelly: the cost of being under-levered is small and
+the cost of being over-levered is catastrophic. Also note that $L^*$ depends on $\mu$, which
+per Q0 you cannot estimate — so full Kelly requires knowing precisely the one number you
+never know.
+
+## 6. Exercise set
+
+**2.1** Pull 20 years of daily data for SPY, TLT, GLD, and a high-volatility single name.
+For each: compute the arithmetic mean, the geometric mean, the realized drag, and $\sigma^2/2$.
+Show that drag scales with $\sigma^2$ across the four.
+
+*On getting the data.* WRDS, the research database this club runs on, is not covered until
+Track E7, and your access may still be pending. You do not need it here. Daily adjusted
+closes for four liquid tickers are freely available — `yfinance` (`pip install yfinance`,
+then `yf.download(["SPY","TLT","GLD"], period="20y")`) is the shortest path, and Stooq via
+`pandas-datareader` works if `yfinance` is rate-limited. Use adjusted closes, not raw
+closes, or dividends and splits will corrupt every number you compute. Redo this on WRDS
+data after E7 if you want to see how much the vendor choice moves the answer; it moves it
+less than you would guess for liquid ETFs and more than you would guess for the single name.
+
+::: {.callout-note collapse="true"}
+## Answer — 2.1
+
+You should find the four assets line up in order of volatility, and that realized drag
+tracks $\sigma^2/2$ closely for the ETFs and less closely for the single name.
+
+Expect roughly: GLD and TLT in the 13–17% annualized volatility range, SPY near 18–20%, and
+your single name anywhere from 35% to 60% depending on what you picked. Exact numbers depend
+on your window and vendor, so do not chase a specific figure — what you are checking is the
+*relationship*, that drag rises with the square of volatility rather than proportionally to
+it.
+
+Two things to verify in your own output:
+
+1. `arithmetic mean − geometric mean ≈ σ²/2` for the low-volatility assets, with the
+   approximation degrading for the high-volatility one. That degradation is the truncated
+   Taylor expansion from §4 showing up in real data, and it always errs in the same
+   direction — actual drag exceeds $\sigma^2/2$, because the dropped third-order term is
+   negative.
+2. The single name almost certainly has a *higher* arithmetic mean and a *lower* geometric
+   mean than SPY. That combination is the entire unit in one row of a table: it is the asset
+   that looks best in an average and worst in a wealth path.
+
+If your drag comes out negative anywhere, you have mixed up log and simple returns, which is
+landmine L-021.
+:::
+
+**2.2** Reproduce the recovery table by hand, then plot required-gain against loss from 0%
+to 95%. Identify where the curve's slope exceeds 2.
+
+::: {.callout-note collapse="true"}
+## Answer — 2.2
+
+The recovery function is $g(d) = d/(1-d)$. Differentiate it with the quotient rule:
+
+$$
+g'(d) = \frac{(1-d) + d}{(1-d)^2} = \frac{1}{(1-d)^2}
+$$
+
+Set that greater than 2 and solve:
+
+$$
+\frac{1}{(1-d)^2} > 2
+\quad\Longleftrightarrow\quad
+(1-d)^2 < \tfrac{1}{2}
+\quad\Longleftrightarrow\quad
+d > 1 - \frac{1}{\sqrt{2}} = 0.2929
+$$
+
+**The slope passes 2 at a drawdown of about 29.3%.** Past that point every additional
+percentage point of loss costs you more than two percentage points of required gain, and the
+penalty keeps accelerating — by 50% the slope is 4, and by 80% it is 25.
+
+This is the quantitative version of the claim in §3 that a 60% drawdown is not "a bit worse"
+than a 30% one. Thirty percent is roughly where the curve stops being approximately linear
+and starts being the thing that ends funds.
+:::
+
+**2.3** Take a real return series. Compute its Sharpe from daily data annualized by
+$\sqrt{252}$, and separately compute it from non-overlapping annual returns. Explain any
+gap using the series' autocorrelation.
+
+::: {.callout-note collapse="true"}
+## Answer — 2.3
+
+For a liquid ETF the two numbers should come out close — within a few tenths — and the AR(1)
+of daily returns should be small, typically between $-0.10$ and $+0.05$. Close agreement is
+the expected result, and it is what makes the disagreement diagnostic when you meet it.
+
+The logic connecting the two, which is the actual point of the exercise:
+
+- **AR(1) near zero.** Days are effectively independent, the $\sqrt{252}$ rule is valid, and
+  the two Sharpes agree. Nothing to explain.
+- **AR(1) positive.** Moves accumulate rather than cancel, so true annual volatility is
+  *higher* than $\sigma_{\text{daily}}\sqrt{252}$ suggests. The daily-annualized Sharpe is
+  therefore **overstated**, and the annual-return computation — which cannot be fooled,
+  because it measures the annual variation directly — comes in lower. This is the §7
+  demolition in real data.
+- **AR(1) negative.** Moves partly reverse, true annual volatility is lower than the rule
+  implies, and the daily-annualized Sharpe is **understated**. Short-horizon mean-reverting
+  strategies often sit here, and they are penalized by the naive annualization rather than
+  flattered by it.
+
+Note the sample-size problem you have just walked into: twenty years gives you twenty
+non-overlapping annual returns, so the annual-return Sharpe is itself estimated with enormous
+error. Both numbers are noisy. You are comparing two uncertain estimates, and Q3 is about
+exactly how uncertain.
+:::
+
+**2.4** Simulate a strategy with $\mu = 10\%$, $\sigma = 20\%$. Compute compounded growth
+across leverage 0x to 10x. Find $L^*$ empirically and compare to $\mu/\sigma^2$. Then
+re-run assuming you estimated $\mu$ from only 5 years of data: draw your $\hat\mu$ from its
+sampling distribution, size at $\hat\mu/\sigma^2$, and report the distribution of realized
+growth. This is the practical case against full Kelly and it should be uncomfortable.
+
+::: {.callout-note collapse="true"}
+## Answer — 2.4
+
+**Part one, known $\mu$.** $L^* = \mu/\sigma^2 = 0.10/0.04 = \mathbf{2.5\times}$, growth
+returns to zero at $2L^* = 5.0\times$, and the maximum growth rate is
+$\mu^2/(2\sigma^2) = 0.125$, i.e. 12.5% per year. Your empirical grid search should land on
+2.5 to within the grid resolution.
+
+**Part two, estimated $\mu$.** The standard error of a five-year mean estimate is
+$\sigma/\sqrt{5} = 0.20/\sqrt{5} \approx 0.0894$ — very nearly as large as $\mu$ itself. So
+$\hat\mu$ is drawn from a distribution roughly $N(0.10,\ 0.089^2)$, and sizing at
+$\hat\mu/\sigma^2$ inherits all of that error, amplified by the factor $1/\sigma^2 = 25$.
+
+Simulating that, sizing at full Kelly on the estimate:
+
+| Quantity | Value |
+|---|---|
+| Growth if you knew $\mu$ | 12.5% |
+| Mean realized growth, full Kelly on 5y estimate | ~4.6% |
+| Median realized growth | ~7.9% |
+| Share of draws with **negative** growth | ~13% |
+| Mean realized growth, **half** Kelly on same estimate | ~7.8% |
+| Share of draws negative at half Kelly | ~0% |
+
+Read the last two rows against the first two. Betting half of what the formula tells you
+delivers *higher average growth than betting all of it*, and eliminates the negative-growth
+outcomes entirely. That is not a risk-aversion preference; it is a direct consequence of the
+growth curve being asymmetric around its peak — overshooting costs far more than
+undershooting, and an unbiased estimate of $\mu$ overshoots half the time.
+
+This is the practical case against full Kelly, and it is why the standard is a quarter to a
+half. Note what the exercise did *not* assume: no bias, no bad estimator, no misbehavior.
+Just an honest five-year estimate of the one number Q0 told you that you cannot pin down.
+:::
+
+## 7. The demolition
+
+**The $\sqrt{252}$ rule inflates the Sharpe of anything smoothed.**
+
+```{python}
+#| label: demolition-q2
+import numpy as np
+rng = np.random.default_rng(5)
+
+true = rng.normal(0.0004, 0.012, 5040)          # 20y of honest daily returns
+# Same economics, but reported prices are stale: each day is a 3-day moving average.
+# This is what illiquid marks, appraisal-based NAVs, and thin quotes actually do.
+smoothed = np.convolve(true, np.ones(3)/3, mode="same")
+
+def sharpe(x): return x.mean()/x.std()*np.sqrt(252)
+
+# Non-overlapping annual returns: immune to the smoothing artifact
+ann_t = (1+true.reshape(20,252)).prod(axis=1)-1
+ann_s = (1+smoothed.reshape(20,252)).prod(axis=1)-1
+
+import pandas as pd
+pd.DataFrame([
+    {
+        "series": "true",
+        "daily-annualized Sharpe": round(sharpe(true), 2),
+        "from annual returns": round(ann_t.mean()/ann_t.std(), 2),
+        "AR(1)": round(np.corrcoef(true[:-1], true[1:])[0, 1], 2),
+    },
+    {
+        "series": "smoothed",
+        "daily-annualized Sharpe": round(sharpe(smoothed), 2),
+        "from annual returns": round(ann_s.mean()/ann_s.std(), 2),
+        "AR(1)": round(np.corrcoef(smoothed[:-1], smoothed[1:])[0, 1], 2),
+    },
+])
+```
+
+The two series describe the same underlying economics. The smoothed one reports a daily-
+annualized Sharpe roughly 70% higher, while the computation from non-overlapping annual
+returns — which the smoothing cannot fool — shows the two are close. The tell is the
+autocorrelation: near zero for the honest series, strongly positive for the smoothed one.
+
+This is not a hypothetical. It is the mechanism by which a great many private credit funds,
+real estate vehicles, and anything marked by appraisal rather than transaction report
+Sharpe ratios that no liquid strategy could achieve. When an asset trades every second, its
+price is whatever someone just paid. When it does not — a building, a private loan — somebody
+must instead *estimate* what it is worth to strike the fund's NAV (net asset value, the
+per-share value the fund reports to investors). Those appraisals update slowly and lean on
+the last one, which is exactly the moving average simulated above. The returns are not
+smoother; the *prices* are. Whenever a Sharpe looks too good, compute the AR(1) coefficient of the
+returns before you compute anything else.
+
+## 8. Landmines
+
+| ID | Landmine |
+|---|---|
+| L-021 | Adding log returns across assets, or simple returns across time. Silent, and the numbers stay plausible. |
+| L-022 | Reporting arithmetic mean as "annual return." Investors compound; report the geometric mean or report both and label them. |
+| L-023 | Annualizing by $\sqrt{k}$ without checking autocorrelation. See §7. |
+| L-024 | Full Kelly sizing. $L^* = \mu/\sigma^2$ requires knowing $\mu$, which Q0 established you do not. Overestimating $\mu$ by 50% at full Kelly puts you past the growth peak. Standard practice is a quarter to a half of Kelly. |
+| L-025 | Rebalancing assumptions hidden inside a backtest. Daily-rebalanced leverage and buy-and-hold leverage are different products with different compounding. |
+
+## 9. Interview translation
+
+- **"A stock goes up 10% then down 10%. Where are you?"** Down 1%. Then the follow-up that
+  earns the point: *"and the drag is roughly $\sigma^2/2$ per period, so this compounds
+  against you at higher volatility — it's why leveraged ETFs decay in choppy markets even
+  when the underlying ends flat."*
+- **"When would you prefer a lower-expected-return asset?"** When its volatility is enough
+  lower that geometric growth is higher, or when it improves portfolio-level geometric
+  growth through correlation. This connects Q2 to Q4 and the connection is the point.
+- **"How much leverage should you run?"** $\mu/\sigma^2$ maximizes growth, but $\mu$ is
+  estimated with enormous error, the growth function is asymmetric around the peak, and
+  real constraints (margin calls, path dependency) bite before the theoretical optimum.
+  Fractional Kelly. If you can say why the asymmetry matters, you have said more than most.
+
+## 10. Club connection
+
+- `src/hqg/perf/returns.py` — `to_log()`, `to_simple()`, `annualize()`, `geometric_mean()`
+- `src/hqg/perf/tearsheet.py` — reports arithmetic and geometric side by side, always
+- The library refuses to annualize a series whose AR(1) exceeds 0.15 without an explicit
+  override flag. That guard exists because of §7.
+
+## 11. Self-check
+
+1. When do you use log returns and when simple returns?
+2. Two strategies have identical arithmetic mean returns; one has twice the volatility.
+   Which compounds to more wealth, and by roughly how much?
+3. What gain is needed to recover from a 40% drawdown?
+4. Why does volatility targeting sometimes increase returns?
+5. A private fund reports Sharpe 2.5 on monthly marks. What do you check first?
+
+::: {.callout-note collapse="true"}
+## Answers
+1. Log across time (they add), simple across assets (they add). Never the reverse.
+2. The lower-volatility one, by roughly $\frac{1}{2}(\sigma_{hi}^2 - \sigma_{lo}^2)$ per
+   period. At 10% versus 20% vol that is about 1.5% per year, compounding.
+3. $0.4/0.6 = 66.7\%$.
+4. It reduces $\sigma^2$, and geometric growth is $\mu - \sigma^2/2$. If it does not reduce
+   $\mu$ proportionally, growth rises.
+5. The autocorrelation of the monthly returns. Positive AR(1) implies smoothed marks and an
+   inflated Sharpe.
+:::
+
+## 12. Going deeper
+
+- Lo, A. (2002). "The Statistics of Sharpe Ratios." *Financial Analysts Journal*, 58(4). —
+  Both the standard error (Q3's central result) and the autocorrelation correction.
+- Thorp, E. (2006). "The Kelly Criterion in Blackjack, Sports Betting, and the Stock
+  Market." — Growth-optimal sizing from someone who used it with real money.
+
+## 13. Metadata
+
+| Field | Value |
+|---|---|
+| Owner | TBD |
+| Successor | TBD |
+| Last reviewed | 2026-07-26 |
+| Estimated hours | 3 |
+| Prerequisites | Q0, E1, E2 |

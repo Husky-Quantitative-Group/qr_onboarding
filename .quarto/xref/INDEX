@@ -1,0 +1,50 @@
+{
+  "schedule/semester-plan.md": {
+    "semester-plan.html": "be591551"
+  },
+  "curriculum/q3-track-records.qmd": {
+    "q3-track-records.html": "74c77686"
+  },
+  "curriculum/q2-return-arithmetic.qmd": {
+    "q2-return-arithmetic.html": "0d20d451"
+  },
+  "curriculum/q1-whose-money.qmd": {
+    "q1-whose-money.html": "66a2a1ea"
+  },
+  "curriculum/q0-prerequisites.qmd": {
+    "q0-prerequisites.html": "627d2684"
+  },
+  "curriculum/SPECS.md": {
+    "SPECS.html": "e7633800"
+  },
+  "curriculum/q4-diversification.qmd": {
+    "q4-diversification.html": "a845af90"
+  },
+  "solutions/q1_mechanism_audit_key.md": {
+    "q1_mechanism_audit_key.html": "1eb42cc1"
+  },
+  "index.qmd": {
+    "index.html": "aa45c0a0"
+  },
+  "CONTRIBUTING.md": {
+    "CONTRIBUTING.html": "00d5ed03"
+  },
+  "governance/promotion-gate.md": {
+    "promotion-gate.html": "0369f071"
+  },
+  "governance/evaluation-standard.md": {
+    "evaluation-standard.html": "30a34d41"
+  },
+  "governance/landmines.md": {
+    "landmines.html": "5b36a27d"
+  },
+  "governance/memo-template.md": {
+    "memo-template.html": "d5cd965a"
+  },
+  "career/c4-probability-brainteasers.qmd": {
+    "c4-probability-brainteasers.html": "8ebc261c"
+  },
+  "career/c6-market-making-games.qmd": {
+    "c6-market-making-games.html": "3d4ae319"
+  }
+}

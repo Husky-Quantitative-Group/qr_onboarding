@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>specs – HQG Quantitative Research</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-445b8638c3d06994fee0907d791121c4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">HQG Quantitative Research</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-track-q" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Track Q</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-track-q">    
+        <li>
+    <a class="dropdown-item" href="../curriculum/q0-prerequisites.html">
+ <span class="dropdown-text">Q0. Prerequisites and Diagnostic</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../curriculum/q1-whose-money.html">
+ <span class="dropdown-text">Q1. Whose Money Are You Taking?</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../curriculum/q2-return-arithmetic.html">
+ <span class="dropdown-text">Q2. The Arithmetic of Returns</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../curriculum/q3-track-records.html">
+ <span class="dropdown-text">Q3. What a Track Record Actually Tells You</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../curriculum/q4-diversification.html">
+ <span class="dropdown-text">Q4. Why Diversification Is the Only Free Lunch</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-track-c" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Track C</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-track-c">    
+        <li>
+    <a class="dropdown-item" href="../career/c4-probability-brainteasers.html">
+ <span class="dropdown-text">C4. Probability and Brainteasers</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../career/c6-market-making-games.html">
+ <span class="dropdown-text">C6. Market Making and Trading Games</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link active" href="../curriculum/SPECS.html" aria-current="page"> 
+<span class="menu-text">Unwritten Units (specs)</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/husky-quant/onboarding"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#build-specifications-q5q14-track-e-track-c" id="toc-build-specifications-q5q14-track-e-track-c" class="nav-link active" data-scroll-target="#build-specifications-q5q14-track-e-track-c">Build Specifications: Q5–Q14, Track E, Track C</a></li>
+  <li><a href="#track-q" id="toc-track-q" class="nav-link" data-scroll-target="#track-q">Track Q</a>
+  <ul class="collapse">
+  <li><a href="#q5.-the-efficient-frontier-and-why-it-does-not-survive-contact-with-reality" id="toc-q5.-the-efficient-frontier-and-why-it-does-not-survive-contact-with-reality" class="nav-link" data-scroll-target="#q5.-the-efficient-frontier-and-why-it-does-not-survive-contact-with-reality">Q5. The Efficient Frontier and Why It Does Not Survive Contact With Reality</a></li>
+  <li><a href="#q6.-is-your-idea-actually-new" id="toc-q6.-is-your-idea-actually-new" class="nav-link" data-scroll-target="#q6.-is-your-idea-actually-new">Q6. Is Your Idea Actually New?</a></li>
+  <li><a href="#q7.-data-is-where-research-goes-to-die" id="toc-q7.-data-is-where-research-goes-to-die" class="nav-link" data-scroll-target="#q7.-data-is-where-research-goes-to-die">Q7. Data Is Where Research Goes to Die</a></li>
+  <li><a href="#q8.-the-simulator-is-your-epistemology" id="toc-q8.-the-simulator-is-your-epistemology" class="nav-link" data-scroll-target="#q8.-the-simulator-is-your-epistemology">Q8. The Simulator Is Your Epistemology</a></li>
+  <li><a href="#q9.-costs-capacity-and-friction" id="toc-q9.-costs-capacity-and-friction" class="nav-link" data-scroll-target="#q9.-costs-capacity-and-friction">Q9. Costs, Capacity, and Friction</a></li>
+  <li><a href="#q10.-how-to-not-fool-yourself" id="toc-q10.-how-to-not-fool-yourself" class="nav-link" data-scroll-target="#q10.-how-to-not-fool-yourself">Q10. How to Not Fool Yourself</a></li>
+  <li><a href="#q11.-orthogonality-done-properly" id="toc-q11.-orthogonality-done-properly" class="nav-link" data-scroll-target="#q11.-orthogonality-done-properly">Q11. Orthogonality Done Properly</a></li>
+  <li><a href="#q12.-the-pm-layer" id="toc-q12.-the-pm-layer" class="nav-link" data-scroll-target="#q12.-the-pm-layer">Q12. The PM Layer</a></li>
+  <li><a href="#q13.-the-research-process" id="toc-q13.-the-research-process" class="nav-link" data-scroll-target="#q13.-the-research-process">Q13. The Research Process</a></li>
+  <li><a href="#q14.-capstone-the-replication-apprenticeship" id="toc-q14.-capstone-the-replication-apprenticeship" class="nav-link" data-scroll-target="#q14.-capstone-the-replication-apprenticeship">Q14. Capstone: The Replication Apprenticeship</a></li>
+  </ul></li>
+  <li><a href="#track-e-engineering" id="toc-track-e-engineering" class="nav-link" data-scroll-target="#track-e-engineering">Track E — Engineering</a></li>
+  <li><a href="#track-c-career-and-communication" id="toc-track-c-career-and-communication" class="nav-link" data-scroll-target="#track-c-career-and-communication">Track C — Career and Communication</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><h1 class="title display-7"></h1></header><div class="quarto-title-block"><div class="quarto-title-tools-only"><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+
+
+
+
+<section id="build-specifications-q5q14-track-e-track-c" class="level1">
+<h1>Build Specifications: Q5–Q14, Track E, Track C</h1>
+<p>Q0–Q4, C4, and C6 are written. These are the specs for everything else.</p>
+<hr>
+</section>
+<section id="track-q" class="level1">
+<h1>Track Q</h1>
+<section id="q5.-the-efficient-frontier-and-why-it-does-not-survive-contact-with-reality" class="level2">
+<h2 class="anchored" data-anchor-id="q5.-the-efficient-frontier-and-why-it-does-not-survive-contact-with-reality">Q5. The Efficient Frontier and Why It Does Not Survive Contact With Reality</h2>
+<p><strong>Claim.</strong> You will be able to derive mean-variance optimization from scratch and explain why the people who understand it best use it least.</p>
+<p><strong>Why this exists.</strong> Every finance course teaches the frontier as the answer. It is more usefully understood as a beautifully clear statement of a problem you cannot solve, because its inputs are exactly the quantities Q3 proved you cannot estimate.</p>
+<p><strong>Concept note.</strong> - Mean-variance optimization, the frontier, the tangency portfolio, the capital market line - Two-fund separation, and what it means that everyone should hold the same risky portfolio - Solve two-asset and three-asset cases by hand with Lagrange multipliers - Then the dismantling: estimation error in expected returns dominates everything. Michaud (1989) called it an error maximizer. The mechanism is that the optimizer treats an estimate of 8% and an estimate of 6% as though the difference were known, when Q3 says the standard error on each is several percentage points. - Covariance estimation: <span class="math inline">\(N\)</span> assets requires <span class="math inline">\(N(N+1)/2\)</span> parameters. For 100 assets that is 5,050 parameters from a few thousand observations. The sample covariance matrix is singular or near-singular whenever <span class="math inline">\(T &lt; N\)</span>, and inverting a near-singular matrix amplifies noise without limit. - Partial fixes: shrinkage (Ledoit–Wolf 2004), constraints as implicit shrinkage (Jagannathan and Ma 2003), risk parity, equal risk contribution, hierarchical risk parity (López de Prado 2016) - The honest summary: the frontier is right about the <em>structure</em> of the problem and useless as a procedure with estimated inputs.</p>
+<p><strong>Demolition.</strong> Optimize on five years, hold out five years, compare against 1/N across several universes. 1/N wins on most of them. Then perturb expected returns by 10% and show the optimal weights swinging violently while the frontier itself barely moves — the objective function is flat near the optimum, so the argmax is unstable even where the max is not. That distinction is the whole unit in one picture.</p>
+<p><strong>Interview.</strong> “Why don’t practitioners use mean-variance optimization?” / “How would you estimate a covariance matrix for 500 assets with 3 years of data?” (shrinkage, factor structure, or reduce the problem) / “When does 1/N beat optimization?”</p>
+<p><strong>Citations.</strong> Markowitz (1952) <em>JF</em>; Michaud (1989) <em>FAJ</em>; DeMiguel, Garlappi and Uppal (2009) <em>RFS</em>; Ledoit and Wolf (2004) <em>JPM</em>.</p>
+<p><strong>Est. hours: 5. Prereqs: Q0, Q3, Q4.</strong></p>
+<hr>
+</section>
+<section id="q6.-is-your-idea-actually-new" class="level2">
+<h2 class="anchored" data-anchor-id="q6.-is-your-idea-actually-new">Q6. Is Your Idea Actually New?</h2>
+<p><strong>Claim.</strong> You will be able to determine whether a strategy has alpha or has merely rediscovered a documented factor, and you will hold a properly skeptical prior about the published anomaly literature.</p>
+<p><strong>Why this exists.</strong> The most common outcome of a first research project is rediscovering value or momentum without realizing it. The second most common is finding an effect that does not replicate. Both are cheap to detect and expensive to miss.</p>
+<p><strong>Concept note.</strong> - CAPM, then Fama–French three-factor (1993), Carhart (1997), Fama–French five-factor (2015), Hou–Xue–Zhang q-factor (2015) - What a factor regression <em>means</em>: alpha is the intercept; the intercept is what remains after everything already known. Interpreting the t-statistic on alpha. Spanning tests. - Getting the factor data: Ken French’s data library is free and canonical. Use it. - The replication crisis, stated at full strength: - Hou, Xue and Zhang (2020) replicated 452 anomalies; the large majority failed to clear conventional significance under value weighting with NYSE breakpoints - Harvey, Liu and Zhu (2016): given the scale of the collective search, a t-statistic hurdle near 3.0 is appropriate, not 2.0 - McLean and Pontiff (2016): roughly 58% decline in predictability post-publication - <strong>Universe and weighting choices change conclusions more than signal choices do.</strong> Equal versus value weighting, NYSE versus all-listed breakpoints, micro-cap inclusion. This is the practical lesson and it deserves more space than the factor models.</p>
+<p><strong>Demolition.</strong> Take a strategy the cohort built in Q1–Q4 and regress it on FF5 + momentum. Most will show no surviving alpha. Then, the sharper half: take one <em>published</em> anomaly, implement it three ways (equal-weight all-listed / value-weight all-listed / value-weight NYSE breakpoints) and show the reported effect ranging from strong to nonexistent depending only on choices the paper mentions in a footnote.</p>
+<p><strong>Interview.</strong> “How do you know your signal isn’t just value?” / “What’s your prior on a published anomaly replicating?” / “Why does value weighting matter?”</p>
+<p><strong>Citations.</strong> Fama and French (1993) <em>JFE</em>; Hou, Xue and Zhang (2020) <em>RFS</em>; Harvey, Liu and Zhu (2016) <em>RFS</em>.</p>
+<p><strong>Est. hours: 5. Prereqs: Q3, Q4, E7.</strong></p>
+<hr>
+</section>
+<section id="q7.-data-is-where-research-goes-to-die" class="level2">
+<h2 class="anchored" data-anchor-id="q7.-data-is-where-research-goes-to-die">Q7. Data Is Where Research Goes to Die</h2>
+<p><strong>Claim.</strong> You will treat every dataset as guilty until proven innocent, and you will know the specific ways WRDS data will mislead you.</p>
+<p><strong>Why this exists.</strong> This is the highest-value unit in the curriculum by expected impact and the one people most want to skip. Look-ahead bias does not announce itself. It manifests as unusually good results, which is exactly the outcome that suppresses scrutiny.</p>
+<p><strong>Concept note.</strong> - Point-in-time versus restated data. Compustat’s standard files are restated; you need unrestated/PIT versions to know what was knowable on a date. - Taxonomy of look-ahead: restatement, index membership, universe construction, survivorship, and the subtle one — using a full-sample statistic (a mean, a standard deviation, a winsorization threshold) computed over data that includes the future. - Survivorship and <strong>delisting returns</strong>. CRSP is survivorship-free only if you merge the delisting return file. Shumway (1997) documented the bias; it concentrates in small and distressed names, which is exactly where students look. - <strong>Universe definition as a versioned first-class research object</strong>: price filter, ADV filter, exchange filter, share class handling, breakpoint source. Version it, name it, cite the version in every memo. - Corporate actions, splits, ticker recycling, share class handling - IBES adjustment issues: adjusted files can misrepresent historical estimate <em>levels</em>; unadjusted plus your own adjustment is safer - The canonical loader. Nobody touches raw files. Everyone calls the same function. If two members’ “monthly returns” disagree, all comparison across the club is meaningless and you will not notice for a year. - The landmine registry, and the norm that finding a landmine is high status</p>
+<p><strong>Demolition — the most memorable exercise in the curriculum.</strong> Two parts. (a) Take a working strategy and deliberately introduce look-ahead — use next day’s close for the signal, or normalize by full-sample volatility. Measure exactly how much fake alpha each bug manufactures. Members are consistently shocked by how much a “small” leak produces. (b) Provide a script with one planted look-ahead bug. Find it. Time-box it. Most will not find it inside an hour, which is the lesson.</p>
+<p><strong>Interview.</strong> “What’s survivorship bias and how would you check for it?” / “How do you ensure your backtest only uses information available at the time?” / “Your backtest Sharpe is 4. What do you check?”</p>
+<p><strong>Citations.</strong> Shumway (1997) <em>JF</em>; Hou, Xue and Zhang (2020) <em>RFS</em> (universe effects); WRDS documentation on Compustat PIT.</p>
+<p><strong>Est. hours: 6. Prereqs: E7.</strong> <em>Highest-priority unit after Q3.</em></p>
+<hr>
+</section>
+<section id="q8.-the-simulator-is-your-epistemology" class="level2">
+<h2 class="anchored" data-anchor-id="q8.-the-simulator-is-your-epistemology">Q8. The Simulator Is Your Epistemology</h2>
+<p><strong>Claim.</strong> You will understand that your backtester defines the boundary of what your organization is capable of knowing, and you will be able to audit one.</p>
+<p><strong>Concept note.</strong> - The thesis, stated directly and up front. - <strong>Three-stage separation, enforced in architecture:</strong> alpha (a forecast, per name per time) → portfolio construction (forecast + risk model + constraints → target positions) → execution (targets → fills and costs). Most student backtesters fuse all three; when something fails they cannot tell whether the signal, the sizing, or the costs were at fault. Separated, each stage is independently testable and independently teachable. This single architectural choice does more for research quality than any statistical technique. - The timing contract: signal computed with data available at <span class="math inline">\(t\)</span>, traded at <span class="math inline">\(t+1\)</span> open or VWAP over a stated window, with a stated lag. Written once, enforced by the framework, never chosen by individuals. - Vectorized for search, event-driven for validation, plus a test asserting the two agree on a reference strategy. When they diverge you have found a bug in one of them, which is the point. - Determinism: seeds, pinned environments, run manifests capturing code commit, data hash, config, environment. - <strong>Calibration.</strong> The simulator must reproduce published effect sizes for two or three canonical anomalies before anyone trusts it on anything novel. This is why we replicate crowded effects.</p>
+<p><strong>Demolition.</strong> Find the bugs in a provided backtester. There are three: one timing (signal uses same-day close), one survivorship (universe built from the current index), one accounting (returns compounded incorrectly across a rebalance). All three individually produce plausible-looking output. Provide the archived correct answer so members can confirm when they have found all three.</p>
+<p><strong>Interview.</strong> “Walk me through how you’d build a backtester.” / “What’s the difference between vectorized and event-driven backtesting?” / “How do you know your backtester is correct?”</p>
+<p><strong>Est. hours: 6. Prereqs: E5, E6, Q7.</strong></p>
+<hr>
+</section>
+<section id="q9.-costs-capacity-and-friction" class="level2">
+<h2 class="anchored" data-anchor-id="q9.-costs-capacity-and-friction">Q9. Costs, Capacity, and Friction</h2>
+<p><strong>Claim.</strong> You will know that transaction costs determine the answer more often than signals do, and you will be able to compute the turnover at which any strategy dies.</p>
+<p><strong>Concept note.</strong> - Spread costs, and why quoted spread understates realized cost - Market impact: <span class="math inline">\(\text{impact} \approx k\,\sigma\,(Q/\text{ADV})^{\alpha}\)</span> with <span class="math inline">\(\alpha\)</span> near 0.5. Almgren et al.&nbsp;(2005) estimate somewhat above 0.5; the square-root law is documented extensively in the Bouchaud line of work. <strong>The functional form matters far more than the constant</strong>, because a linear cost assumption makes capacity look infinite and turnover look free. - Borrow costs, hard-to-borrow flags, availability. A large share of published anomaly alpha lives in the short leg of small illiquid names where borrow is expensive or unavailable. Ignoring this is the second most common source of fake student results after look-ahead. - Turnover and the alpha budget: how much signal decay you can afford per unit of turnover - <strong>Capacity curves</strong>: Sharpe as a function of assumed AUM. Reframe for the cohort — a strategy that dies above $20mm is worthless to a pod and ideal for us. Capacity limits are our structural advantage, not a defect.</p>
+<p><strong>Demolition.</strong> Take a strategy that “works,” layer realistic costs, watch it die. Then solve for the turnover at which it breaks even, and separately for the AUM at which it breaks even. Finish by showing that the <em>ranking</em> of three strategies reverses when costs are included — the best gross strategy is not the best net strategy. That reversal is the point.</p>
+<p><strong>Interview.</strong> “How do transaction costs scale with size?” / “What’s the capacity of your strategy?” / “Why is a high-turnover strategy riskier than its backtest suggests?”</p>
+<p><strong>Citations.</strong> Almgren, Thum, Hauptmann and Li (2005); Frazzini, Israel and Moskowitz on realized institutional trading costs.</p>
+<p><strong>Est. hours: 5. Prereqs: Q8.</strong></p>
+<hr>
+</section>
+<section id="q10.-how-to-not-fool-yourself" class="level2">
+<h2 class="anchored" data-anchor-id="q10.-how-to-not-fool-yourself">Q10. How to Not Fool Yourself</h2>
+<p><strong>Claim.</strong> You will be able to state how much of your result is explained by the size of your search, and you will have the bookkeeping habits that make the calculation possible.</p>
+<p><strong>Concept note.</strong> - Multiple testing, family-wise error, the garden of forking paths - <strong>The research log.</strong> You cannot compute any adjusted statistic without knowing how many things you tried. Compute is worthless as a defense here; only bookkeeping is. - Deflated Sharpe ratio (Bailey and López de Prado 2014): adjusts for trial count, sample length, skew, kurtosis - Probability of backtest overfitting (Bailey, Borwein, López de Prado and Zhu 2014) - Purged k-fold cross-validation with embargo (López de Prado 2018). Standard k-fold leaks with overlapping labels; most students do not know this and their CV is meaningless. - Walk-forward analysis and its own failure modes - <strong>The parameter surface test.</strong> Plateau versus spike. A broad plateau suggests a real effect with a fuzzy optimum. A narrow spike is noise, always, regardless of height. Reject spikes on sight. Cheap, fast, and enormously informative. - Pre-registration: hypothesis, mechanism, prediction, kill criteria, committed to git before results exist - White’s Reality Check (2000) and Hansen’s SPA test (2005). Computationally expensive, which is precisely why the HPC is an advantage here.</p>
+<p><strong>Demolition.</strong> The full overfitting pipeline on random data: search aggressively, produce a beautiful equity curve, then compute the deflated Sharpe and watch it collapse to nothing. Then the second half, which is harder and better: have members reconstruct their <em>own</em> implicit trial count from a project they already did in Q1–Q9. They will find it is an order of magnitude higher than they assumed.</p>
+<p><strong>Interview.</strong> “How do you avoid overfitting?” (the answer is bookkeeping and pre-registration, not regularization) / “You tested 50 strategies and the best has a t-stat of 2.5. What do you conclude?” / “What’s wrong with k-fold CV on time series?”</p>
+<p><strong>Citations.</strong> Bailey and López de Prado (2014) <em>JPM</em>; Harvey, Liu and Zhu (2016) <em>RFS</em>; López de Prado (2018) <em>Advances in Financial Machine Learning</em>, ch.&nbsp;7 and 11.</p>
+<p><strong>Est. hours: 6. Prereqs: Q3, Q8.</strong> <em>Second-highest-priority unit.</em></p>
+<hr>
+</section>
+<section id="q11.-orthogonality-done-properly" class="level2">
+<h2 class="anchored" data-anchor-id="q11.-orthogonality-done-properly">Q11. Orthogonality Done Properly</h2>
+<p><strong>Claim.</strong> You will stop using correlation as your measure of diversification and start using exposure decomposition, and you will understand why screening on low correlation actively selects for noise.</p>
+<p><strong>Concept note.</strong> - Why correlation is not orthogonality. Two strategies at <span class="math inline">\(\rho = 0.05\)</span> can both be short convexity and die on the same Tuesday. Callback to Q0’s demolition. - <strong>Exposure decomposition instead of correlation.</strong> Regress each strategy on a common risk panel: market, size, value, momentum, quality, low-vol, plus <span class="math inline">\(\Delta\)</span>VIX, term spread, HY OAS, the dollar, oil, a liquidity proxy. Read the <em>loadings</em>. Two strategies both loading negatively on credit spread widening are not orthogonal regardless of correlation. The correlation matrix summarizes the past; the loadings are a statement about mechanism. - Conditional correlation and joint tail behavior. Correlations that rise in crises are not diversification. - <strong>The four axes</strong> (this is the substantive core): 1. <strong>Convexity.</strong> Concave — carry, mean reversion, short vol, liquidity provision, merger arb, credit: high hit rate, small consistent wins, rare catastrophic losses; you are paid an insurance premium. Convex — time-series trend, breakout, long vol: roughly 35–40% hit rate, small frequent losses, rare enormous wins; you pay a premium for crisis payoff. These are anti-correlated <strong>in the tail</strong> as a mechanical consequence of payoff structure, not as a fitted relationship. <strong>A book with no long-convexity leg is not an all-weather portfolio; it is a carry portfolio with good marketing.</strong> 2. <strong>Horizon.</strong> Information decays at different rates and the decay profiles are close to independent. A 3-day reversal and a 12-month momentum signal on the same universe have near-zero correlation. Three horizon bands on one idea gives more real diversification than one band on three ideas. 3. <strong>Mechanism.</strong> The Q1 taxonomy revisited with teeth. 4. <strong>Asset class.</strong> Different marginal investors, different constraints. - <strong>The screening bias.</strong> This is the sharpest idea in the unit and it goes at the end. Pure noise is uncorrelated with everything by construction, so a screen on (high backtest Sharpe, low correlation to existing book) structurally <em>favors</em> statistical flukes and rejects real signals that share economic DNA with what you own. Then the optimizer levers into the flukes, because that is what optimizers do with uncorrelated high-Sharpe assets. <strong>Orthogonality is a confirmation, never a criterion.</strong> You hunt for independent mechanisms and then verify the correlation is low.</p>
+<p><strong>Demolition.</strong> Construct two strategies with measured correlation below 0.10 that are both short convexity — for instance, an equity mean-reversion book and a short-vol overlay. Show four years of beautiful diversification, then show the joint loss in a stress window. Then run both through the exposure panel and show the loadings telling the truth that the correlation matrix concealed.</p>
+<p><strong>Interview.</strong> “How do you measure whether two strategies are diversifying?” / “Why do correlations rise in a crisis?” / “You have three strategies with pairwise correlations under 0.1. How comfortable are you?”</p>
+<p><strong>Citations.</strong> Moskowitz, Ooi and Pedersen (2012) <em>JFE</em>; Khandani and Lo (2007) on the August 2007 quant event.</p>
+<p><strong>Est. hours: 5. Prereqs: Q4, Q6, Q9.</strong></p>
+<hr>
+</section>
+<section id="q12.-the-pm-layer" class="level2">
+<h2 class="anchored" data-anchor-id="q12.-the-pm-layer">Q12. The PM Layer</h2>
+<p><strong>Claim.</strong> You will be able to build a portfolio-level allocator, and you will build it as a risk manager rather than a return forecaster because you will understand why the second one does not work.</p>
+<p><strong>Concept note.</strong> - Volatility targeting: the highest-value and lowest-glamour operation in portfolio construction. Direct attack on the <span class="math inline">\(\sigma^2/2\)</span> term from Q2. - Equal risk contribution, derived and implemented - Correlation clustering and cluster-level caps - Drawdown control, kill switches, de-risking rules, and the pre-commitment problem - Hierarchical risk parity as a covariance-instability-tolerant alternative - <strong>The doctrine, stated explicitly with a pointer back to Q4 §7:</strong> the allocator adds reliable value as a risk manager and unreliable-to-negative value as a return predictor. Evidence on strategy and factor timing is weak; Asness (2016) is the canonical skeptical piece and the burden of proof sits with the timers. - Regime conditioning and why the sample is too small: roughly five or six independent high-volatility episodes since 2010. <strong>You cannot fit a regime-conditional allocator on six observations.</strong> You will fit noise and call it a regime model. This is the single most common way sophisticated-looking quant research fails. - Capital allocation under parameter uncertainty; shrinkage toward equal weight</p>
+<p><strong>Demolition.</strong> Build an allocator over the club’s actual strategy set. Compare to equal weight and equal risk contribution out of sample. Be humbled a second time. The unit must open by stating that it will end this way and close by pointing back at Q4 §7. The loop is the pedagogy.</p>
+<p><strong>Interview.</strong> “How would you allocate across ten strategies?” / “Should you time your factor exposures?” / “How would you handle a strategy in drawdown?”</p>
+<p><strong>Citations.</strong> Asness (2016) <em>JPM</em>; López de Prado (2016) <em>JPM</em>; Maillard, Roncalli and Teïletche (2010) <em>JPM</em> on equal risk contribution.</p>
+<p><strong>Est. hours: 6. Prereqs: Q4, Q5, Q11.</strong></p>
+<hr>
+</section>
+<section id="q13.-the-research-process" class="level2">
+<h2 class="anchored" data-anchor-id="q13.-the-research-process">Q13. The Research Process</h2>
+<p><strong>Claim.</strong> You will be able to write and review a memo to HQG standard, and you will understand why the process constraints exist rather than merely following them.</p>
+<p><strong>Concept note.</strong> - The nine-section memo template (see <code>governance/memo-template.md</code>) - <strong>Section 3 in detail: predictions must specify where the effect should be weakest or absent</strong>, not only where it should be strongest. Confirming a predicted absence is far stronger evidence than confirming a presence, because data mining reliably manufactures effects but does not reliably manufacture effects that vanish exactly where theory says they should. - Pre-registration workflow in git; why the timestamp is the whole point - <strong>Adversarial review.</strong> Two reviewers. One reads for correctness. The second has an explicit assignment: <em>find the bug that makes this fake.</em> The red-team role rotates. Finding a fatal flaw is a celebrated outcome. If killing bad research is low-status, you will accumulate bad research. - Pre-specified kill criteria - The negative results database: schema, submission process, and why it is the club’s most valuable long-term asset. Ten years of honest negative results is something most small funds do not have. - The signal zoo: standard schema, registration, automatic correlation against club history - <strong>Default verdict is no.</strong></p>
+<p><strong>Demolition.</strong> Red-team an archived memo with a planted fatal flaw. Then red-team a real archived memo with <em>no</em> planted flaw and resist the urge to invent one. The second half is the harder skill and the one that matters: a reviewer who always finds something is as useless as one who never does.</p>
+<p><strong>Interview.</strong> This unit is the source of the research story in C3. Also: “How would you convince me your result is real?” / “Tell me about a project that failed.”</p>
+<p><strong>Est. hours: 4. Prereqs: Q10.</strong></p>
+<hr>
+</section>
+<section id="q14.-capstone-the-replication-apprenticeship" class="level2">
+<h2 class="anchored" data-anchor-id="q14.-capstone-the-replication-apprenticeship">Q14. Capstone: The Replication Apprenticeship</h2>
+<p><strong>The promotion gate.</strong> Not a lecture; a project.</p>
+<ul>
+<li>Assigned a published effect for which HQG holds an archived known answer</li>
+<li>Full pipeline: WRDS pull → universe construction → signal → backtest → costs → tearsheet → robustness → memo</li>
+<li>Result must match the archived answer within tolerance. <strong>A mismatch means a bug, and finding it is the real assignment.</strong></li>
+<li>Adversarial review by two inner-ring members</li>
+<li>Deliverable: a memo that could be published publicly with light editing</li>
+</ul>
+<p><strong>Leadership must complete the capstone before writing this unit</strong>, because the archived known answer is what makes the self-service model work. If you have not done it, you cannot check anyone else’s.</p>
+<p><strong>Est. hours: 25–40 over 4–6 weeks. Prereqs: all of Q0–Q13, E1–E8.</strong></p>
+<hr>
+</section>
+</section>
+<section id="track-e-engineering" class="level1">
+<h1>Track E — Engineering</h1>
+<p>Ten units. E1–E4 must complete before Q3. E5–E6 before Q8. E7 before Q6.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Unit</th>
+<th>Content</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>E1</strong></td>
+<td>Environment, git, GitHub flow, repo structure, branch/PR conventions</td>
+<td>Do not assume git literacy</td>
+</tr>
+<tr class="even">
+<td><strong>E2</strong></td>
+<td>numpy and pandas idioms that matter: vectorization, <code>groupby</code>, merge semantics, <strong>index alignment as a silent bug source</strong></td>
+<td>The alignment section prevents more bugs than everything else combined</td>
+</tr>
+<tr class="odd">
+<td><strong>E3</strong></td>
+<td>Panel data: the shape of financial data, MultiIndex, wide vs long, resampling, the calendar problem</td>
+<td>Trading calendars are harder than anyone expects</td>
+</tr>
+<tr class="even">
+<td><strong>E4</strong></td>
+<td>Plotting and the standard tearsheet; reading a tearsheet before producing one</td>
+<td>Output of E4 is used in every later unit</td>
+</tr>
+<tr class="odd">
+<td><strong>E5</strong></td>
+<td>Testing research code: pytest, fixtures, property-based tests for financial functions</td>
+<td>Untested research code is a liability, not an asset</td>
+</tr>
+<tr class="even">
+<td><strong>E6</strong></td>
+<td>Reproducibility: seeds, run manifests, environment pinning, content hashing</td>
+<td>Enables the archive to mean anything</td>
+</tr>
+<tr class="odd">
+<td><strong>E7</strong></td>
+<td><strong>WRDS access and the canonical loader.</strong> Registration, the Python API, what you may and may not touch directly</td>
+<td>Gate to Q6 and Q7</td>
+</tr>
+<tr class="even">
+<td><strong>E8</strong></td>
+<td>Contributing to the library: PR process, code review norms, docstring standard</td>
+<td>Required for promotion</td>
+</tr>
+<tr class="odd">
+<td><strong>E9</strong></td>
+<td><em>(Advanced)</em> HPC: Slurm basics, job arrays, embarrassingly parallel patterns</td>
+<td>See warning below</td>
+</tr>
+<tr class="even">
+<td><strong>E10</strong></td>
+<td><em>(Advanced)</em> SQL and storage: parquet, partitioning, query patterns</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>E9 carries a mandatory warning, stated in the unit itself.</strong> Compute without multiple-testing accounting is an overfitting machine, and a university cluster in the hands of enthusiastic undergraduates is the most efficient fake-alpha generator ever devised. The ability to run ten million parameter combinations does not help you find real effects; it guarantees you find spectacular fake ones, and the more compute you have the more convincing they become.</p>
+<p><strong>Invert the use. Compute raises the evidentiary bar; it does not widen the search.</strong> High- value uses: block bootstrap and permutation testing to generate the null distribution of your own strategy; White’s Reality Check and Hansen’s SPA; <strong>synthetic data validation</strong> — generate data with a known planted effect and verify the pipeline recovers it, then generate data with no effect and verify the pipeline finds nothing. That last one tests the tester, is entirely within reach, and almost no student organization does it.</p>
+<hr>
+</section>
+<section id="track-c-career-and-communication" class="level1">
+<h1>Track C — Career and Communication</h1>
+<p>Ten units, paced against recruiting calendars rather than the syllabus. Structured, not ambient advice.</p>
+<p><strong>C1. The landscape.</strong> Firm taxonomy: HFT, multi-strat pod, systematic macro, quantamental, sell-side quant, quant dev, exchange and market structure. What each actually hires for and what the day looks like. Members self-route rather than “applying to quant” as an undifferentiated category.</p>
+<p><strong>C2. Why we replicate famous things.</strong> The doctrine written out, with the three reasons from the README. Include worked examples of a strong and a weak research story side by side.</p>
+<p><strong>C3. The research story.</strong> Required shape: hypothesis → mechanism → test → what failed → why I believe the number after accounting for my search. Rehearsed, recorded, peer-critiqued. <strong>Tracked as a deliverable per senior member, not hoped for as a byproduct.</strong></p>
+<p><strong>C5. Coding interviews.</strong> Market-flavored rather than generic. Order book reconstruction, rolling statistics, event processing, time-series joins.</p>
+<p><strong>C7. Writing for publication.</strong> The public writeup standard, editorial review, cadence. Content strategy: honest replications of famous anomalies on updated samples, methodology writeups, open-sourced components, <strong>and negative results — which almost nobody publishes and which is therefore our differentiated niche.</strong> We have no capital to protect, so the usual secrecy instinct is pure cost for us.</p>
+<p><strong>C8. Portfolio and resume construction.</strong> What each member exits with, made explicit: N memos, X library contributions, one public writeup, one replication matching an archived answer.</p>
+<p><strong>C9. Alumni engine.</strong> Placement tracking, referral norms, returning speakers, and the obligation that placed alumni owe one hour per semester.</p>
+<p><strong>C10. Mock interview program.</strong> Scheduled, rubric-based, inner ring interviewing outer ring. Recorded where members consent.</p>
+
+
+<!-- -->
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
+        for (let i=0; i<cellDetails.length; i++) {
+          const details = cellDetails[i];
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Build Specifications: Q5–Q14, Track E, Track C</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>Q0–Q4, C4, and C6 are written. These are the specs for everything else.</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu"># Track Q</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">## Q5. The Efficient Frontier and Why It Does Not Survive Contact With Reality</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>**Claim.** You will be able to derive mean-variance optimization from scratch and explain</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>why the people who understand it best use it least.</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>**Why this exists.** Every finance course teaches the frontier as the answer. It is more</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>usefully understood as a beautifully clear statement of a problem you cannot solve, because</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>its inputs are exactly the quantities Q3 proved you cannot estimate.</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>**Concept note.**</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Mean-variance optimization, the frontier, the tangency portfolio, the capital market line</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Two-fund separation, and what it means that everyone should hold the same risky portfolio</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Solve two-asset and three-asset cases by hand with Lagrange multipliers</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Then the dismantling: estimation error in expected returns dominates everything. Michaud</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>  (1989) called it an error maximizer. The mechanism is that the optimizer treats an</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>  estimate of 8% and an estimate of 6% as though the difference were known, when Q3 says the</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>  standard error on each is several percentage points.</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Covariance estimation: $N$ assets requires $N(N+1)/2$ parameters. For 100 assets that is</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>  5,050 parameters from a few thousand observations. The sample covariance matrix is</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>  singular or near-singular whenever $T &lt; N$, and inverting a near-singular matrix amplifies</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>  noise without limit.</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Partial fixes: shrinkage (Ledoit–Wolf 2004), constraints as implicit shrinkage</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>  (Jagannathan and Ma 2003), risk parity, equal risk contribution, hierarchical risk parity</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>  (López de Prado 2016)</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The honest summary: the frontier is right about the *structure* of the problem and useless</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>  as a procedure with estimated inputs.</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>**Demolition.** Optimize on five years, hold out five years, compare against 1/N across</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>several universes. 1/N wins on most of them. Then perturb expected returns by 10% and show</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>the optimal weights swinging violently while the frontier itself barely moves — the</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>objective function is flat near the optimum, so the argmax is unstable even where the max is</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>not. That distinction is the whole unit in one picture.</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>**Interview.** "Why don't practitioners use mean-variance optimization?" / "How would you</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>estimate a covariance matrix for 500 assets with 3 years of data?" (shrinkage, factor</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>structure, or reduce the problem) / "When does 1/N beat optimization?"</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>**Citations.** Markowitz (1952) *JF*; Michaud (1989) *FAJ*; DeMiguel, Garlappi and Uppal</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>(2009) *RFS*; Ledoit and Wolf (2004) *JPM*.</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>**Est. hours: 5. Prereqs: Q0, Q3, Q4.**</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a><span class="fu">## Q6. Is Your Idea Actually New?</span></span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>**Claim.** You will be able to determine whether a strategy has alpha or has merely</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>rediscovered a documented factor, and you will hold a properly skeptical prior about the</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>published anomaly literature.</span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>**Why this exists.** The most common outcome of a first research project is rediscovering</span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>value or momentum without realizing it. The second most common is finding an effect that</span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>does not replicate. Both are cheap to detect and expensive to miss.</span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>**Concept note.**</span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>CAPM, then Fama–French three-factor (1993), Carhart (1997), Fama–French five-factor</span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>  (2015), Hou–Xue–Zhang q-factor (2015)</span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>What a factor regression *means*: alpha is the intercept; the intercept is what remains</span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>  after everything already known. Interpreting the t-statistic on alpha. Spanning tests.</span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Getting the factor data: Ken French's data library is free and canonical. Use it.</span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The replication crisis, stated at full strength:</span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Hou, Xue and Zhang (2020) replicated 452 anomalies; the large majority failed to clear</span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>    conventional significance under value weighting with NYSE breakpoints</span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Harvey, Liu and Zhu (2016): given the scale of the collective search, a t-statistic</span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a>    hurdle near 3.0 is appropriate, not 2.0</span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>McLean and Pontiff (2016): roughly 58% decline in predictability post-publication</span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Universe and weighting choices change conclusions more than signal choices do.** Equal</span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a>  versus value weighting, NYSE versus all-listed breakpoints, micro-cap inclusion. This is</span>
+<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a>  the practical lesson and it deserves more space than the factor models.</span>
+<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a>**Demolition.** Take a strategy the cohort built in Q1–Q4 and regress it on FF5 + momentum.</span>
+<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a>Most will show no surviving alpha. Then, the sharper half: take one *published* anomaly,</span>
+<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a>implement it three ways (equal-weight all-listed / value-weight all-listed / value-weight</span>
+<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a>NYSE breakpoints) and show the reported effect ranging from strong to nonexistent depending</span>
+<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a>only on choices the paper mentions in a footnote.</span>
+<span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a>**Interview.** "How do you know your signal isn't just value?" / "What's your prior on a</span>
+<span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a>published anomaly replicating?" / "Why does value weighting matter?"</span>
+<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a>**Citations.** Fama and French (1993) *JFE*; Hou, Xue and Zhang (2020) *RFS*; Harvey, Liu</span>
+<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a>and Zhu (2016) *RFS*.</span>
+<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a>**Est. hours: 5. Prereqs: Q3, Q4, E7.**</span>
+<span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a><span class="fu">## Q7. Data Is Where Research Goes to Die</span></span>
+<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a>**Claim.** You will treat every dataset as guilty until proven innocent, and you will know</span>
+<span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a>the specific ways WRDS data will mislead you.</span>
+<span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a>**Why this exists.** This is the highest-value unit in the curriculum by expected impact and</span>
+<span id="cb1-101"><a href="#cb1-101" aria-hidden="true" tabindex="-1"></a>the one people most want to skip. Look-ahead bias does not announce itself. It manifests as</span>
+<span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a>unusually good results, which is exactly the outcome that suppresses scrutiny.</span>
+<span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-104"><a href="#cb1-104" aria-hidden="true" tabindex="-1"></a>**Concept note.**</span>
+<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Point-in-time versus restated data. Compustat's standard files are restated; you need</span>
+<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a>  unrestated/PIT versions to know what was knowable on a date.</span>
+<span id="cb1-107"><a href="#cb1-107" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Taxonomy of look-ahead: restatement, index membership, universe construction,</span>
+<span id="cb1-108"><a href="#cb1-108" aria-hidden="true" tabindex="-1"></a>  survivorship, and the subtle one — using a full-sample statistic (a mean, a standard</span>
+<span id="cb1-109"><a href="#cb1-109" aria-hidden="true" tabindex="-1"></a>  deviation, a winsorization threshold) computed over data that includes the future.</span>
+<span id="cb1-110"><a href="#cb1-110" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Survivorship and **delisting returns**. CRSP is survivorship-free only if you merge the</span>
+<span id="cb1-111"><a href="#cb1-111" aria-hidden="true" tabindex="-1"></a>  delisting return file. Shumway (1997) documented the bias; it concentrates in small and</span>
+<span id="cb1-112"><a href="#cb1-112" aria-hidden="true" tabindex="-1"></a>  distressed names, which is exactly where students look.</span>
+<span id="cb1-113"><a href="#cb1-113" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Universe definition as a versioned first-class research object**: price filter, ADV</span>
+<span id="cb1-114"><a href="#cb1-114" aria-hidden="true" tabindex="-1"></a>  filter, exchange filter, share class handling, breakpoint source. Version it, name it,</span>
+<span id="cb1-115"><a href="#cb1-115" aria-hidden="true" tabindex="-1"></a>  cite the version in every memo.</span>
+<span id="cb1-116"><a href="#cb1-116" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Corporate actions, splits, ticker recycling, share class handling</span>
+<span id="cb1-117"><a href="#cb1-117" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>IBES adjustment issues: adjusted files can misrepresent historical estimate *levels*;</span>
+<span id="cb1-118"><a href="#cb1-118" aria-hidden="true" tabindex="-1"></a>  unadjusted plus your own adjustment is safer</span>
+<span id="cb1-119"><a href="#cb1-119" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The canonical loader. Nobody touches raw files. Everyone calls the same function. If two</span>
+<span id="cb1-120"><a href="#cb1-120" aria-hidden="true" tabindex="-1"></a>  members' "monthly returns" disagree, all comparison across the club is meaningless and you</span>
+<span id="cb1-121"><a href="#cb1-121" aria-hidden="true" tabindex="-1"></a>  will not notice for a year.</span>
+<span id="cb1-122"><a href="#cb1-122" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The landmine registry, and the norm that finding a landmine is high status</span>
+<span id="cb1-123"><a href="#cb1-123" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-124"><a href="#cb1-124" aria-hidden="true" tabindex="-1"></a>**Demolition — the most memorable exercise in the curriculum.** Two parts.</span>
+<span id="cb1-125"><a href="#cb1-125" aria-hidden="true" tabindex="-1"></a>(a) Take a working strategy and deliberately introduce look-ahead — use next day's close for</span>
+<span id="cb1-126"><a href="#cb1-126" aria-hidden="true" tabindex="-1"></a>the signal, or normalize by full-sample volatility. Measure exactly how much fake alpha each</span>
+<span id="cb1-127"><a href="#cb1-127" aria-hidden="true" tabindex="-1"></a>bug manufactures. Members are consistently shocked by how much a "small" leak produces.</span>
+<span id="cb1-128"><a href="#cb1-128" aria-hidden="true" tabindex="-1"></a>(b) Provide a script with one planted look-ahead bug. Find it. Time-box it. Most will not</span>
+<span id="cb1-129"><a href="#cb1-129" aria-hidden="true" tabindex="-1"></a>find it inside an hour, which is the lesson.</span>
+<span id="cb1-130"><a href="#cb1-130" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-131"><a href="#cb1-131" aria-hidden="true" tabindex="-1"></a>**Interview.** "What's survivorship bias and how would you check for it?" / "How do you</span>
+<span id="cb1-132"><a href="#cb1-132" aria-hidden="true" tabindex="-1"></a>ensure your backtest only uses information available at the time?" / "Your backtest Sharpe</span>
+<span id="cb1-133"><a href="#cb1-133" aria-hidden="true" tabindex="-1"></a>is 4. What do you check?"</span>
+<span id="cb1-134"><a href="#cb1-134" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-135"><a href="#cb1-135" aria-hidden="true" tabindex="-1"></a>**Citations.** Shumway (1997) *JF*; Hou, Xue and Zhang (2020) *RFS* (universe effects);</span>
+<span id="cb1-136"><a href="#cb1-136" aria-hidden="true" tabindex="-1"></a>WRDS documentation on Compustat PIT.</span>
+<span id="cb1-137"><a href="#cb1-137" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-138"><a href="#cb1-138" aria-hidden="true" tabindex="-1"></a>**Est. hours: 6. Prereqs: E7.** *Highest-priority unit after Q3.*</span>
+<span id="cb1-139"><a href="#cb1-139" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-140"><a href="#cb1-140" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb1-141"><a href="#cb1-141" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-142"><a href="#cb1-142" aria-hidden="true" tabindex="-1"></a><span class="fu">## Q8. The Simulator Is Your Epistemology</span></span>
+<span id="cb1-143"><a href="#cb1-143" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-144"><a href="#cb1-144" aria-hidden="true" tabindex="-1"></a>**Claim.** You will understand that your backtester defines the boundary of what your</span>
+<span id="cb1-145"><a href="#cb1-145" aria-hidden="true" tabindex="-1"></a>organization is capable of knowing, and you will be able to audit one.</span>
+<span id="cb1-146"><a href="#cb1-146" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-147"><a href="#cb1-147" aria-hidden="true" tabindex="-1"></a>**Concept note.**</span>
+<span id="cb1-148"><a href="#cb1-148" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The thesis, stated directly and up front.</span>
+<span id="cb1-149"><a href="#cb1-149" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Three-stage separation, enforced in architecture:** alpha (a forecast, per name per</span>
+<span id="cb1-150"><a href="#cb1-150" aria-hidden="true" tabindex="-1"></a>  time) → portfolio construction (forecast + risk model + constraints → target positions) →</span>
+<span id="cb1-151"><a href="#cb1-151" aria-hidden="true" tabindex="-1"></a>  execution (targets → fills and costs). Most student backtesters fuse all three; when</span>
+<span id="cb1-152"><a href="#cb1-152" aria-hidden="true" tabindex="-1"></a>  something fails they cannot tell whether the signal, the sizing, or the costs were at</span>
+<span id="cb1-153"><a href="#cb1-153" aria-hidden="true" tabindex="-1"></a>  fault. Separated, each stage is independently testable and independently teachable. This</span>
+<span id="cb1-154"><a href="#cb1-154" aria-hidden="true" tabindex="-1"></a>  single architectural choice does more for research quality than any statistical technique.</span>
+<span id="cb1-155"><a href="#cb1-155" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The timing contract: signal computed with data available at $t$, traded at $t+1$ open or</span>
+<span id="cb1-156"><a href="#cb1-156" aria-hidden="true" tabindex="-1"></a>  VWAP over a stated window, with a stated lag. Written once, enforced by the framework,</span>
+<span id="cb1-157"><a href="#cb1-157" aria-hidden="true" tabindex="-1"></a>  never chosen by individuals.</span>
+<span id="cb1-158"><a href="#cb1-158" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Vectorized for search, event-driven for validation, plus a test asserting the two agree on</span>
+<span id="cb1-159"><a href="#cb1-159" aria-hidden="true" tabindex="-1"></a>  a reference strategy. When they diverge you have found a bug in one of them, which is the</span>
+<span id="cb1-160"><a href="#cb1-160" aria-hidden="true" tabindex="-1"></a>  point.</span>
+<span id="cb1-161"><a href="#cb1-161" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Determinism: seeds, pinned environments, run manifests capturing code commit, data hash,</span>
+<span id="cb1-162"><a href="#cb1-162" aria-hidden="true" tabindex="-1"></a>  config, environment.</span>
+<span id="cb1-163"><a href="#cb1-163" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Calibration.** The simulator must reproduce published effect sizes for two or three</span>
+<span id="cb1-164"><a href="#cb1-164" aria-hidden="true" tabindex="-1"></a>  canonical anomalies before anyone trusts it on anything novel. This is why we replicate</span>
+<span id="cb1-165"><a href="#cb1-165" aria-hidden="true" tabindex="-1"></a>  crowded effects.</span>
+<span id="cb1-166"><a href="#cb1-166" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-167"><a href="#cb1-167" aria-hidden="true" tabindex="-1"></a>**Demolition.** Find the bugs in a provided backtester. There are three: one timing (signal</span>
+<span id="cb1-168"><a href="#cb1-168" aria-hidden="true" tabindex="-1"></a>uses same-day close), one survivorship (universe built from the current index), one</span>
+<span id="cb1-169"><a href="#cb1-169" aria-hidden="true" tabindex="-1"></a>accounting (returns compounded incorrectly across a rebalance). All three individually</span>
+<span id="cb1-170"><a href="#cb1-170" aria-hidden="true" tabindex="-1"></a>produce plausible-looking output. Provide the archived correct answer so members can confirm</span>
+<span id="cb1-171"><a href="#cb1-171" aria-hidden="true" tabindex="-1"></a>when they have found all three.</span>
+<span id="cb1-172"><a href="#cb1-172" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-173"><a href="#cb1-173" aria-hidden="true" tabindex="-1"></a>**Interview.** "Walk me through how you'd build a backtester." / "What's the difference</span>
+<span id="cb1-174"><a href="#cb1-174" aria-hidden="true" tabindex="-1"></a>between vectorized and event-driven backtesting?" / "How do you know your backtester is</span>
+<span id="cb1-175"><a href="#cb1-175" aria-hidden="true" tabindex="-1"></a>correct?"</span>
+<span id="cb1-176"><a href="#cb1-176" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-177"><a href="#cb1-177" aria-hidden="true" tabindex="-1"></a>**Est. hours: 6. Prereqs: E5, E6, Q7.**</span>
+<span id="cb1-178"><a href="#cb1-178" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-179"><a href="#cb1-179" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb1-180"><a href="#cb1-180" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-181"><a href="#cb1-181" aria-hidden="true" tabindex="-1"></a><span class="fu">## Q9. Costs, Capacity, and Friction</span></span>
+<span id="cb1-182"><a href="#cb1-182" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-183"><a href="#cb1-183" aria-hidden="true" tabindex="-1"></a>**Claim.** You will know that transaction costs determine the answer more often than signals</span>
+<span id="cb1-184"><a href="#cb1-184" aria-hidden="true" tabindex="-1"></a>do, and you will be able to compute the turnover at which any strategy dies.</span>
+<span id="cb1-185"><a href="#cb1-185" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-186"><a href="#cb1-186" aria-hidden="true" tabindex="-1"></a>**Concept note.**</span>
+<span id="cb1-187"><a href="#cb1-187" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Spread costs, and why quoted spread understates realized cost</span>
+<span id="cb1-188"><a href="#cb1-188" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Market impact: $\text{impact} \approx k\,\sigma\,(Q/\text{ADV})^{\alpha}$ with $\alpha$</span>
+<span id="cb1-189"><a href="#cb1-189" aria-hidden="true" tabindex="-1"></a>  near 0.5. Almgren et al. (2005) estimate somewhat above 0.5; the square-root law is</span>
+<span id="cb1-190"><a href="#cb1-190" aria-hidden="true" tabindex="-1"></a>  documented extensively in the Bouchaud line of work. **The functional form matters far</span>
+<span id="cb1-191"><a href="#cb1-191" aria-hidden="true" tabindex="-1"></a>  more than the constant**, because a linear cost assumption makes capacity look infinite and</span>
+<span id="cb1-192"><a href="#cb1-192" aria-hidden="true" tabindex="-1"></a>  turnover look free.</span>
+<span id="cb1-193"><a href="#cb1-193" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Borrow costs, hard-to-borrow flags, availability. A large share of published anomaly alpha</span>
+<span id="cb1-194"><a href="#cb1-194" aria-hidden="true" tabindex="-1"></a>  lives in the short leg of small illiquid names where borrow is expensive or unavailable.</span>
+<span id="cb1-195"><a href="#cb1-195" aria-hidden="true" tabindex="-1"></a>  Ignoring this is the second most common source of fake student results after look-ahead.</span>
+<span id="cb1-196"><a href="#cb1-196" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Turnover and the alpha budget: how much signal decay you can afford per unit of turnover</span>
+<span id="cb1-197"><a href="#cb1-197" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Capacity curves**: Sharpe as a function of assumed AUM. Reframe for the cohort — a</span>
+<span id="cb1-198"><a href="#cb1-198" aria-hidden="true" tabindex="-1"></a>  strategy that dies above $20mm is worthless to a pod and ideal for us. Capacity limits are</span>
+<span id="cb1-199"><a href="#cb1-199" aria-hidden="true" tabindex="-1"></a>  our structural advantage, not a defect.</span>
+<span id="cb1-200"><a href="#cb1-200" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-201"><a href="#cb1-201" aria-hidden="true" tabindex="-1"></a>**Demolition.** Take a strategy that "works," layer realistic costs, watch it die. Then</span>
+<span id="cb1-202"><a href="#cb1-202" aria-hidden="true" tabindex="-1"></a>solve for the turnover at which it breaks even, and separately for the AUM at which it</span>
+<span id="cb1-203"><a href="#cb1-203" aria-hidden="true" tabindex="-1"></a>breaks even. Finish by showing that the *ranking* of three strategies reverses when costs</span>
+<span id="cb1-204"><a href="#cb1-204" aria-hidden="true" tabindex="-1"></a>are included — the best gross strategy is not the best net strategy. That reversal is the</span>
+<span id="cb1-205"><a href="#cb1-205" aria-hidden="true" tabindex="-1"></a>point.</span>
+<span id="cb1-206"><a href="#cb1-206" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-207"><a href="#cb1-207" aria-hidden="true" tabindex="-1"></a>**Interview.** "How do transaction costs scale with size?" / "What's the capacity of your</span>
+<span id="cb1-208"><a href="#cb1-208" aria-hidden="true" tabindex="-1"></a>strategy?" / "Why is a high-turnover strategy riskier than its backtest suggests?"</span>
+<span id="cb1-209"><a href="#cb1-209" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-210"><a href="#cb1-210" aria-hidden="true" tabindex="-1"></a>**Citations.** Almgren, Thum, Hauptmann and Li (2005); Frazzini, Israel and Moskowitz on</span>
+<span id="cb1-211"><a href="#cb1-211" aria-hidden="true" tabindex="-1"></a>realized institutional trading costs.</span>
+<span id="cb1-212"><a href="#cb1-212" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-213"><a href="#cb1-213" aria-hidden="true" tabindex="-1"></a>**Est. hours: 5. Prereqs: Q8.**</span>
+<span id="cb1-214"><a href="#cb1-214" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-215"><a href="#cb1-215" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb1-216"><a href="#cb1-216" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-217"><a href="#cb1-217" aria-hidden="true" tabindex="-1"></a><span class="fu">## Q10. How to Not Fool Yourself</span></span>
+<span id="cb1-218"><a href="#cb1-218" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-219"><a href="#cb1-219" aria-hidden="true" tabindex="-1"></a>**Claim.** You will be able to state how much of your result is explained by the size of</span>
+<span id="cb1-220"><a href="#cb1-220" aria-hidden="true" tabindex="-1"></a>your search, and you will have the bookkeeping habits that make the calculation possible.</span>
+<span id="cb1-221"><a href="#cb1-221" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-222"><a href="#cb1-222" aria-hidden="true" tabindex="-1"></a>**Concept note.**</span>
+<span id="cb1-223"><a href="#cb1-223" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Multiple testing, family-wise error, the garden of forking paths</span>
+<span id="cb1-224"><a href="#cb1-224" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**The research log.** You cannot compute any adjusted statistic without knowing how many</span>
+<span id="cb1-225"><a href="#cb1-225" aria-hidden="true" tabindex="-1"></a>  things you tried. Compute is worthless as a defense here; only bookkeeping is.</span>
+<span id="cb1-226"><a href="#cb1-226" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Deflated Sharpe ratio (Bailey and López de Prado 2014): adjusts for trial count, sample</span>
+<span id="cb1-227"><a href="#cb1-227" aria-hidden="true" tabindex="-1"></a>  length, skew, kurtosis</span>
+<span id="cb1-228"><a href="#cb1-228" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Probability of backtest overfitting (Bailey, Borwein, López de Prado and Zhu 2014)</span>
+<span id="cb1-229"><a href="#cb1-229" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Purged k-fold cross-validation with embargo (López de Prado 2018). Standard k-fold leaks</span>
+<span id="cb1-230"><a href="#cb1-230" aria-hidden="true" tabindex="-1"></a>  with overlapping labels; most students do not know this and their CV is meaningless.</span>
+<span id="cb1-231"><a href="#cb1-231" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Walk-forward analysis and its own failure modes</span>
+<span id="cb1-232"><a href="#cb1-232" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**The parameter surface test.** Plateau versus spike. A broad plateau suggests a real</span>
+<span id="cb1-233"><a href="#cb1-233" aria-hidden="true" tabindex="-1"></a>  effect with a fuzzy optimum. A narrow spike is noise, always, regardless of height. Reject</span>
+<span id="cb1-234"><a href="#cb1-234" aria-hidden="true" tabindex="-1"></a>  spikes on sight. Cheap, fast, and enormously informative.</span>
+<span id="cb1-235"><a href="#cb1-235" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Pre-registration: hypothesis, mechanism, prediction, kill criteria, committed to git</span>
+<span id="cb1-236"><a href="#cb1-236" aria-hidden="true" tabindex="-1"></a>  before results exist</span>
+<span id="cb1-237"><a href="#cb1-237" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>White's Reality Check (2000) and Hansen's SPA test (2005). Computationally expensive,</span>
+<span id="cb1-238"><a href="#cb1-238" aria-hidden="true" tabindex="-1"></a>  which is precisely why the HPC is an advantage here.</span>
+<span id="cb1-239"><a href="#cb1-239" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-240"><a href="#cb1-240" aria-hidden="true" tabindex="-1"></a>**Demolition.** The full overfitting pipeline on random data: search aggressively, produce a</span>
+<span id="cb1-241"><a href="#cb1-241" aria-hidden="true" tabindex="-1"></a>beautiful equity curve, then compute the deflated Sharpe and watch it collapse to nothing.</span>
+<span id="cb1-242"><a href="#cb1-242" aria-hidden="true" tabindex="-1"></a>Then the second half, which is harder and better: have members reconstruct their *own*</span>
+<span id="cb1-243"><a href="#cb1-243" aria-hidden="true" tabindex="-1"></a>implicit trial count from a project they already did in Q1–Q9. They will find it is an order</span>
+<span id="cb1-244"><a href="#cb1-244" aria-hidden="true" tabindex="-1"></a>of magnitude higher than they assumed.</span>
+<span id="cb1-245"><a href="#cb1-245" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-246"><a href="#cb1-246" aria-hidden="true" tabindex="-1"></a>**Interview.** "How do you avoid overfitting?" (the answer is bookkeeping and</span>
+<span id="cb1-247"><a href="#cb1-247" aria-hidden="true" tabindex="-1"></a>pre-registration, not regularization) / "You tested 50 strategies and the best has a t-stat</span>
+<span id="cb1-248"><a href="#cb1-248" aria-hidden="true" tabindex="-1"></a>of 2.5. What do you conclude?" / "What's wrong with k-fold CV on time series?"</span>
+<span id="cb1-249"><a href="#cb1-249" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-250"><a href="#cb1-250" aria-hidden="true" tabindex="-1"></a>**Citations.** Bailey and López de Prado (2014) *JPM*; Harvey, Liu and Zhu (2016) *RFS*;</span>
+<span id="cb1-251"><a href="#cb1-251" aria-hidden="true" tabindex="-1"></a>López de Prado (2018) *Advances in Financial Machine Learning*, ch. 7 and 11.</span>
+<span id="cb1-252"><a href="#cb1-252" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-253"><a href="#cb1-253" aria-hidden="true" tabindex="-1"></a>**Est. hours: 6. Prereqs: Q3, Q8.** *Second-highest-priority unit.*</span>
+<span id="cb1-254"><a href="#cb1-254" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-255"><a href="#cb1-255" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb1-256"><a href="#cb1-256" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-257"><a href="#cb1-257" aria-hidden="true" tabindex="-1"></a><span class="fu">## Q11. Orthogonality Done Properly</span></span>
+<span id="cb1-258"><a href="#cb1-258" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-259"><a href="#cb1-259" aria-hidden="true" tabindex="-1"></a>**Claim.** You will stop using correlation as your measure of diversification and start</span>
+<span id="cb1-260"><a href="#cb1-260" aria-hidden="true" tabindex="-1"></a>using exposure decomposition, and you will understand why screening on low correlation</span>
+<span id="cb1-261"><a href="#cb1-261" aria-hidden="true" tabindex="-1"></a>actively selects for noise.</span>
+<span id="cb1-262"><a href="#cb1-262" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-263"><a href="#cb1-263" aria-hidden="true" tabindex="-1"></a>**Concept note.**</span>
+<span id="cb1-264"><a href="#cb1-264" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Why correlation is not orthogonality. Two strategies at $\rho = 0.05$ can both be short</span>
+<span id="cb1-265"><a href="#cb1-265" aria-hidden="true" tabindex="-1"></a>  convexity and die on the same Tuesday. Callback to Q0's demolition.</span>
+<span id="cb1-266"><a href="#cb1-266" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Exposure decomposition instead of correlation.** Regress each strategy on a common risk</span>
+<span id="cb1-267"><a href="#cb1-267" aria-hidden="true" tabindex="-1"></a>  panel: market, size, value, momentum, quality, low-vol, plus $\Delta$VIX, term spread, HY</span>
+<span id="cb1-268"><a href="#cb1-268" aria-hidden="true" tabindex="-1"></a>  OAS, the dollar, oil, a liquidity proxy. Read the *loadings*. Two strategies both loading</span>
+<span id="cb1-269"><a href="#cb1-269" aria-hidden="true" tabindex="-1"></a>  negatively on credit spread widening are not orthogonal regardless of correlation. The</span>
+<span id="cb1-270"><a href="#cb1-270" aria-hidden="true" tabindex="-1"></a>  correlation matrix summarizes the past; the loadings are a statement about mechanism.</span>
+<span id="cb1-271"><a href="#cb1-271" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Conditional correlation and joint tail behavior. Correlations that rise in crises are not</span>
+<span id="cb1-272"><a href="#cb1-272" aria-hidden="true" tabindex="-1"></a>  diversification.</span>
+<span id="cb1-273"><a href="#cb1-273" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**The four axes** (this is the substantive core):</span>
+<span id="cb1-274"><a href="#cb1-274" aria-hidden="true" tabindex="-1"></a><span class="ss">  1. </span>**Convexity.** Concave — carry, mean reversion, short vol, liquidity provision, merger</span>
+<span id="cb1-275"><a href="#cb1-275" aria-hidden="true" tabindex="-1"></a>     arb, credit: high hit rate, small consistent wins, rare catastrophic losses; you are</span>
+<span id="cb1-276"><a href="#cb1-276" aria-hidden="true" tabindex="-1"></a>     paid an insurance premium. Convex — time-series trend, breakout, long vol: roughly</span>
+<span id="cb1-277"><a href="#cb1-277" aria-hidden="true" tabindex="-1"></a>     35–40% hit rate, small frequent losses, rare enormous wins; you pay a premium for crisis</span>
+<span id="cb1-278"><a href="#cb1-278" aria-hidden="true" tabindex="-1"></a>     payoff. These are anti-correlated **in the tail** as a mechanical consequence of payoff</span>
+<span id="cb1-279"><a href="#cb1-279" aria-hidden="true" tabindex="-1"></a>     structure, not as a fitted relationship. **A book with no long-convexity leg is not an</span>
+<span id="cb1-280"><a href="#cb1-280" aria-hidden="true" tabindex="-1"></a>     all-weather portfolio; it is a carry portfolio with good marketing.**</span>
+<span id="cb1-281"><a href="#cb1-281" aria-hidden="true" tabindex="-1"></a><span class="ss">  2. </span>**Horizon.** Information decays at different rates and the decay profiles are close to</span>
+<span id="cb1-282"><a href="#cb1-282" aria-hidden="true" tabindex="-1"></a>     independent. A 3-day reversal and a 12-month momentum signal on the same universe have</span>
+<span id="cb1-283"><a href="#cb1-283" aria-hidden="true" tabindex="-1"></a>     near-zero correlation. Three horizon bands on one idea gives more real diversification</span>
+<span id="cb1-284"><a href="#cb1-284" aria-hidden="true" tabindex="-1"></a>     than one band on three ideas.</span>
+<span id="cb1-285"><a href="#cb1-285" aria-hidden="true" tabindex="-1"></a><span class="ss">  3. </span>**Mechanism.** The Q1 taxonomy revisited with teeth.</span>
+<span id="cb1-286"><a href="#cb1-286" aria-hidden="true" tabindex="-1"></a><span class="ss">  4. </span>**Asset class.** Different marginal investors, different constraints.</span>
+<span id="cb1-287"><a href="#cb1-287" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**The screening bias.** This is the sharpest idea in the unit and it goes at the end.</span>
+<span id="cb1-288"><a href="#cb1-288" aria-hidden="true" tabindex="-1"></a>  Pure noise is uncorrelated with everything by construction, so a screen on (high backtest</span>
+<span id="cb1-289"><a href="#cb1-289" aria-hidden="true" tabindex="-1"></a>  Sharpe, low correlation to existing book) structurally *favors* statistical flukes and</span>
+<span id="cb1-290"><a href="#cb1-290" aria-hidden="true" tabindex="-1"></a>  rejects real signals that share economic DNA with what you own. Then the optimizer levers</span>
+<span id="cb1-291"><a href="#cb1-291" aria-hidden="true" tabindex="-1"></a>  into the flukes, because that is what optimizers do with uncorrelated high-Sharpe assets.</span>
+<span id="cb1-292"><a href="#cb1-292" aria-hidden="true" tabindex="-1"></a>  **Orthogonality is a confirmation, never a criterion.** You hunt for independent</span>
+<span id="cb1-293"><a href="#cb1-293" aria-hidden="true" tabindex="-1"></a>  mechanisms and then verify the correlation is low.</span>
+<span id="cb1-294"><a href="#cb1-294" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-295"><a href="#cb1-295" aria-hidden="true" tabindex="-1"></a>**Demolition.** Construct two strategies with measured correlation below 0.10 that are both</span>
+<span id="cb1-296"><a href="#cb1-296" aria-hidden="true" tabindex="-1"></a>short convexity — for instance, an equity mean-reversion book and a short-vol overlay. Show</span>
+<span id="cb1-297"><a href="#cb1-297" aria-hidden="true" tabindex="-1"></a>four years of beautiful diversification, then show the joint loss in a stress window. Then</span>
+<span id="cb1-298"><a href="#cb1-298" aria-hidden="true" tabindex="-1"></a>run both through the exposure panel and show the loadings telling the truth that the</span>
+<span id="cb1-299"><a href="#cb1-299" aria-hidden="true" tabindex="-1"></a>correlation matrix concealed.</span>
+<span id="cb1-300"><a href="#cb1-300" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-301"><a href="#cb1-301" aria-hidden="true" tabindex="-1"></a>**Interview.** "How do you measure whether two strategies are diversifying?" / "Why do</span>
+<span id="cb1-302"><a href="#cb1-302" aria-hidden="true" tabindex="-1"></a>correlations rise in a crisis?" / "You have three strategies with pairwise correlations under</span>
+<span id="cb1-303"><a href="#cb1-303" aria-hidden="true" tabindex="-1"></a>0.1. How comfortable are you?"</span>
+<span id="cb1-304"><a href="#cb1-304" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-305"><a href="#cb1-305" aria-hidden="true" tabindex="-1"></a>**Citations.** Moskowitz, Ooi and Pedersen (2012) *JFE*; Khandani and Lo (2007) on the</span>
+<span id="cb1-306"><a href="#cb1-306" aria-hidden="true" tabindex="-1"></a>August 2007 quant event.</span>
+<span id="cb1-307"><a href="#cb1-307" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-308"><a href="#cb1-308" aria-hidden="true" tabindex="-1"></a>**Est. hours: 5. Prereqs: Q4, Q6, Q9.**</span>
+<span id="cb1-309"><a href="#cb1-309" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-310"><a href="#cb1-310" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb1-311"><a href="#cb1-311" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-312"><a href="#cb1-312" aria-hidden="true" tabindex="-1"></a><span class="fu">## Q12. The PM Layer</span></span>
+<span id="cb1-313"><a href="#cb1-313" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-314"><a href="#cb1-314" aria-hidden="true" tabindex="-1"></a>**Claim.** You will be able to build a portfolio-level allocator, and you will build it as a</span>
+<span id="cb1-315"><a href="#cb1-315" aria-hidden="true" tabindex="-1"></a>risk manager rather than a return forecaster because you will understand why the second one</span>
+<span id="cb1-316"><a href="#cb1-316" aria-hidden="true" tabindex="-1"></a>does not work.</span>
+<span id="cb1-317"><a href="#cb1-317" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-318"><a href="#cb1-318" aria-hidden="true" tabindex="-1"></a>**Concept note.**</span>
+<span id="cb1-319"><a href="#cb1-319" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Volatility targeting: the highest-value and lowest-glamour operation in portfolio</span>
+<span id="cb1-320"><a href="#cb1-320" aria-hidden="true" tabindex="-1"></a>  construction. Direct attack on the $\sigma^2/2$ term from Q2.</span>
+<span id="cb1-321"><a href="#cb1-321" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Equal risk contribution, derived and implemented</span>
+<span id="cb1-322"><a href="#cb1-322" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Correlation clustering and cluster-level caps</span>
+<span id="cb1-323"><a href="#cb1-323" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Drawdown control, kill switches, de-risking rules, and the pre-commitment problem</span>
+<span id="cb1-324"><a href="#cb1-324" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Hierarchical risk parity as a covariance-instability-tolerant alternative</span>
+<span id="cb1-325"><a href="#cb1-325" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**The doctrine, stated explicitly with a pointer back to Q4 §7:** the allocator adds</span>
+<span id="cb1-326"><a href="#cb1-326" aria-hidden="true" tabindex="-1"></a>  reliable value as a risk manager and unreliable-to-negative value as a return predictor.</span>
+<span id="cb1-327"><a href="#cb1-327" aria-hidden="true" tabindex="-1"></a>  Evidence on strategy and factor timing is weak; Asness (2016) is the canonical skeptical</span>
+<span id="cb1-328"><a href="#cb1-328" aria-hidden="true" tabindex="-1"></a>  piece and the burden of proof sits with the timers.</span>
+<span id="cb1-329"><a href="#cb1-329" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Regime conditioning and why the sample is too small: roughly five or six independent</span>
+<span id="cb1-330"><a href="#cb1-330" aria-hidden="true" tabindex="-1"></a>  high-volatility episodes since 2010. **You cannot fit a regime-conditional allocator on six</span>
+<span id="cb1-331"><a href="#cb1-331" aria-hidden="true" tabindex="-1"></a>  observations.** You will fit noise and call it a regime model. This is the single most</span>
+<span id="cb1-332"><a href="#cb1-332" aria-hidden="true" tabindex="-1"></a>  common way sophisticated-looking quant research fails.</span>
+<span id="cb1-333"><a href="#cb1-333" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Capital allocation under parameter uncertainty; shrinkage toward equal weight</span>
+<span id="cb1-334"><a href="#cb1-334" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-335"><a href="#cb1-335" aria-hidden="true" tabindex="-1"></a>**Demolition.** Build an allocator over the club's actual strategy set. Compare to equal</span>
+<span id="cb1-336"><a href="#cb1-336" aria-hidden="true" tabindex="-1"></a>weight and equal risk contribution out of sample. Be humbled a second time. The unit must</span>
+<span id="cb1-337"><a href="#cb1-337" aria-hidden="true" tabindex="-1"></a>open by stating that it will end this way and close by pointing back at Q4 §7. The loop is</span>
+<span id="cb1-338"><a href="#cb1-338" aria-hidden="true" tabindex="-1"></a>the pedagogy.</span>
+<span id="cb1-339"><a href="#cb1-339" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-340"><a href="#cb1-340" aria-hidden="true" tabindex="-1"></a>**Interview.** "How would you allocate across ten strategies?" / "Should you time your</span>
+<span id="cb1-341"><a href="#cb1-341" aria-hidden="true" tabindex="-1"></a>factor exposures?" / "How would you handle a strategy in drawdown?"</span>
+<span id="cb1-342"><a href="#cb1-342" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-343"><a href="#cb1-343" aria-hidden="true" tabindex="-1"></a>**Citations.** Asness (2016) *JPM*; López de Prado (2016) *JPM*; Maillard, Roncalli and</span>
+<span id="cb1-344"><a href="#cb1-344" aria-hidden="true" tabindex="-1"></a>Teïletche (2010) *JPM* on equal risk contribution.</span>
+<span id="cb1-345"><a href="#cb1-345" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-346"><a href="#cb1-346" aria-hidden="true" tabindex="-1"></a>**Est. hours: 6. Prereqs: Q4, Q5, Q11.**</span>
+<span id="cb1-347"><a href="#cb1-347" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-348"><a href="#cb1-348" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb1-349"><a href="#cb1-349" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-350"><a href="#cb1-350" aria-hidden="true" tabindex="-1"></a><span class="fu">## Q13. The Research Process</span></span>
+<span id="cb1-351"><a href="#cb1-351" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-352"><a href="#cb1-352" aria-hidden="true" tabindex="-1"></a>**Claim.** You will be able to write and review a memo to HQG standard, and you will</span>
+<span id="cb1-353"><a href="#cb1-353" aria-hidden="true" tabindex="-1"></a>understand why the process constraints exist rather than merely following them.</span>
+<span id="cb1-354"><a href="#cb1-354" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-355"><a href="#cb1-355" aria-hidden="true" tabindex="-1"></a>**Concept note.**</span>
+<span id="cb1-356"><a href="#cb1-356" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The nine-section memo template (see <span class="in">`governance/memo-template.md`</span>)</span>
+<span id="cb1-357"><a href="#cb1-357" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Section 3 in detail: predictions must specify where the effect should be weakest or</span>
+<span id="cb1-358"><a href="#cb1-358" aria-hidden="true" tabindex="-1"></a>  absent**, not only where it should be strongest. Confirming a predicted absence is far</span>
+<span id="cb1-359"><a href="#cb1-359" aria-hidden="true" tabindex="-1"></a>  stronger evidence than confirming a presence, because data mining reliably manufactures</span>
+<span id="cb1-360"><a href="#cb1-360" aria-hidden="true" tabindex="-1"></a>  effects but does not reliably manufacture effects that vanish exactly where theory says</span>
+<span id="cb1-361"><a href="#cb1-361" aria-hidden="true" tabindex="-1"></a>  they should.</span>
+<span id="cb1-362"><a href="#cb1-362" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Pre-registration workflow in git; why the timestamp is the whole point</span>
+<span id="cb1-363"><a href="#cb1-363" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Adversarial review.** Two reviewers. One reads for correctness. The second has an</span>
+<span id="cb1-364"><a href="#cb1-364" aria-hidden="true" tabindex="-1"></a>  explicit assignment: *find the bug that makes this fake.* The red-team role rotates.</span>
+<span id="cb1-365"><a href="#cb1-365" aria-hidden="true" tabindex="-1"></a>  Finding a fatal flaw is a celebrated outcome. If killing bad research is low-status, you</span>
+<span id="cb1-366"><a href="#cb1-366" aria-hidden="true" tabindex="-1"></a>  will accumulate bad research.</span>
+<span id="cb1-367"><a href="#cb1-367" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Pre-specified kill criteria</span>
+<span id="cb1-368"><a href="#cb1-368" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The negative results database: schema, submission process, and why it is the club's most</span>
+<span id="cb1-369"><a href="#cb1-369" aria-hidden="true" tabindex="-1"></a>  valuable long-term asset. Ten years of honest negative results is something most small</span>
+<span id="cb1-370"><a href="#cb1-370" aria-hidden="true" tabindex="-1"></a>  funds do not have.</span>
+<span id="cb1-371"><a href="#cb1-371" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The signal zoo: standard schema, registration, automatic correlation against club history</span>
+<span id="cb1-372"><a href="#cb1-372" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Default verdict is no.**</span>
+<span id="cb1-373"><a href="#cb1-373" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-374"><a href="#cb1-374" aria-hidden="true" tabindex="-1"></a>**Demolition.** Red-team an archived memo with a planted fatal flaw. Then red-team a real</span>
+<span id="cb1-375"><a href="#cb1-375" aria-hidden="true" tabindex="-1"></a>archived memo with *no* planted flaw and resist the urge to invent one. The second half is</span>
+<span id="cb1-376"><a href="#cb1-376" aria-hidden="true" tabindex="-1"></a>the harder skill and the one that matters: a reviewer who always finds something is as</span>
+<span id="cb1-377"><a href="#cb1-377" aria-hidden="true" tabindex="-1"></a>useless as one who never does.</span>
+<span id="cb1-378"><a href="#cb1-378" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-379"><a href="#cb1-379" aria-hidden="true" tabindex="-1"></a>**Interview.** This unit is the source of the research story in C3. Also: "How would you</span>
+<span id="cb1-380"><a href="#cb1-380" aria-hidden="true" tabindex="-1"></a>convince me your result is real?" / "Tell me about a project that failed."</span>
+<span id="cb1-381"><a href="#cb1-381" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-382"><a href="#cb1-382" aria-hidden="true" tabindex="-1"></a>**Est. hours: 4. Prereqs: Q10.**</span>
+<span id="cb1-383"><a href="#cb1-383" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-384"><a href="#cb1-384" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb1-385"><a href="#cb1-385" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-386"><a href="#cb1-386" aria-hidden="true" tabindex="-1"></a><span class="fu">## Q14. Capstone: The Replication Apprenticeship</span></span>
+<span id="cb1-387"><a href="#cb1-387" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-388"><a href="#cb1-388" aria-hidden="true" tabindex="-1"></a>**The promotion gate.** Not a lecture; a project.</span>
+<span id="cb1-389"><a href="#cb1-389" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-390"><a href="#cb1-390" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Assigned a published effect for which HQG holds an archived known answer</span>
+<span id="cb1-391"><a href="#cb1-391" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Full pipeline: WRDS pull → universe construction → signal → backtest → costs → tearsheet →</span>
+<span id="cb1-392"><a href="#cb1-392" aria-hidden="true" tabindex="-1"></a>  robustness → memo</span>
+<span id="cb1-393"><a href="#cb1-393" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Result must match the archived answer within tolerance. **A mismatch means a bug, and</span>
+<span id="cb1-394"><a href="#cb1-394" aria-hidden="true" tabindex="-1"></a>  finding it is the real assignment.**</span>
+<span id="cb1-395"><a href="#cb1-395" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Adversarial review by two inner-ring members</span>
+<span id="cb1-396"><a href="#cb1-396" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Deliverable: a memo that could be published publicly with light editing</span>
+<span id="cb1-397"><a href="#cb1-397" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-398"><a href="#cb1-398" aria-hidden="true" tabindex="-1"></a>**Leadership must complete the capstone before writing this unit**, because the archived</span>
+<span id="cb1-399"><a href="#cb1-399" aria-hidden="true" tabindex="-1"></a>known answer is what makes the self-service model work. If you have not done it, you cannot</span>
+<span id="cb1-400"><a href="#cb1-400" aria-hidden="true" tabindex="-1"></a>check anyone else's.</span>
+<span id="cb1-401"><a href="#cb1-401" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-402"><a href="#cb1-402" aria-hidden="true" tabindex="-1"></a>**Est. hours: 25–40 over 4–6 weeks. Prereqs: all of Q0–Q13, E1–E8.**</span>
+<span id="cb1-403"><a href="#cb1-403" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-404"><a href="#cb1-404" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb1-405"><a href="#cb1-405" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-406"><a href="#cb1-406" aria-hidden="true" tabindex="-1"></a><span class="fu"># Track E — Engineering</span></span>
+<span id="cb1-407"><a href="#cb1-407" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-408"><a href="#cb1-408" aria-hidden="true" tabindex="-1"></a>Ten units. E1–E4 must complete before Q3. E5–E6 before Q8. E7 before Q6.</span>
+<span id="cb1-409"><a href="#cb1-409" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-410"><a href="#cb1-410" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Unit <span class="pp">|</span> Content <span class="pp">|</span> Notes <span class="pp">|</span></span>
+<span id="cb1-411"><a href="#cb1-411" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|</span></span>
+<span id="cb1-412"><a href="#cb1-412" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **E1** <span class="pp">|</span> Environment, git, GitHub flow, repo structure, branch/PR conventions <span class="pp">|</span> Do not assume git literacy <span class="pp">|</span></span>
+<span id="cb1-413"><a href="#cb1-413" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **E2** | numpy and pandas idioms that matter: vectorization, `groupby`, merge semantics, **index alignment as a silent bug source** <span class="pp">|</span> The alignment section prevents more bugs than everything else combined <span class="pp">|</span></span>
+<span id="cb1-414"><a href="#cb1-414" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **E3** <span class="pp">|</span> Panel data: the shape of financial data, MultiIndex, wide vs long, resampling, the calendar problem <span class="pp">|</span> Trading calendars are harder than anyone expects <span class="pp">|</span></span>
+<span id="cb1-415"><a href="#cb1-415" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **E4** <span class="pp">|</span> Plotting and the standard tearsheet; reading a tearsheet before producing one <span class="pp">|</span> Output of E4 is used in every later unit <span class="pp">|</span></span>
+<span id="cb1-416"><a href="#cb1-416" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **E5** <span class="pp">|</span> Testing research code: pytest, fixtures, property-based tests for financial functions <span class="pp">|</span> Untested research code is a liability, not an asset <span class="pp">|</span></span>
+<span id="cb1-417"><a href="#cb1-417" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **E6** <span class="pp">|</span> Reproducibility: seeds, run manifests, environment pinning, content hashing <span class="pp">|</span> Enables the archive to mean anything <span class="pp">|</span></span>
+<span id="cb1-418"><a href="#cb1-418" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **E7** | **WRDS access and the canonical loader.** Registration, the Python API, what you may and may not touch directly <span class="pp">|</span> Gate to Q6 and Q7 <span class="pp">|</span></span>
+<span id="cb1-419"><a href="#cb1-419" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **E8** <span class="pp">|</span> Contributing to the library: PR process, code review norms, docstring standard <span class="pp">|</span> Required for promotion <span class="pp">|</span></span>
+<span id="cb1-420"><a href="#cb1-420" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **E9** <span class="pp">|</span> *(Advanced)* HPC: Slurm basics, job arrays, embarrassingly parallel patterns <span class="pp">|</span> See warning below <span class="pp">|</span></span>
+<span id="cb1-421"><a href="#cb1-421" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **E10** <span class="pp">|</span> *(Advanced)* SQL and storage: parquet, partitioning, query patterns <span class="pp">|</span> <span class="pp">|</span></span>
+<span id="cb1-422"><a href="#cb1-422" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-423"><a href="#cb1-423" aria-hidden="true" tabindex="-1"></a>**E9 carries a mandatory warning, stated in the unit itself.** Compute without</span>
+<span id="cb1-424"><a href="#cb1-424" aria-hidden="true" tabindex="-1"></a>multiple-testing accounting is an overfitting machine, and a university cluster in the hands</span>
+<span id="cb1-425"><a href="#cb1-425" aria-hidden="true" tabindex="-1"></a>of enthusiastic undergraduates is the most efficient fake-alpha generator ever devised. The</span>
+<span id="cb1-426"><a href="#cb1-426" aria-hidden="true" tabindex="-1"></a>ability to run ten million parameter combinations does not help you find real effects; it</span>
+<span id="cb1-427"><a href="#cb1-427" aria-hidden="true" tabindex="-1"></a>guarantees you find spectacular fake ones, and the more compute you have the more convincing</span>
+<span id="cb1-428"><a href="#cb1-428" aria-hidden="true" tabindex="-1"></a>they become.</span>
+<span id="cb1-429"><a href="#cb1-429" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-430"><a href="#cb1-430" aria-hidden="true" tabindex="-1"></a>**Invert the use. Compute raises the evidentiary bar; it does not widen the search.** High-</span>
+<span id="cb1-431"><a href="#cb1-431" aria-hidden="true" tabindex="-1"></a>value uses: block bootstrap and permutation testing to generate the null distribution of your</span>
+<span id="cb1-432"><a href="#cb1-432" aria-hidden="true" tabindex="-1"></a>own strategy; White's Reality Check and Hansen's SPA; **synthetic data validation** — generate</span>
+<span id="cb1-433"><a href="#cb1-433" aria-hidden="true" tabindex="-1"></a>data with a known planted effect and verify the pipeline recovers it, then generate data with</span>
+<span id="cb1-434"><a href="#cb1-434" aria-hidden="true" tabindex="-1"></a>no effect and verify the pipeline finds nothing. That last one tests the tester, is entirely</span>
+<span id="cb1-435"><a href="#cb1-435" aria-hidden="true" tabindex="-1"></a>within reach, and almost no student organization does it.</span>
+<span id="cb1-436"><a href="#cb1-436" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-437"><a href="#cb1-437" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb1-438"><a href="#cb1-438" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-439"><a href="#cb1-439" aria-hidden="true" tabindex="-1"></a><span class="fu"># Track C — Career and Communication</span></span>
+<span id="cb1-440"><a href="#cb1-440" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-441"><a href="#cb1-441" aria-hidden="true" tabindex="-1"></a>Ten units, paced against recruiting calendars rather than the syllabus. Structured, not</span>
+<span id="cb1-442"><a href="#cb1-442" aria-hidden="true" tabindex="-1"></a>ambient advice.</span>
+<span id="cb1-443"><a href="#cb1-443" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-444"><a href="#cb1-444" aria-hidden="true" tabindex="-1"></a>**C1. The landscape.** Firm taxonomy: HFT, multi-strat pod, systematic macro, quantamental,</span>
+<span id="cb1-445"><a href="#cb1-445" aria-hidden="true" tabindex="-1"></a>sell-side quant, quant dev, exchange and market structure. What each actually hires for and</span>
+<span id="cb1-446"><a href="#cb1-446" aria-hidden="true" tabindex="-1"></a>what the day looks like. Members self-route rather than "applying to quant" as an undifferentiated</span>
+<span id="cb1-447"><a href="#cb1-447" aria-hidden="true" tabindex="-1"></a>category.</span>
+<span id="cb1-448"><a href="#cb1-448" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-449"><a href="#cb1-449" aria-hidden="true" tabindex="-1"></a>**C2. Why we replicate famous things.** The doctrine written out, with the three reasons from</span>
+<span id="cb1-450"><a href="#cb1-450" aria-hidden="true" tabindex="-1"></a>the README. Include worked examples of a strong and a weak research story side by side.</span>
+<span id="cb1-451"><a href="#cb1-451" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-452"><a href="#cb1-452" aria-hidden="true" tabindex="-1"></a>**C3. The research story.** Required shape: hypothesis → mechanism → test → what failed →</span>
+<span id="cb1-453"><a href="#cb1-453" aria-hidden="true" tabindex="-1"></a>why I believe the number after accounting for my search. Rehearsed, recorded, peer-critiqued.</span>
+<span id="cb1-454"><a href="#cb1-454" aria-hidden="true" tabindex="-1"></a>**Tracked as a deliverable per senior member, not hoped for as a byproduct.**</span>
+<span id="cb1-455"><a href="#cb1-455" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-456"><a href="#cb1-456" aria-hidden="true" tabindex="-1"></a>**C5. Coding interviews.** Market-flavored rather than generic. Order book reconstruction,</span>
+<span id="cb1-457"><a href="#cb1-457" aria-hidden="true" tabindex="-1"></a>rolling statistics, event processing, time-series joins.</span>
+<span id="cb1-458"><a href="#cb1-458" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-459"><a href="#cb1-459" aria-hidden="true" tabindex="-1"></a>**C7. Writing for publication.** The public writeup standard, editorial review, cadence.</span>
+<span id="cb1-460"><a href="#cb1-460" aria-hidden="true" tabindex="-1"></a>Content strategy: honest replications of famous anomalies on updated samples, methodology</span>
+<span id="cb1-461"><a href="#cb1-461" aria-hidden="true" tabindex="-1"></a>writeups, open-sourced components, **and negative results — which almost nobody publishes and</span>
+<span id="cb1-462"><a href="#cb1-462" aria-hidden="true" tabindex="-1"></a>which is therefore our differentiated niche.** We have no capital to protect, so the usual</span>
+<span id="cb1-463"><a href="#cb1-463" aria-hidden="true" tabindex="-1"></a>secrecy instinct is pure cost for us.</span>
+<span id="cb1-464"><a href="#cb1-464" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-465"><a href="#cb1-465" aria-hidden="true" tabindex="-1"></a>**C8. Portfolio and resume construction.** What each member exits with, made explicit: N</span>
+<span id="cb1-466"><a href="#cb1-466" aria-hidden="true" tabindex="-1"></a>memos, X library contributions, one public writeup, one replication matching an archived</span>
+<span id="cb1-467"><a href="#cb1-467" aria-hidden="true" tabindex="-1"></a>answer.</span>
+<span id="cb1-468"><a href="#cb1-468" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-469"><a href="#cb1-469" aria-hidden="true" tabindex="-1"></a>**C9. Alumni engine.** Placement tracking, referral norms, returning speakers, and the</span>
+<span id="cb1-470"><a href="#cb1-470" aria-hidden="true" tabindex="-1"></a>obligation that placed alumni owe one hour per semester.</span>
+<span id="cb1-471"><a href="#cb1-471" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-472"><a href="#cb1-472" aria-hidden="true" tabindex="-1"></a>**C10. Mock interview program.** Scheduled, rubric-based, inner ring interviewing outer ring.</span>
+<span id="cb1-473"><a href="#cb1-473" aria-hidden="true" tabindex="-1"></a>Recorded where members consent.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

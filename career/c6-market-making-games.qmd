@@ -1,0 +1,295 @@
+---
+title: "C6. Market Making and Trading Games"
+subtitle: "Three live exercises for the skills a memo can't teach"
+date: last-modified
+params:
+  owner: "TBD"
+  successor: "TBD"
+  last_reviewed: "2026-07-26"
+  cadence: "biweekly, in-person, requires a facilitator"
+---
+
+## Why this can't be done asynchronously
+
+Everything in Track Q can be done alone, at your own pace, checked against an archived
+answer. This can't. Setting a bid-ask spread with someone about to trade against you,
+deciding whether to call a bet with imperfect information, watching your read of someone
+update in real time — none of it exists outside a room with other people in it. This is the
+one part of the curriculum that has to be run live, with a facilitator, on a schedule.
+
+Three games below. Each one maps directly onto a category of thing trading firms actually
+test: quoting a market under adverse selection, decision-making with incomplete information
+and a mixed strategy, and bidding against other bidders when your own information is noisy.
+None of them require you to know poker or have any trading background walking in.
+
+## Game 1: Market-Making on Dice Sums
+
+**What it teaches:** setting a bid-ask spread, and the arithmetic of adverse selection —
+why an informed counterparty is a cost you have to price in, not just a risk you hope to
+avoid.
+
+**Setup.** Two six-sided dice are about to be rolled but not yet revealed. The **true fair
+value** is the sum, and its unconditional expectation is 7.
+
+```{python}
+#| label: fair-value
+import numpy as np
+d1 = np.arange(1,7); d2 = np.arange(1,7)
+sums = np.add.outer(d1,d2).flatten()
+print(f"E[sum of two dice] = {sums.mean():.2f}")
+```
+
+- One person is the **market maker (MM)**. They see neither die. Their job is to post a bid
+  and an ask for the sum, before the dice are rolled.
+- One or more people are **informed traders**. Each one privately looks at *one* of the two
+  dice (not both) before trading against the MM's quote.
+- Optionally, add **uninformed traders** who trade in a random direction regardless of any
+  information, to give the MM some flow that isn't systematically against them.
+
+**Why this is exactly the trap it looks like.** An informed trader who sees die 1 = $k$
+knows the true conditional expectation is $k + 3.5$, not 7:
+
+```{python}
+#| label: conditional-ev
+for k in [1, 3, 6]:
+    print(f"sees die1={k}: E[sum | die1={k}] = {k + 3.5}")
+```
+
+If the MM quotes a flat 6 bid / 8 ask with no information, an informed trader who saw
+die1=6 knows the true value is 9.5 — well above the ask — and buys. An informed trader who
+saw die1=1 knows the true value is 4.5 — well below the bid — and sells. Either way, the
+informed trader only trades when it's profitable for *them*, which means it's unprofitable
+for the MM, every time:
+
+```{python}
+#| label: adverse-selection-edge
+bid, ask = 6, 8
+print(f"Informed trader (saw die1=6) buys at ask={ask}: their edge = {9.5-ask:+.2f} per unit")
+print(f"Informed trader (saw die1=1) sells at bid={bid}: their edge = {6-4.5:+.2f} per unit")
+```
+
+Run the full game against a fully-informed counterparty who only trades when profitable, and
+the MM loses money on average even though the quote is centered on the *unconditional* fair
+value:
+
+```{python}
+#| label: mm-simulation
+import numpy as np
+rng = np.random.default_rng(2)
+bid, ask = 6, 8
+trials = 500_000
+pnl = []
+for _ in range(trials):
+    die1, die2 = rng.integers(1,7), rng.integers(1,7)
+    true_sum = die1 + die2
+    cond_e = die1 + 3.5
+    p = 0.0
+    if cond_e > ask:
+        p += ask - true_sum        # MM sold at ask, must deliver true_sum
+    elif cond_e < bid:
+        p += true_sum - bid        # MM bought at bid, worth true_sum
+    pnl.append(p)
+print(f"MM's average P&L per round, quoting flat 6/8 against a die1-informed trader: "
+      f"{np.mean(pnl):+.3f}")
+```
+
+That's the whole lesson in one number: quoting the *unconditional* fair value isn't safe
+when someone on the other side has information you don't. Widening the spread, skewing the
+quote based on order flow, or refusing to trade certain sizes are all different fixes for
+the exact same problem — this simulation is why they're necessary at all.
+
+**How to run it.**
+
+1. Rotate the MM role every round. Everyone should feel what it's like to be adversely
+   selected against before the session ends.
+2. Round structure: MM posts bid/ask (no time limit at first, then add a 15-second clock
+   once the group is comfortable). Informed trader(s) look at their die, decide to
+   buy/sell/pass. Reveal both dice, settle P&L.
+3. Track cumulative P&L per MM across rounds on a whiteboard. The MMs who widen their
+   spread or shade their quote based on who's trading against them will pull ahead — let
+   the group discover that themselves rather than being told.
+4. Debrief question every session: *"what did you infer about your counterparty from the
+   fact that they wanted to trade at all?"* — that's the entire concept of adverse selection
+   in one sentence, and it's the thing every market-making interview question is actually
+   asking about underneath the specific setup.
+
+## Game 2: Kuhn Poker — the minimal poker model
+
+**What it teaches:** decision-making with a mixed strategy under incomplete information —
+when to bluff, when to fold a strong-but-not-best hand, and how pot odds turn "should I
+call" into arithmetic instead of a guess. If you've never played poker, this game *is* what
+those interview rounds are actually testing, stripped down to its smallest possible form.
+
+This isn't a simplified version of poker for teaching purposes — it's a specific, well-studied
+game (Kuhn, 1950) with known structural properties, small enough to solve completely by hand
+or by code, and it's the standard first example used to teach how these decisions get made
+rigorously.
+
+**Rules, exactly.**
+
+- Two players. Three cards in the deck: J, Q, K (K is highest). Each round, shuffle and
+  deal one card to each player — the third card is unused.
+- Both players ante \$1 into the pot before seeing their card.
+- Player 1 acts first: **check** or **bet \$1**.
+  - If P1 checks, P2 can **check** (go to showdown) or **bet \$1**.
+    - If P2 bets, P1 can **fold** (P2 wins the pot) or **call \$1** (showdown).
+  - If P1 bets, P2 can **fold** (P1 wins the pot) or **call \$1** (showdown).
+- At showdown, higher card wins everything in the pot.
+
+**Payoffs, worked out** (to Player 1, per round, antes already accounted for):
+
+| Sequence | Meaning | Payoff to P1 |
+|---|---|---|
+| check, check | showdown, no bets | $+1$ if P1's card higher, else $-1$ |
+| bet, fold | P1 bets, P2 folds | $+1$ |
+| bet, call | P1 bets, P2 calls, showdown | $+2$ if P1's card higher, else $-2$ |
+| check, bet, fold | P1 checks, P2 bets, P1 folds | $-1$ |
+| check, bet, call | P1 checks, P2 bets, P1 calls, showdown | $+2$ if P1's card higher, else $-2$ |
+
+**Two facts you can verify without solving the whole game**, and which any correct strategy
+*must* satisfy — use these as your check, the same way you'd Monte Carlo check a formula in
+Track Q:
+
+- **If you hold K and face a bet, you should always call.** K can't lose a showdown, so
+  calling is never worse than folding and is sometimes much better.
+- **If you hold J and face a bet, you should always fold.** J can't win a showdown, so
+  calling only turns a $-1$ loss into a possible $-2$ loss for zero chance of winning.
+
+Everything interesting in this game lives in the middle card, Q, and in exactly when the
+worst card, J, should **bluff** — bet as if it's strong, hoping the other player folds a Q.
+
+**The exercise.** Don't look up the solved equilibrium. Instead:
+
+1. **Derive it yourself with indifference equations.** At equilibrium, if a player is mixing
+   between two actions (say, betting or checking with J), the two actions must have *equal*
+   expected value against the opponent's strategy — otherwise you'd just always pick the
+   better one. Set up that equation for at least one information set and solve it.
+2. **Verify with a solver.** Write code that finds a Nash equilibrium — even a crude
+   fictitious-play or regret-minimization loop is fine. Use the two facts above as your
+   correctness check: if your solver doesn't converge to "always call with K" and "always
+   fold J to a bet," it has a bug, the same way a Sharpe formula that doesn't match your
+   Monte Carlo check has a bug. Debug it before you trust anything else it tells you.
+3. **Play it live, badly, first.** Before deriving or coding anything, play twenty rounds
+   in pairs with real (or fake) money. Notice what you *want* to do with a weak hand facing
+   a bet. That instinct is what the exercise is training you to check against actual EV
+   instead of trusting blind.
+
+**How to run it.** Pair up, twenty rounds each pairing, rotate pairs. Track chip counts.
+After live play, break into the derivation exercise as a small-group exercise — this part
+works well as a take-home followed by a group discussion the following week, since the
+indifference-equation derivation takes real thought and shouldn't be rushed in the room.
+
+::: {.callout-note}
+## Further reading, verified
+Neller, T. and Lanctot, M. (2013), "An Introduction to Counterfactual Regret Minimization,"
+uses exactly this version of Kuhn Poker as its running example and walks through a solver
+in detail — read it after you've attempted your own derivation and solver, not before.
+:::
+
+## Game 3: The Winner's Curse Auction
+
+**What it teaches:** why naive bidding on something of uncertain value systematically loses
+money, and how to fix it — directly relevant to any situation where you're trading against
+other participants who each have their own noisy read on the same underlying value.
+
+**Setup.** A "true value" $V$ is drawn uniformly between \$0 and \$100 and kept hidden.
+Every bidder privately receives a **noisy signal** — their own estimate of $V$, off by a
+random amount — and submits a sealed bid. The highest bidder wins and pays their bid; the
+true value is then revealed.
+
+**The trap, worked out.** Suppose each of 5 bidders sees a signal equal to the true value
+plus noise uniformly distributed \$10 in either direction, and each bids exactly their own
+signal (the naive strategy — "bid what I think it's worth"):
+
+```{python}
+#| label: winners-curse
+import numpy as np
+rng = np.random.default_rng(3)
+N_BIDDERS, trials = 5, 200_000
+overpay = []
+for _ in range(trials):
+    V = rng.uniform(0, 100)
+    signals = V + rng.uniform(-10, 10, N_BIDDERS)
+    winning_bid = signals.max()
+    overpay.append(winning_bid - V)
+print(f"Average overpayment by the WINNING bidder (naive strategy): {np.mean(overpay):+.2f}")
+print(f"Fraction of wins that overpay: {(np.array(overpay) > 0).mean():.1%}")
+```
+
+Winning this auction, with a naive strategy, loses money on average by a wide margin, and
+does so nearly every single time you win. Nothing went wrong with any individual signal —
+each one is an unbiased estimate of $V$ on its own. What happened is a **selection effect**:
+winning requires having the *highest* signal among five, and the highest of five unbiased
+estimates is itself a biased estimate of the truth, systematically too high. This is the
+winner's curse, and it applies anywhere multiple parties bid on something of genuinely
+uncertain common value — it is not a story about foolish bidders, it's a structural fact
+about what "the winner" selects for.
+
+**The fix.** Shade your bid down below your own signal, by an amount that depends on how many
+other bidders you're up against — more competitors means more selection pressure, means more
+shading required:
+
+```{python}
+#| label: winners-curse-fix
+def mean_overpay(shade, n_bidders=5, trials=100_000, seed=4):
+    rng = np.random.default_rng(seed)
+    V = rng.uniform(0, 100, trials)
+    signals = V[:, None] + rng.uniform(-10, 10, (trials, n_bidders))
+    win_signal = signals.max(axis=1)
+    return np.mean(win_signal - shade - V)
+
+lo, hi = 0, 15
+for _ in range(30):
+    mid = (lo + hi) / 2
+    if mean_overpay(mid) > 0:
+        lo = mid
+    else:
+        hi = mid
+print(f"Breakeven shade for 5 bidders (bid = signal - shade): ${(lo+hi)/2:.2f}")
+```
+
+**How to run it.** Facilitator picks a hidden true value (a jar of coins, a stack of poker
+chips, anything countable works) — or just uses the code above with a randomly drawn $V$
+nobody sees. Give each participant a private, deliberately noisy "signal" (facilitator can
+generate these from the true value plus random noise ahead of time). Collect sealed bids.
+Reveal the winner, their bid, and the true value. Run several rounds, and track whether the
+group's bids drift downward (correctly shaded) as they learn, or stay anchored to their raw
+signal. The debrief question: *"you won — does that make you happy?"* Most winners will say
+yes on round one. By round three or four, they shouldn't.
+
+## Self-check
+
+1. In the dice game, why does quoting the *unconditional* fair value fail even though 7 is
+   the mathematically correct expectation?
+2. In Kuhn Poker, why is folding J to a bet always correct, independent of what your
+   opponent's strategy is?
+3. In the winner's curse auction, does adding more bidders make the winner's overpayment
+   problem better or worse, and why?
+4. What's the common thread across all three games — what is each one, underneath the
+   specific setup, actually testing?
+
+::: {.callout-note collapse="true"}
+## Answers
+1. Because "unconditional" assumes you know nothing more than your counterparty, and an
+   informed trader by definition knows more. The fair quote conditional on *no special
+   information* is only correct against counterparties who also have no special information.
+2. Because J can never win a showdown — calling with J converts a certain $-1$ (fold) into a
+   possible $-2$ (call and lose) with literally zero chance of the alternative, a win. This
+   holds regardless of the opponent's mix, which is what makes it derivable without solving
+   the whole game.
+3. Worse. More bidders means the maximum of more noisy signals, which pushes the winning
+   signal further above the true value — the selection effect gets stronger, not weaker, with
+   more competition.
+4. All three are the same underlying skill: correctly pricing what it means that someone
+   else chose to trade with you, bet against you, or beat you to the highest bid. Every one
+   of these games is adverse selection wearing a different costume.
+:::
+
+## Going deeper
+
+- Kuhn, H. W. (1950). "A Simplified Two-Person Poker." *Contributions to the Theory of
+  Games*. — The original.
+- Neller, T. and Lanctot, M. (2013). "An Introduction to Counterfactual Regret
+  Minimization." — A modern, code-first walkthrough using Kuhn Poker as the example.
+- Thaler, R. (1988). "Anomalies: The Winner's Curse." *Journal of Economic Perspectives*,
+  2(1). — The original behavioral-economics treatment; readable and short.

@@ -1,0 +1,179 @@
+---
+title: "QX. Unit Title"
+subtitle: "One-line description"
+author: "Unit owner"
+date: last-modified
+params:
+  owner: "name@uconn.edu"
+  successor: "name@uconn.edu"
+  last_reviewed: "YYYY-MM-DD"
+  est_hours: 3
+  prereqs: ["Q2", "E3"]
+---
+
+<!--
+=============================================================================
+HQG UNIT TEMPLATE — 13 SLOTS, FIXED ORDER, ALL MANDATORY
+
+Do not add slots. Do not reorder. Do not skip slot 7.
+
+The fixed shape exists so that many authors across many years can write units
+without the material degrading into a patchwork, and so that our philosophy is
+embedded structurally rather than announced once in an orientation nobody
+remembers.
+
+HARD CAPS:
+  - Slot 3 (concept note): 2,000 words. This is a ceiling, not a target.
+  - Slot 12 (going deeper): 3 papers maximum.
+
+If you cannot fit the concept in 2,000 words, the unit is two units.
+=============================================================================
+-->
+
+## 1. The claim
+
+> *One sentence. What will you believe after this unit that you do not believe now?*
+
+Write it as a belief change, not a topic. Bad: "This unit covers the Sharpe ratio."
+Good: "You will stop believing that a three-year backtest tells you whether a
+strategy works."
+
+## 2. Why this exists
+
+> *A concrete failure this unit prevents. Ideally one that happened to a real fund, or
+> to HQG.*
+
+Two to four sentences. Name the failure. If HQG has a graveyard entry that this unit
+would have prevented, link it. Those links are the most persuasive thing in the
+curriculum and they accumulate over time.
+
+## 3. Concept note
+
+> *Prose. Hard cap 2,000 words.*
+
+Assume the reader is smart and knows nothing. Define every term on first use. Do not
+gesture at intuitions you have not built. If you find yourself writing "obviously" or
+"it is well known that," stop and write the actual argument.
+
+## 4. The math, derived slowly
+
+> *No skipped steps. Every symbol defined on first use.*
+
+The most common failure in quant education is skipping algebra that is obvious to the
+author. Show the intermediate line. If the derivation has five steps, write five steps.
+
+Use display math for anything a reader might want to reference:
+
+$$
+\sigma_p^2 = w_1^2\sigma_1^2 + w_2^2\sigma_2^2 + 2w_1w_2\rho\sigma_1\sigma_2
+$$
+
+where $w_i$ is the weight in asset $i$, $\sigma_i$ its volatility, and $\rho$ the
+correlation between the two return streams.
+
+## 5. Worked example
+
+> *Fully solved, executable, on real data.*
+
+```{python}
+#| label: worked-example
+#| echo: true
+# This block EXECUTES at build time. If it breaks, the site build fails,
+# which is how we prevent the curriculum from silently rotting.
+#
+# Never hardcode a number into the prose that this block could compute.
+# Prose numbers rot. Computed numbers cannot.
+import numpy as np
+rng = np.random.default_rng(0)   # seed always fixed; determinism is not optional
+```
+
+## 6. Exercise set
+
+> *Scaffolded notebook. Auto-graded where possible. Archived answer required.*
+
+- **Notebook:** `exercises/qX_exercises.ipynb`
+- **Tests:** `tests/test_qX.py` — run `pytest tests/test_qX.py` to self-check
+- **Answer key:** `solutions/qX_solutions.ipynb` — do not open before submitting
+
+Each exercise states its own success criterion. "Get the right answer" is not a
+criterion; "your computed Sharpe is within 0.02 of the archived value" is.
+
+## 7. The demolition
+
+> **MANDATORY. Every unit contains one exercise where the thing you just learned
+> breaks, or where the naive application produces a confidently wrong answer.**
+
+This slot is why the curriculum works. It puts "the default verdict is no" into every
+single unit rather than announcing it once. By unit five, a member has personally
+watched five things they just learned fail. That builds the instinct. Announcing the
+principle builds only the vocabulary.
+
+If you cannot find a way for the unit's content to fail, you do not understand the
+content well enough to teach it.
+
+## 8. Landmines
+
+> *What goes wrong in practice.*
+
+Link to entries in `governance/landmines.md`. If this unit generated a new landmine,
+add it there and link it here. The registry is cumulative and never pruned.
+
+## 9. Interview translation
+
+> *How this concept appears in interviews. Two or three sample questions with the
+> shape of a good answer.*
+
+Not scripts. Shapes. A good answer to a quant interview question almost always has the
+same structure: state the assumption, do the calculation, then say where the assumption
+breaks. The third part is what separates candidates.
+
+## 10. Club connection
+
+> *Where this lives in our codebase.*
+
+Which function implements it (`src/hqg/...`), which archived memo used it, which
+graveyard entry it explains. If nothing in the codebase implements this yet, say so
+explicitly and open an issue. An empty Club Connection slot is a signal that either the
+unit is not load-bearing or the library has a gap.
+
+## 11. Self-check
+
+> *Five questions. Answers collapsed below.*
+
+1. ...
+2. ...
+3. ...
+4. ...
+5. ...
+
+::: {.callout-note collapse="true"}
+## Answers
+1. ...
+:::
+
+## 12. Going deeper
+
+> *Two to three papers maximum. Exact citations. One line on why each matters.*
+
+- Author, A. (Year). "Title." *Journal*, vol(issue). — One line on what it changes.
+
+Three is a ceiling because a twelve-item reading list is a way of avoiding the decision
+about what matters.
+
+## 13. Metadata
+
+| Field | Value |
+|---|---|
+| Owner | `{{< meta params.owner >}}` |
+| Successor | `{{< meta params.successor >}}` |
+| Last reviewed | `{{< meta params.last_reviewed >}}` |
+| Estimated hours | `{{< meta params.est_hours >}}` |
+| Prerequisites | `{{< meta params.prereqs >}}` |
+| Cohort difficulty (1–5) | *populated from feedback* |
+| Median completion time | *populated from feedback* |
+
+<!--
+COHORT FEEDBACK NOTES — authors read this before the annual review.
+Log here every question a member asked in Slack that this unit should have prevented.
+That log IS the edit list. Do not delete entries after fixing them; mark them fixed.
+-->

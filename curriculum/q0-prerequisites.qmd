@@ -1,0 +1,320 @@
+---
+title: "Q0. Prerequisites and Diagnostic"
+subtitle: "What you need before Q1, and how to find out whether you have it"
+date: last-modified
+params:
+  owner: "TBD"
+  successor: "TBD"
+  last_reviewed: "2026-07-26"
+  est_hours: 2
+  prereqs: []
+---
+
+## 1. The claim
+
+You will know exactly which four or five specific mathematical gaps stand between you and
+Q1, and you will have a targeted plan for each — instead of a vague sense that you should
+"review some stats."
+
+## 2. Why this exists
+
+HQG doesn't require a math background to join. It does require one to do the work. That gap
+is where you quietly stall out around week five, decide you're not smart enough, and drift
+away. You're almost always smart enough. You're just missing three specific things, and
+until now nobody told you which three.
+
+This isn't a course. It turns "I should review some stats" into a specific list of what to
+learn before Q1.
+
+## 3. Concept note
+
+**Total prerequisite surface: smaller than you think.**
+
+Quantitative finance has a reputation for mathematical difficulty that is roughly half
+deserved. Options pricing and stochastic calculus are genuinely hard. **You do not need
+them.** HQG does not trade options and will not for the foreseeable future, and the
+overwhelming majority of systematic equity and futures research uses mathematics that stops
+at second-year undergraduate level.
+
+What you actually need, and will use constantly:
+
+**Probability.** Random variables, expectation, variance, covariance, correlation.
+Conditional expectation. The law of large numbers and the central limit theorem, understood
+as statements about *how fast* estimates converge, not as abstractions. If you take one
+thing from probability into this curriculum, it is that **the standard error of a mean
+shrinks like $1/\sqrt{n}$**, which means quadrupling your data only halves your uncertainty.
+That single fact governs almost everything about what financial data can and cannot tell
+you.
+
+**Statistics.** What an estimator is. What a standard error is, and specifically that every
+number you compute from data has one whether or not anyone reports it. Hypothesis testing,
+t-statistics, p-values, and their failure modes. Ordinary least squares regression: what it
+minimizes, what the coefficients mean, what a residual is, and why $R^2$ is a much less
+interesting number than people think.
+
+**Linear algebra.** Vectors and matrix multiplication. The quadratic form $w'\Sigma w$,
+which you will see hundreds of times — it is portfolio variance, and it is worth being able
+to expand it by hand for two and three assets. Matrix inverse, conceptually and as a
+warning (inverting a noisy covariance matrix is where portfolio optimization goes to die,
+which you will see in Q5). Eigenvalues at a conceptual level: what it means for a matrix to
+be near-singular.
+
+**Calculus.** Derivatives. Constrained optimization via Lagrange multipliers, which you
+need exactly once, to derive the efficient frontier in Q5. If you have never seen a
+Lagrange multiplier, that is a two-hour gap, not a two-month one.
+
+**Programming.** Enough Python to write a loop and a function. Track E takes you the rest
+of the way. If you have never written code at all, start E1 and E2 immediately and in
+parallel with this unit; do not wait.
+
+**What is explicitly not required**, despite what you may have heard: stochastic calculus,
+Itô's lemma, Black-Scholes, measure theory, real analysis, PDEs, time series econometrics
+beyond OLS, machine learning. Some of these appear in an optional appendix track. None of
+them gate anything in Q1 through Q14. If someone tells you that you cannot do quantitative
+research without measure theory, they are describing a different job.
+
+**On the honest use of this diagnostic.** Score it honestly. Nobody sees your score, it
+gates nothing, and the promotion gate does not reference it. Its only function is to tell
+you where to spend twenty hours. Inflating it costs you twenty hours later at a worse time.
+
+## 4. The math, derived slowly
+
+One derivation belongs here because everything downstream leans on it, and because most
+people have seen the formula without seeing why.
+
+**Why the standard error of a mean shrinks like $1/\sqrt{n}$.**
+
+Let $X_1, \dots, X_n$ be independent random variables, each with mean $\mu$ and variance
+$\sigma^2$. The sample mean is
+
+$$
+\bar{X} = \frac{1}{n}\sum_{i=1}^{n} X_i
+$$
+
+Variance is not linear, but it has two properties we need. First, for a constant $c$,
+$\text{Var}(cX) = c^2\text{Var}(X)$ — the constant comes out squared, because variance is
+built from squared deviations. Second, for *independent* variables, variance adds:
+$\text{Var}(X + Y) = \text{Var}(X) + \text{Var}(Y)$.
+
+Apply both:
+
+$$
+\text{Var}(\bar{X}) = \text{Var}\left(\frac{1}{n}\sum_{i=1}^n X_i\right)
+= \frac{1}{n^2}\text{Var}\left(\sum_{i=1}^n X_i\right)
+= \frac{1}{n^2}\sum_{i=1}^n \text{Var}(X_i)
+= \frac{1}{n^2} \cdot n\sigma^2
+= \frac{\sigma^2}{n}
+$$
+
+Take the square root to get the standard error:
+
+$$
+\text{SE}(\bar{X}) = \frac{\sigma}{\sqrt{n}}
+$$
+
+Sit with the implication. To halve your uncertainty you need four times the data. To reduce
+it by a factor of ten you need one hundred times the data. There are about 250 trading days
+in a year and there have been about 100 years of usable US equity data. **You cannot buy
+your way out of this with more history, because there isn't any more history.** Q3 turns
+this observation into something considerably more uncomfortable.
+
+Note the independence assumption. Financial returns are not perfectly independent, and when
+they are autocorrelated the effective $n$ is smaller than the nominal $n$ — meaning your
+real uncertainty is *worse* than this formula says. That correction appears in Q2 and Q3.
+
+## 5. Worked example
+
+```{python}
+#| label: se-shrinkage
+import numpy as np
+import pandas as pd
+rng = np.random.default_rng(0)
+
+sigma = 0.16                    # 16% annualized vol, roughly US equities
+rows = []
+for years in [1, 4, 16, 64, 100]:
+    se_theory = sigma / np.sqrt(years)
+    sims = rng.normal(0.08, sigma, size=(20000, years)).mean(axis=1)
+    rows.append({
+        "years": years,
+        "theory SE": round(se_theory, 4),
+        "simulated SE": round(sims.std(), 4),
+        "95% CI width on mean return": round(2 * 1.96 * se_theory, 4),
+    })
+pd.DataFrame(rows)
+```
+
+Read the last column. With a full century of data on an asset whose true mean return is 8%,
+the 95% confidence interval on that mean is still more than six percentage points wide. The
+equity risk premium — the single most-studied number in finance, with the longest available
+sample — is not known to within a couple of percentage points. Everything you will estimate
+has less data than that.
+
+## 6. Exercise set
+
+**Diagnostic (30 questions, auto-graded).** `exercises/q0_diagnostic.ipynb`.
+Sample items, one per domain, to set expectations:
+
+- *Probability.* $X$ and $Y$ have $\text{Var}(X)=4$, $\text{Var}(Y)=9$, $\rho_{XY}=0.5$.
+  Compute $\text{Var}(X+Y)$ and $\text{Var}(X-Y)$.
+
+  ::: {.callout-note collapse="true"}
+  ## Answer
+  25 and 7. If the second one surprised you, you've found a real gap, and it matters:
+  that's exactly the arithmetic of a long/short pair trade.
+  :::
+
+- *Statistics.* You regress $y$ on $x$ and get $\hat\beta = 0.4$ with standard error $0.25$.
+  State plainly what you can and cannot conclude.
+
+  ::: {.callout-note collapse="true"}
+  ## Answer
+  $t = 1.6$. You cannot reject zero at conventional levels. You have *not* shown the effect
+  is zero — you have shown your data cannot distinguish 0.4 from 0. These are different
+  claims, and conflating them is the most common statistical error in student research.
+  :::
+
+- *Linear algebra.* With $w = [0.6, 0.4]'$ and
+  $\Sigma = \begin{bmatrix} 0.04 & 0.006 \\ 0.006 & 0.09 \end{bmatrix}$, compute $w'\Sigma w$
+  by hand.
+
+  ::: {.callout-note collapse="true"}
+  ## Answer
+  0.0173, so portfolio vol ≈ 13.2%.
+  :::
+
+- *Calculus.* Minimize $f(x,y) = x^2 + y^2$ subject to $x + y = 1$ using a Lagrange
+  multiplier.
+
+  ::: {.callout-note collapse="true"}
+  ## Answer
+  $x = y = 1/2$. This is the efficient frontier in miniature.
+  :::
+
+- *Python.* Given a DataFrame of daily prices, write three lines producing annualized
+  volatility per column.
+
+  ::: {.callout-note collapse="true"}
+  ## Answer
+  ```python
+  rets = prices.pct_change().dropna()
+  ann_vol = rets.std() * np.sqrt(252)
+  ann_vol.sort_values(ascending=False)
+  ```
+  The `np.sqrt(252)` is the annualization from Q2 — volatility scales with the square root
+  of time, not linearly. If you wrote `* 252`, that is the single most common version of
+  this mistake, and it inflates every volatility you report by about sixteen times.
+  :::
+
+**Remediation routing.** The notebook scores by domain and emits a targeted list. Not "go
+learn statistics" — specific sections of specific resources, with time estimates:
+
+| Gap | Resource | Est. |
+|---|---|---|
+| Probability basics | Blitzstein & Hwang, *Introduction to Probability*, ch. 1–4, 7 | 8 h |
+| Regression / inference | Angrist & Pischke, *Mastering 'Metrics*, ch. 1–2 | 6 h |
+| Linear algebra | 3Blue1Brown *Essence of Linear Algebra*, ep. 1–9 | 4 h |
+| Lagrange multipliers | Khan Academy, constrained optimization | 2 h |
+| Python | Track E1–E2 | 10 h |
+
+## 7. The demolition
+
+**Correlation is not dependence, and zero correlation can hide a perfect relationship.**
+
+```{python}
+#| label: demolition-q0
+import numpy as np
+rng = np.random.default_rng(7)
+
+x = rng.normal(0, 1, 200_000)
+y = x**2                        # y is a DETERMINISTIC function of x
+
+print(f"correlation(x, y) = {np.corrcoef(x, y)[0,1]:.4f}")
+print(f"correlation(x, |x|) = {np.corrcoef(x, np.abs(x))[0,1]:.4f}")
+```
+
+Knowing $x$ tells you $y$ exactly. The correlation is approximately zero. Correlation
+measures *linear* co-movement and nothing else.
+
+This is not a cute mathematical curiosity — it pays off directly in Q11. Two trading
+strategies can have a correlation of 0.05 and both be short volatility. For four years they
+will look beautifully diversifying. Then they will lose thirty percent on the same Tuesday,
+because their relationship was never linear — it lived entirely in the tail, where
+correlation is blind. Every quantitative organization that has blown up on "diversified"
+positions learned this the expensive way.
+
+Hold onto this. In Q11 we replace correlation with exposure decomposition precisely because
+of what you just saw.
+
+## 8. Landmines
+
+- Reporting a correlation as evidence of independence. See above.
+- Treating "not statistically significant" as "zero." Absence of evidence, evidence of
+  absence, etc. This one shows up in nearly every first memo.
+- Using $R^2$ to judge a return-predicting regression. Daily return predictability with an
+  $R^2$ of 0.5% can be extremely valuable; an $R^2$ of 40% almost certainly means you have
+  a look-ahead bug. High $R^2$ in return prediction is a bug signal, not a success signal.
+
+## 9. Interview translation
+
+Three of these appear constantly, in some form, at nearly every firm:
+
+- **"You flip a fair coin 100 times and get 60 heads. Is the coin biased?"**
+  Shape of a good answer: SE of the proportion is $\sqrt{0.25/100} = 0.05$, so 0.60 is two
+  standard errors from 0.50, p ≈ 0.046. Then the part that separates candidates: *"That's
+  marginal, and it depends entirely on my prior and on how many coins I've been shown. If
+  you handed me one coin off the street, I'd still mostly think it's fair. If this is the
+  most extreme of a hundred coins you tested, it's completely unremarkable."* Multiple
+  testing awareness in an interview answer is rare and it registers.
+- **"How much data do you need to know a strategy works?"** You will be able to answer this
+  quantitatively after Q3, and most candidates cannot.
+- **"What's the difference between covariance and correlation?"** Correlation is covariance
+  normalized by the two standard deviations, so it is unitless and bounded in $[-1, 1]$.
+  Then add the thing nobody adds: *"which is convenient for comparison, but it throws away
+  scale, and it only captures linear dependence."*
+
+## 10. Club connection
+
+- `src/hqg/stats/` — standard error helpers used across the library
+- `governance/landmines.md` — entries L-001 through L-004 originate here
+
+## 11. Self-check
+
+1. Why does the standard error of a mean shrink like $1/\sqrt{n}$ rather than $1/n$?
+2. You have 3 years of daily data. Do you have 750 independent observations of the mean
+   return, or fewer? Why might it be fewer?
+3. Give an example of two variables with zero correlation and strong dependence.
+4. What does $w'\Sigma w$ represent?
+5. Why is a high $R^2$ in a return-prediction regression a warning sign?
+
+::: {.callout-note collapse="true"}
+## Answers
+1. Variance of the sample mean is $\sigma^2/n$; the standard error is the square root of
+   the variance, hence $\sigma/\sqrt{n}$.
+2. Fewer. Returns exhibit autocorrelation and volatility clustering, so the *effective*
+   sample size is below the nominal count. Also, for estimating the *mean*, what matters is
+   the total time span, not the sampling frequency — sampling the same three years at
+   hourly instead of daily frequency does essentially nothing for your estimate of the mean.
+3. $Y = X^2$ with $X$ symmetric about zero. Also $Y = |X|$.
+4. Portfolio variance, where $w$ is the weight vector and $\Sigma$ the covariance matrix.
+5. Genuine return predictability is small. A large $R^2$ almost always means information
+   from the future has leaked into your features. See Q7.
+:::
+
+## 12. Going deeper
+
+- Blitzstein, J. and Hwang, J. (2019). *Introduction to Probability*, 2nd ed. — The
+  clearest available treatment of conditional expectation, which you will use more than
+  you expect.
+- Angrist, J. and Pischke, J. (2014). *Mastering 'Metrics*. — Regression as a tool for
+  answering questions rather than as a ritual.
+
+## 13. Metadata
+
+| Field | Value |
+|---|---|
+| Owner | TBD |
+| Successor | TBD |
+| Last reviewed | 2026-07-26 |
+| Estimated hours | 2 (diagnostic) + individual remediation |
+| Prerequisites | none |

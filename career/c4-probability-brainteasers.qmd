@@ -1,0 +1,322 @@
+---
+title: "C4. Probability and Brainteasers"
+subtitle: "The drilling track for EV, Bayesian updating, and thinking out loud under time pressure"
+date: last-modified
+params:
+  owner: "TBD"
+  successor: "TBD"
+  last_reviewed: "2026-07-26"
+  cadence: "weekly, ongoing"
+---
+
+## What this trains, and why it's not the same skill as Track Q
+
+Track Q trains you to spend a week on one question and be right. This trains something
+almost opposite: getting a probability question right in under two minutes, out loud, while
+someone watches you think.
+
+Both are real quant skills. They are not the same skill, and they are not tested by the
+same interviews. If you're aiming at a trading seat — SIG, Optiver, Jane Street, IMC, HRT,
+Citadel Securities, DRW — this is closer to what you'll actually face than anything in
+Q0–Q14. Those interviews lean on probability, expected value, and decision-making under
+uncertainty, and a large fraction of candidates go through at least one round built around
+exactly this: reasoning about EV, sizing, and information under social pressure, often
+without warning that a piece of information is about to change mid-problem. Interviewers
+consistently say they care more about *how* you get to an answer than the answer itself.
+That's what this track drills.
+
+If you're aiming at a research seat instead, this still matters, just less — research
+interviews go deeper into statistics and methodology and lighter on rapid mental arithmetic.
+But every quant interview, on either track, starts with someone asking you a probability
+question to see how you think. This track makes sure the answer to that isn't "badly."
+
+## How to use this
+
+**Weekly, not once.** A five-question set every week, same day, treated like a standing
+commitment rather than something you get to eventually. Speed and composure under a clock
+are trained by repetition, not by understanding a concept once.
+
+**Out loud, every time — even alone.** Talk through your reasoning as you go, not just at
+the end. If you're working through a set solo, narrate anyway; the habit doesn't form if
+you only practice it live. Meetings should include a rotating pair exercise: one person
+solves out loud, the other times and grades against the rubric below.
+
+**Track your misses.** Keep a running log — problem, your answer, the right answer, what
+you actually got wrong (arithmetic slip, wrong setup, missed a conditional, panicked). Most
+people plateau because they re-drill the same category of mistake without ever naming it.
+
+## The narration protocol
+
+This is what a grader — human or interviewer — is actually listening for. Five steps, said
+out loud, in this order:
+
+1. **Restate the problem in your own words.** Confirms you parsed it correctly before you
+   commit to an approach.
+2. **Name what's actually being asked.** A probability? An expected value? A decision
+   (fold/call, bid/pass)? These want different tools, and naming it first stops you from
+   solving the wrong thing quickly.
+3. **State your first approach, even if you're not sure it's right.** Silence reads as
+   "I have nothing." A stated approach that turns out wrong, corrected out loud, reads as
+   exactly what it is — someone thinking in real time.
+4. **Compute, then sanity-check.** Extremes and symmetry are your fastest checks: does the
+   answer make sense as a probability goes to 0 or 1? Does an argument that assumed nothing
+   special about the setup produce a suspiciously clean number? (See Ace-before-King below —
+   that clean 1/2 should make you look for the symmetry argument, not just accept the
+   messier one.)
+5. **State the answer, and if it's a decision problem, state the decision.** "The EV is
+   $3.20" is not a complete answer to "should you play this game?" Say what you'd actually
+   do.
+
+## The five categories
+
+Five fully worked examples below, one per category, showing the narration in the shape you
+should be producing. The weekly problem sets pull from these categories in rotation.
+
+### 1. Expected value and decision-making
+
+The core move: compute EV, then ask whether EV is even the right thing to be maximizing given
+your constraints (bankroll, risk of ruin, repeated play). This is where the trading
+interviews live.
+
+::: {.callout-note}
+## Worked example
+**You can take a guaranteed \$40, or flip a fair coin for \$0 or \$100. Which do you take?**
+
+EV of the flip: $0.5(0) + 0.5(100) = \$50$. EV of the guarantee: \$40. The flip has the
+higher EV by \$10.
+
+But EV alone doesn't answer "which do you take" — that depends on whether this is a one-shot
+decision or a repeated one, and what your bankroll looks like. One-shot with a small
+bankroll, a rational risk-averse person might take the guaranteed \$40 anyway; that's not a
+math error, it's a utility function that isn't linear in money. Repeated many times with
+enough capital to survive variance, you take the flip every time — this is the same
+logic behind Q2's Kelly criterion: maximize *growth*, not raw EV, when you're compounding.
+
+State the decision: *"If this is one-shot and \$40 matters to me, I might take the
+guarantee. If I'm doing this a hundred times with a bankroll that can absorb the swings, I
+take the flip — the \$10 of edge compounds, and Kelly logic says I should be sizing into
+positive-EV bets, not avoiding their variance."*
+:::
+
+### 2. Bayesian updating
+
+The move interviewers are actually testing: do you update your belief correctly when new
+information arrives mid-problem, or do you anchor on your prior?
+
+::: {.callout-note}
+## Worked example
+**A disease affects 1 in 10,000 people. A test for it is 99% accurate in both directions —
+99% of sick people test positive, and 99% of healthy people test negative. You test
+positive. What's the probability you actually have the disease?**
+
+Name what's being asked: this is $P(\text{disease} \mid \text{positive test})$, not
+$P(\text{positive} \mid \text{disease})$ — the test's stated accuracy is the second thing,
+not the first, and confusing them is the whole trap.
+
+Bayes' rule:
+$$
+P(D\mid +) = \frac{P(+\mid D)\,P(D)}{P(+\mid D)\,P(D) + P(+\mid \neg D)\,P(\neg D)}
+$$
+
+```{python}
+#| label: disease-bayes
+p_d = 0.0001
+p_pos_given_d = 0.99
+p_pos_given_nd = 0.01
+p_pos = p_pos_given_d*p_d + p_pos_given_nd*(1-p_d)
+p_d_given_pos = p_pos_given_d*p_d / p_pos
+print(f"P(disease | positive test) = {p_d_given_pos:.4f} ({p_d_given_pos:.1%})")
+```
+
+Under 1%. The base rate — how rare the disease is — dominates the test's accuracy, because
+there are vastly more healthy people to generate false positives from than sick people to
+generate true positives. This is base-rate neglect, and it's the single most common trap in
+this category. Sanity check: if the disease were common (say, 50% prevalence) this same test
+would give a very different, much higher posterior — the base rate is doing almost all the
+work here specifically because the disease is rare.
+:::
+
+::: {.callout-note}
+## Worked example — updating twice, live
+**You're given one of two coins at random: a fair coin, or a two-headed coin. You flip it
+and get heads. What's the probability you have the two-headed coin? You flip again — also
+heads. Update again.**
+
+```{python}
+#| label: two-coin-bayes
+p_dh, p_fair = 0.5, 0.5
+p_h_dh, p_h_fair = 1.0, 0.5
+
+post1 = (p_h_dh*p_dh) / (p_h_dh*p_dh + p_h_fair*p_fair)
+print(f"P(double-headed | 1 heads) = {post1:.4f}")
+
+# use the posterior as the new prior for the second flip
+p_dh2, p_fair2 = post1, 1 - post1
+post2 = (p_h_dh*p_dh2) / (p_h_dh*p_dh2 + p_h_fair*p_fair2)
+print(f"P(double-headed | 2 heads) = {post2:.4f}")
+```
+
+After one heads: 2/3. After two: 4/5. The posterior after the first flip becomes the prior
+for the second — that's the whole mechanism of sequential updating, and it's exactly what an
+interviewer revealing information mid-problem is testing: do you recompute from the new
+starting point, or do you re-run the calculation from scratch as if you'd learned nothing the
+first time?
+:::
+
+### 3. Combinatorics and counting
+
+Less about cleverness, more about not making an arithmetic error under time pressure. The
+key skill is recognizing which counting structure a problem actually has.
+
+::: {.callout-note}
+## Worked example
+**How many distinct arrangements of the letters in MISSISSIPPI are there?**
+
+11 letters total, with repeats: M(1), I(4), S(4), P(2). Divide out the repeats:
+
+$$
+\frac{11!}{4!\,4!\,2!}
+$$
+
+```{python}
+#| label: mississippi
+from math import factorial
+print(factorial(11) // (factorial(4)*factorial(4)*factorial(2)))
+```
+
+34,650. Sanity check on the mechanism, not the number: if all 11 letters were distinct, you'd
+have $11!$ arrangements; every group of identical letters overcounts by its own factorial
+because swapping identical letters produces an arrangement that looks the same but got
+counted separately — hence dividing by each group's factorial.
+:::
+
+### 4. Symmetry and linearity of expectation
+
+The fastest tool in this whole list, and the one people reach for least. If a problem has a
+symmetric structure, you often don't need to compute a distribution at all.
+
+::: {.callout-note}
+## Worked example — symmetry
+**A standard 52-card deck is shuffled. What's the probability that the first Ace appears
+before the first King, as you deal through the deck?**
+
+The long way: condition on positions, sum a series. The fast way: only the relative order of
+the 4 Aces and 4 Kings among themselves matters — every other card is irrelevant to the
+question. Among those 8 cards in a random shuffle, by symmetry the first one is equally
+likely to be any of the 8, so it's an Ace with probability $4/8 = 1/2$.
+
+```{python}
+#| label: ace-before-king
+import numpy as np
+rng = np.random.default_rng(0)
+trials = 200_000
+ace_first = 0
+for _ in range(trials):
+    cards = ['A']*4 + ['K']*4
+    rng.shuffle(cards)
+    ace_first += (cards[0] == 'A')
+print(f"P(Ace before King), simulated: {ace_first/trials:.4f}  (theory: 0.5)")
+```
+
+The clean 1/2 is itself a signal — a suspiciously round answer to a question that looked like
+it needed a messy calculation is a cue to go looking for the symmetry argument.
+:::
+
+::: {.callout-note}
+## Worked example — linearity of expectation
+**A shuffled deck of 52 cards is dealt into 52 positions. What's the expected number of
+cards that land in their "correct" position (card $k$ in position $k$)?**
+
+Define an indicator $X_i = 1$ if card $i$ is in position $i$, else 0. You want
+$\mathbb{E}\left[\sum_i X_i\right]$. Linearity of expectation says this equals
+$\sum_i \mathbb{E}[X_i]$ **regardless of whether the $X_i$ are independent** — and here
+they very much aren't (fixing one card's position changes the odds for the rest). That's
+the whole point of the tool: it doesn't care.
+
+$\mathbb{E}[X_i] = P(\text{card } i \text{ in position } i) = 1/52$ for every $i$, so the sum
+is $52 \times 1/52 = 1$.
+
+```{python}
+#| label: fixed-points
+import numpy as np
+rng = np.random.default_rng(1)
+n, trials = 52, 200_000
+counts = [np.sum(rng.permutation(n) == np.arange(n)) for _ in range(trials)]
+print(f"E[fixed points], simulated: {np.mean(counts):.4f}  (theory: 1.0)")
+```
+
+Expected number of matches: exactly 1, independent of deck size, which is itself worth
+noticing — the same argument gives expectation 1 for a shuffled deck of 6 cards or 6,000.
+:::
+
+### 5. Estimation (Fermi problems)
+
+No exact answer exists to check against. What's being graded is whether your assumptions are
+reasonable and your arithmetic is fast and clean — not whether you land on the "right"
+number, because there isn't one.
+
+::: {.callout-note}
+## Worked example
+**Estimate the total daily dollar volume traded in SPY options.**
+
+Build it from pieces you can actually estimate, state each assumption out loud, and don't
+apologize for the roughness:
+
+- SPY itself trades roughly 60–80 million shares a day at a price around \$550 → roughly
+  \$35–40B in daily equity volume.
+- Options volume on a heavily-traded underlying like SPY is commonly on the same order of
+  magnitude as the equity volume itself, sometimes larger given how liquid SPY options
+  specifically are — call it comparable, so another \$30–40B notional in options.
+- Options premiums (what actually changes hands, not notional) are typically a few percent
+  of notional for near-the-money contracts — so actual premium dollar volume is more like
+  \$1–3B a day.
+
+Final answer: "on the order of a few billion dollars a day in premium." The value of this
+answer isn't the number — it's that every step was a stated, checkable assumption, so
+someone listening can tell you exactly where they'd push back, which is the entire point of
+doing this out loud.
+:::
+
+## Self-check
+
+Try these cold, then check yourself against the categories above:
+
+1. You flip a fair coin 100 times and get 60 heads. Is the coin biased?
+2. Three prisoners, one will be pardoned. The guard, asked to name a prisoner (not you) who
+   will *not* be pardoned, names one. Does your probability of being pardoned change?
+3. Estimate the number of piano tuners in your city, out loud, in under 90 seconds.
+4. You're shown 3 cards face down: two black, one red. You pick one and it's red without
+   looking at the others. Should you switch to reasoning about the remaining two, and if so,
+   how does this differ from Monty Hall?
+
+::: {.callout-note collapse="true"}
+## Answers
+1. SE of a proportion at $n=100$, $p=0.5$ is $\sqrt{0.25/100}=0.05$. 0.60 is two SEs from
+   0.50, $p\approx0.046$ — marginal. The complete answer names the multiple-testing caveat:
+   *"marginal on its own, and it depends heavily on my prior — if this is the only coin
+   you've shown me, I still mostly think it's fair; if it's the most extreme of a hundred
+   coins you tested, this is unremarkable."*
+2. No. This is the Three Prisoners problem, structurally identical to Monty Hall — the
+   guard's answer is constrained (he can't name you, and if two others are doomed he picks
+   one at random) and carries the same conditional-probability trap. Your own odds of
+   pardon were $1/3$ and remain $1/3$; the guard's revealed information changes the *other*
+   prisoner's odds, not yours.
+3. Graded on process, not the number — did you break it into a population estimate, a
+   pianos-per-household estimate, a tuning-frequency estimate, and a tuners'-throughput
+   estimate, stating each assumption out loud?
+4. This is *not* Monty Hall — nobody with knowledge of the other cards revealed information
+   to you by choosing what to show. You just observed a random draw. There's no update to
+   make beyond the trivial one (you now know your card is red); the remaining two cards are
+   still one black, one black-or-red depending on setup — work through why the *mechanism*
+   of revealing information is what makes Monty Hall work, and its absence here is what
+   makes this different, not the surface similarity of "cards get revealed."
+:::
+
+## Going deeper
+
+- Neller, T. and Lanctot, M. (2013). "An Introduction to Counterfactual Regret
+  Minimization." — Uses Kuhn Poker as its running example; useful background for C6.
+- Any collection of quant interview brainteasers (widely available) is fine as extra
+  material for this track specifically — unlike Track Q, where you should be wary of
+  fitting to someone else's answer key, drilling other people's brainteaser banks is exactly
+  the point here.

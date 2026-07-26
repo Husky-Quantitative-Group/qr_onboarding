@@ -1,0 +1,755 @@
+---
+title: "Q4. Why Diversification Is the Only Free Lunch"
+subtitle: "And why one more mediocre uncorrelated signal beats a perfect allocator"
+date: last-modified
+params:
+  owner: "TBD"
+  successor: "TBD"
+  last_reviewed: "2026-07-26"
+  est_hours: 4
+  prereqs: ["Q0", "Q2", "Q3"]
+---
+
+## 1. The claim
+
+You will be able to prove, from scratch, that adding one more mediocre uncorrelated strategy
+improves a portfolio more than allocating perfectly across the strategies you already have —
+and you will understand why this single fact determines how HQG spends its research effort.
+
+## 2. Why this exists
+
+Almost every quantitative organization spends far more effort on portfolio optimization than
+the mathematics justifies, and far less on finding additional independent sources of return
+than the mathematics demands. The reason is not stupidity. Optimization is intellectually
+glamorous, it has elegant closed-form solutions, and it feels like the seat of power.
+Finding a fifth independent signal is grinding, unglamorous, and mostly ends in failure.
+
+This arithmetic is the corrective. It is short, it is not controversial, and almost nobody
+internalizes it.
+
+## 3. Concept note
+
+### The two-asset case
+
+Start with the smallest case that shows the effect. You split your money between two assets,
+putting fraction $w_1$ in the first and the remainder $w_2 = 1 - w_1$ in the second. Each
+asset has its own volatility, $\sigma_1$ and $\sigma_2$, and the two move together to a
+degree captured by their correlation $\rho$ — a number between $-1$ and $+1$, where $+1$
+means they move in lockstep, $0$ means knowing one tells you nothing about the other, and
+$-1$ means they move exactly opposite. The portfolio's variance is then
+
+$$
+\sigma_p^2 = w_1^2\sigma_1^2 + w_2^2\sigma_2^2 + 2w_1w_2\rho\,\sigma_1\sigma_2
+$$
+
+(This is the $w'\Sigma w$ from Q0 written out for two assets. Expanding it by hand, as Q0
+suggested, gets you exactly this.)
+
+The first two terms are what you would get if the assets moved independently. The third term
+is the entire story. Because $\rho$ multiplies it, and $\rho$ can be less than one, **the
+volatility of the sum can be less than the weighted sum of the volatilities.**
+
+Take two assets with identical 20% volatility, equally weighted:
+
+| $\rho$ | Portfolio vol |
+|---|---|
+| +1.0 | 20.0% |
+| +0.5 | 17.3% |
+| 0.0 | 14.1% |
+| −0.5 | 10.0% |
+| −1.0 | 0.0% |
+
+Expected return is the weighted average regardless of $\rho$. Risk is not. That gap — return
+averaging linearly while risk averages sub-linearly — is what people mean by calling
+diversification the only free lunch in finance. It is the one place where you get something
+without paying for it, and it is available only because of a mathematical property of
+variance, not because of anyone's cleverness.
+
+### N assets, and the floor
+
+With $N$ assets, all of volatility $\sigma$, all pairwise correlations $\rho$, equally
+weighted:
+
+$$
+\sigma_p^2 = \frac{\sigma^2}{N} + \frac{N-1}{N}\rho\sigma^2
+= \sigma^2\left(\frac{1 + (N-1)\rho}{N}\right)
+$$
+
+Let $N \to \infty$:
+
+$$
+\sigma_p \to \sigma\sqrt{\rho}
+$$
+
+**Diversification does not go to zero. It goes to a floor set by the average correlation.**
+Adding the thousandth stock to an equity portfolio does essentially nothing, because the
+average pairwise correlation among equities is somewhere around 0.2 to 0.3 and $\sqrt{0.25}
+= 0.5$: half the volatility of a single stock is irreducible no matter how many you own.
+
+This is why *cross-sectional* diversification within an asset class is nearly exhausted by
+the time you own a few dozen names, and why real diversification has to come from
+mechanisms that are independent for structural reasons. It is also why the correct question
+is never "how many strategies do we have" but "how many *independent* ones."
+
+### The result your entire allocation framework rests on
+
+Now switch from assets to strategies, and from volatility to information ratio.
+
+Given $N$ strategies with information ratios $IR_i$ and **zero correlation between them**,
+the maximum achievable portfolio information ratio is
+
+$$
+\boxed{\;IR_p = \sqrt{\sum_{i=1}^{N} IR_i^2}\;}
+$$
+
+achieved by weighting each strategy proportionally to $IR_i/\sigma_i$ — that is, weighting
+proportionally to IR once each strategy is scaled to equal volatility.
+
+Derived in §4. Three things follow.
+
+**First: information ratios add in quadrature.** "In quadrature" means they combine the way
+the sides of a right triangle do — square them, add, take the square root — rather than
+simply summing. Four strategies at IR 0.5 each give $\sqrt{4 \times 0.25} = 1.0$, not
+$4 \times 0.5 = 2.0$. That is worse than plain addition but far better than an average:
+combining mediocre independent things produces a good thing.
+This is the most encouraging fact in quantitative finance and it is why a fund with fifty
+unremarkable pods can deliver a portfolio nobody could deliver alone.
+
+**Second: the marginal value of an additional strategy does not depend on how good your
+existing ones are.** Adding a strategy with IR 0.5 adds 0.25 to the sum of squares whether
+your current portfolio has an IR of 0.5 or 5.0. In absolute terms it helps less when you are
+already good, but the contribution to the sum is fixed.
+
+**Third — and this is the one that matters:** compare the value of a perfect allocator to
+the value of one more signal.
+
+Take four uncorrelated strategies with IRs of 1.0, 0.8, 0.6, and 0.5.
+
+- Optimal weights, requiring perfect foreknowledge of the true IRs:
+  $\sqrt{1.00 + 0.64 + 0.36 + 0.25} = \sqrt{2.25} = \boxed{1.50}$
+- Naive equal weight, which requires knowing nothing:
+  $(1.0+0.8+0.6+0.5)/\sqrt{4} = 2.9/2 = \boxed{1.45}$
+
+**A perfect allocator — one that knows the true information ratios, which you never will —
+buys 3.4%.**
+
+Now add a fifth mediocre uncorrelated strategy with IR 0.5, and keep the dumb equal
+weighting:
+
+- $(1.0+0.8+0.6+0.5+0.5)/\sqrt{5} = 3.4/2.236 = \boxed{1.52}$
+
+**The naive equal-weight portfolio with five strategies beats the theoretically optimal
+allocation across four.** One additional mediocre orthogonal signal is worth more than a
+perfect allocator.
+
+And the comparison is far more lopsided than it looks, because it is unfair in the
+allocator's favor throughout. The 1.50 assumed you *know* the true IRs. You do not — Q3
+established that you cannot even reliably distinguish an IR of 0.8 from 1.2 in any sample
+you will ever have. A real allocator estimates IRs with enormous error and then optimizes
+against those estimates, which reliably makes things *worse* than equal weighting. Q5
+demonstrates this directly.
+
+This is why HQG allocates research effort the way it does. **We hunt for independent
+economic mechanisms. We do not hunt for better optimization.** The allocator, when we build
+it in Q12, will be a risk manager, not a return forecaster.
+
+### Grinold's fundamental law
+
+Where do information ratios come from? Grinold (1989):
+
+$$
+IR \approx IC \times \sqrt{BR}
+$$
+
+$IC$ is the information coefficient — the correlation between your forecast and the
+subsequent realized return. $BR$ is breadth, the number of **independent** bets per year.
+
+The square root should look familiar: it is Q0's $1/\sqrt{n}$ arriving from the other
+direction. Averaging $n$ independent things shrinks the noise around the average by
+$\sqrt{n}$ while leaving the signal intact, so spreading a small edge across $BR$ independent
+bets multiplies your risk-adjusted return by $\sqrt{BR}$. Skill per bet and number of bets
+are substitutes, and the exchange rate between them is a square root.
+
+Calibrate your intuition on IC. A skilled equity forecaster runs an IC around 0.03 to 0.05.
+Not 0.5. Three to five percent correlation between forecast and outcome. Forecasting returns
+is a discipline in which being right 52% of the time makes you excellent.
+
+The law explains the entire architecture of the industry. With IC = 0.05:
+
+- 100 independent bets per year: $IR = 0.05\sqrt{100} = 0.5$
+- 1,000: $IR = 1.58$
+- 10,000: $IR = 5.0$
+
+A macro fund making twenty concentrated bets a year needs an enormous IC to compete with a
+statistical arbitrage desk making thousands of tiny ones with a nearly worthless IC. Neither
+is smarter. They occupy different points on the same curve.
+
+Two cautions, both important:
+
+**Breadth means independent bets.** Holding 500 stocks on one macro view is one bet, not
+500. The law is routinely abused by people who count positions instead of independent
+decisions.
+
+**The transfer coefficient.** Clarke, de Silva and Thorley (2002) add a term:
+$IR \approx TC \times IC \times \sqrt{BR}$, where $TC$ is the correlation between the
+portfolio you *wanted* and the portfolio you were actually able to hold after constraints —
+long-only, position limits, sector caps, turnover budgets, borrow availability. Real
+long-only portfolios often run transfer coefficients around 0.3 to 0.6, meaning constraints
+destroy half or more of the theoretical IR. Constraints are not a detail. They are frequently
+the dominant term.
+
+### Where this breaks
+
+Everything above assumed zero correlation. Real strategies are correlated, correlations are
+estimated with error, and correlations rise in exactly the conditions where you need them not
+to.
+
+Push a modest correlation through the two-asset formula and the benefit collapses fast: the
+gain from diversification is roughly proportional to $(1-\rho)$ in the region that matters.
+Going from $\rho = 0$ to $\rho = 0.3$ costs you far more than intuition suggests.
+
+Worse, and this is the subject of Q11: **the measured correlation is a summary of the past,
+and it is blind to shared exposures that only reveal themselves in the tail.** Two strategies
+at $\rho = 0.05$ that are both short convexity will diversify beautifully for four years and
+then lose together. The formula above will have told you nothing about that, because
+correlation is a linear measure and the shared exposure is not linear. You saw the seed of
+this in Q0's demolition; Q11 turns it into a working method.
+
+## 4. The math, derived slowly
+
+**Deriving $IR_p = \sqrt{\sum IR_i^2}$.**
+
+Let strategy $i$ have expected active return $\mu_i$, active volatility $\sigma_i$, and
+$IR_i = \mu_i/\sigma_i$. Strategies are mutually uncorrelated. Allocate weight $w_i$.
+
+Portfolio active return and variance:
+$$
+\mu_p = \sum_i w_i\mu_i, \qquad
+\sigma_p^2 = \sum_i w_i^2\sigma_i^2 \quad \text{(cross terms vanish: } \rho_{ij}=0\text{)}
+$$
+
+So
+$$
+IR_p = \frac{\sum_i w_i\mu_i}{\sqrt{\sum_i w_i^2\sigma_i^2}}
+$$
+
+Substitute $x_i = w_i\sigma_i$ (the volatility contribution of strategy $i$). Then
+$w_i\mu_i = w_i\sigma_i \cdot (\mu_i/\sigma_i) = x_i \cdot IR_i$, and the denominator is just
+the Euclidean norm $\|x\| = \sqrt{\sum_i x_i^2}$ — ordinary straight-line length, the
+Pythagorean theorem in $N$ dimensions:
+
+$$
+IR_p = \frac{\sum_i x_i \, IR_i}{\|x\|} = \frac{x \cdot \mathbf{IR}}{\|x\|}
+$$
+
+This is a dot product divided by a norm, which is a shape worth recognizing: it asks how much
+of the vector $\mathbf{IR}$ points along the direction $x$. The **Cauchy-Schwarz inequality**
+answers exactly that question. It says $x \cdot \mathbf{IR} \le \|x\|\,\|\mathbf{IR}\|$ — a
+dot product can never exceed the product of the two lengths — with equality **if and only
+if** the two vectors are parallel. Geometrically it is obvious once stated: you extract the
+most from a vector by pointing straight at it, and any misalignment wastes some of it.
+Therefore
+
+$$
+IR_p \le \|\mathbf{IR}\| = \sqrt{\sum_i IR_i^2}
+$$
+
+with the maximum attained when $x_i \propto IR_i$, i.e. $w_i\sigma_i \propto IR_i$, i.e.
+
+$$
+w_i \propto \frac{IR_i}{\sigma_i}
+$$
+
+Once each strategy is scaled to the same volatility, this reduces to weighting proportionally
+to IR. That is the whole result, and it is one line of Cauchy-Schwarz.
+
+**Equal weighting, for comparison.** With all $\sigma_i = \sigma$ and $w_i = 1/N$:
+$$
+IR_p^{\text{eq}} = \frac{\frac{1}{N}\sum_i \mu_i}{\sigma/\sqrt{N}}
+= \frac{\sum_i \mu_i}{\sigma\sqrt{N}} = \frac{\sum_i IR_i}{\sqrt{N}}
+$$
+
+So the optimal portfolio uses the $L^2$ norm of the IR vector — the root-sum-of-squares,
+$\sqrt{\sum IR_i^2}$, the straight-line length used above — while the equal-weight portfolio
+uses the $L^1$ norm, the plain sum $\sum IR_i$, divided by $\sqrt{N}$. The gap between them is
+governed by how *dispersed* the IRs are: squaring rewards concentration, so the $L^2$ version
+pulls ahead only when one or two strategies dominate the rest. **When the IRs are similar,
+equal weighting is nearly optimal.** And since Q3
+established that you cannot reliably measure the dispersion in the first place, the
+practical gap is even smaller than the theoretical one — and often negative.
+
+## 5. Worked example
+
+```{python}
+#| label: ir-aggregation
+import numpy as np
+import itertools
+
+def ir_optimal(irs):   return np.sqrt(np.sum(np.array(irs)**2))
+def ir_equal(irs):     return np.sum(irs) / np.sqrt(len(irs))
+
+base = [1.0, 0.8, 0.6, 0.5]
+print(f"Four strategies, IRs {base}")
+print(f"  perfect allocator (knows true IRs) : {ir_optimal(base):.4f}")
+print(f"  naive equal weight                 : {ir_equal(base):.4f}")
+print(f"  value of a PERFECT allocator       : {ir_optimal(base)/ir_equal(base)-1:+.2%}")
+
+five = base + [0.5]
+print(f"\nAdd a fifth MEDIOCRE uncorrelated strategy, IR 0.5:")
+print(f"  naive equal weight, five strategies: {ir_equal(five):.4f}")
+print(f"  vs perfect allocator over four     : {ir_equal(five)/ir_optimal(base)-1:+.2%}")
+print(f"\n>>> Equal weight over 5 beats optimal over 4. "
+      f"({ir_equal(five):.3f} > {ir_optimal(base):.3f})")
+```
+
+Combining mediocre *independent* strategies, each with IR 0.5:
+
+```{python}
+#| label: ir-quadrature
+import pandas as pd
+pd.DataFrame([
+    {"strategies": n, "portfolio IR": round(ir_optimal([0.5]*n), 2)}
+    for n in [1, 2, 4, 9, 16, 25]
+])
+```
+
+Twenty-five strategies, none of which is any good on its own, produce a portfolio IR of 2.5.
+That number is not achievable by any individual strategy anyone at HQG will ever build. It
+is achievable by aggregation, and only by aggregation.
+
+What correlation does to the optimal portfolio IR:
+
+```{python}
+#| label: correlation-decay
+import numpy as np
+import pandas as pd
+# Same 4 strategies, but now with a common pairwise correlation rho
+irs = np.array([1.0, 0.8, 0.6, 0.5])
+n = len(irs)
+rows = []
+for rho in [0.0, 0.1, 0.2, 0.3, 0.5]:
+    C = np.full((n, n), rho); np.fill_diagonal(C, 1.0)
+    # optimal IR^2 = IR' C^{-1} IR  (unit-vol strategies)
+    ir_p = np.sqrt(irs @ np.linalg.inv(C) @ irs)
+    rows.append({
+        "rho": rho,
+        "IR_p": round(ir_p, 3),
+        "vs uncorrelated": f"{ir_p/2.25**0.5 - 1:+.1%}",
+    })
+pd.DataFrame(rows)
+```
+
+Correlation of 0.3 — which most people would describe as "pretty low" — destroys roughly a
+quarter of the benefit. Even 0.1 costs you 11%. This is why Q11 insists that low measured
+correlation is not good enough and that you must decompose exposures instead.
+
+(If you extend the table past $\rho = 0.5$ the curve turns back upward, which looks like a
+bug and is not: at high correlation the unconstrained optimizer starts taking *short*
+positions in the weaker strategies to hedge the stronger ones, which raises the theoretical
+IR while producing a portfolio no sane risk manager would run. Q12 deals with why
+unconstrained optimizers propose portfolios like this and what constraints exist to stop
+them.)
+
+## 6. Exercise set
+
+**4.1** Derive the two-asset variance formula by hand from
+$\text{Var}(w_1 X_1 + w_2 X_2)$. Then plot portfolio volatility against $w_1 \in [0,1]$ for
+$\rho \in \{-1, -0.5, 0, 0.5, 1\}$ on one chart.
+
+::: {.callout-note collapse="true"}
+## Answer — 4.1
+
+Start from the definition of variance for a weighted sum. Variance is unaffected by shifting
+a variable, so work with deviations from the mean and expand the square:
+
+$$
+\text{Var}(w_1 X_1 + w_2 X_2)
+= \mathbb{E}\!\left[(w_1(X_1 - \mu_1) + w_2(X_2 - \mu_2))^2\right]
+$$
+
+Expand the binomial inside:
+
+$$
+= \mathbb{E}\!\left[w_1^2 (X_1-\mu_1)^2 + w_2^2 (X_2-\mu_2)^2
++ 2w_1w_2 (X_1-\mu_1)(X_2-\mu_2)\right]
+$$
+
+Expectation is linear, so take it term by term. The first two expectations are the
+definitions of $\sigma_1^2$ and $\sigma_2^2$; the third is the definition of the covariance
+$\text{Cov}(X_1, X_2)$:
+
+$$
+= w_1^2\sigma_1^2 + w_2^2\sigma_2^2 + 2w_1w_2\,\text{Cov}(X_1,X_2)
+$$
+
+Finally substitute $\text{Cov}(X_1,X_2) = \rho\,\sigma_1\sigma_2$, which is just the
+definition of correlation rearranged ($\rho = \text{Cov}/(\sigma_1\sigma_2)$):
+
+$$
+\sigma_p^2 = w_1^2\sigma_1^2 + w_2^2\sigma_2^2 + 2w_1w_2\rho\,\sigma_1\sigma_2
+$$
+
+**What the plot should show.** Five curves of portfolio volatility against $w_1$. At
+$\rho = 1$ the curve is a straight line from $\sigma_2$ to $\sigma_1$ — no diversification
+whatsoever, risk averages exactly as linearly as return does. As $\rho$ falls the curve bows
+downward, and the bow *is* the diversification benefit. At $\rho = -1$ with equal
+volatilities the curve touches exactly zero at $w_1 = 0.5$.
+
+The minimum-variance weight, worth deriving while you are here, is
+$w_1^* = (\sigma_2^2 - \rho\sigma_1\sigma_2)/(\sigma_1^2 + \sigma_2^2 - 2\rho\sigma_1\sigma_2)$.
+Note that it depends only on volatilities and correlation — no expected returns anywhere,
+which is why minimum-variance portfolios are estimated far more reliably than
+return-maximizing ones. Q5 develops that point.
+:::
+
+**4.2** Verify $\sigma_p \to \sigma\sqrt{\rho}$ numerically. Simulate $N$ assets with common
+correlation $\rho = 0.25$ for $N$ from 1 to 500 and plot realized portfolio volatility against
+the theoretical curve. Identify the $N$ beyond which the marginal benefit is under 1%.
+
+::: {.callout-note collapse="true"}
+## Answer — 4.2
+
+With common correlation $\rho = 0.25$, the floor is $\sigma\sqrt{\rho} = 0.5\sigma$ — half
+the volatility of a single asset, no matter how many you own.
+
+| $N$ | $\sigma_p/\sigma$ |
+|---|---|
+| 1 | 1.000 |
+| 2 | 0.791 |
+| 5 | 0.633 |
+| 10 | 0.570 |
+| 20 | 0.536 |
+| 50 | 0.515 |
+| 100 | 0.507 |
+| $\infty$ | 0.500 |
+
+**The marginal benefit of one more asset drops below 1% at about $N = 12$.** Past a dozen
+names you are within roughly 12% of the floor, and everything after that is decoration:
+going from 20 assets to 500 buys you less than the move from 2 assets to 3.
+
+Your simulated curve should sit on the theoretical one with visible sampling noise at small
+$N$ that tightens as $N$ grows. If your realized volatility drifts *below* the theoretical
+floor, your simulated correlation matrix is not actually producing pairwise $\rho = 0.25$ —
+the usual cause is generating independent noise and forgetting the shared common factor.
+
+The lesson to carry into the rest of the unit: **counting names is not diversifying.** The
+floor is set by the average correlation, and the only way to lower a floor is to add
+something with a structurally different driver, not more of what you already own.
+:::
+
+**4.3 — The central exercise.** Reproduce the 1.50 / 1.45 / 1.52 result from first
+principles. Then extend it: for what dispersion of IRs does a perfect allocator beat adding a
+fifth strategy of IR 0.5? Express the answer as a condition on the IR vector.
+*Success criterion: matches `archive/known_answers/q4_allocator_vs_breadth.json`.*
+
+::: {.callout-note collapse="true"}
+## Answer — 4.3
+
+**The three numbers.** With IRs $[1.0, 0.8, 0.6, 0.5]$:
+
+- Perfect allocator over four: $\sqrt{1.00+0.64+0.36+0.25} = \sqrt{2.25} = 1.50$
+- Equal weight over four: $(2.9)/\sqrt{4} = 1.45$
+- Equal weight over five, adding an IR of 0.5: $(3.4)/\sqrt{5} = 1.521$
+
+**The general condition.** Write $\|IR\|_1 = \sum_i IR_i$ for the plain sum and
+$\|IR\|_2 = \sqrt{\sum_i IR_i^2}$ for the root-sum-of-squares. The perfect allocator over the
+existing $N$ strategies delivers $\|IR\|_2$; equal weighting after adding one more strategy
+of information ratio $a$ delivers $(\|IR\|_1 + a)/\sqrt{N+1}$. The allocator wins when
+
+$$
+\|IR\|_2 > \frac{\|IR\|_1 + a}{\sqrt{N+1}}
+\quad\Longleftrightarrow\quad
+\boxed{\;\sqrt{N+1}\,\|IR\|_2 - \|IR\|_1 > a\;}
+$$
+
+For the case in the unit ($N = 4$, $a = 0.5$) the condition is
+$\sqrt{5}\,\|IR\|_2 - \|IR\|_1 > 0.5$. Checking the base vector:
+$\sqrt{5}(1.50) - 2.9 = 0.454$, which is **less than 0.5**, so breadth wins — exactly the
+result in §3.
+
+**What the condition means.** The quantity $\|IR\|_2/\|IR\|_1$ is a standard dispersion
+measure. It is smallest when all the IRs are equal and rises as they spread out, because
+squaring rewards concentration. So the allocator only earns its keep when your strategies are
+**very unequal**. Some worked cases:
+
+| IR vector | $\sqrt{5}\|IR\|_2 - \|IR\|_1$ | Winner |
+|---|---|---|
+| $[1.0, 0.8, 0.6, 0.5]$ | 0.454 | breadth |
+| $[1.4, 0.6, 0.5, 0.4]$ | 0.795 | allocator |
+| $[2.0, 0.3, 0.3, 0.3]$ | 1.721 | allocator |
+
+Note that all three vectors have nearly the same total. What changes is how lopsidedly it is
+distributed, and the allocator needs one strategy to be dominant before allocation beats
+addition.
+
+**The catch, which is the actual lesson.** Every row above grants the allocator perfect
+knowledge of the true IRs. Q3 established you cannot reliably tell an IR of 0.8 from 1.2, so
+you cannot reliably tell which of these rows you are in — and §7 shows that an allocator
+working from estimates lands *below* equal weight regardless. The condition is worth deriving
+precisely so you can see how demanding it is, and then how thoroughly estimation error
+erases the win even when it is satisfied.
+:::
+
+**4.4** Verify the Cauchy-Schwarz result by brute force. Grid-search weights over four
+strategies with the IRs above, confirm the maximum IR is 1.50, and confirm the argmax
+weights are proportional to the IR vector.
+
+::: {.callout-note collapse="true"}
+## Answer — 4.4
+
+The grid search converges on **1.4998** against a theoretical maximum of **1.5000**, with the
+gap being grid resolution rather than error.
+
+The maximizing weights come out proportional to the IR vector, as Cauchy-Schwarz requires.
+On a 0.01 grid the argmax is $[0.34, 0.28, 0.21, 0.17]$, against the exact direction
+$IR/\sum IR = [0.345, 0.276, 0.207, 0.172]$.
+
+Two implementation notes, since this is where the exercise usually goes wrong:
+
+- Weights here are **volatility contributions**, valid as stated only because the strategies
+  were specified at equal volatility. If they were not, you would be searching over
+  $x_i = w_i\sigma_i$ and recovering $w_i \propto IR_i/\sigma_i$ at the end.
+- The objective $w \cdot IR / \|w\|$ is **scale-invariant** — doubling every weight leaves it
+  unchanged — so the constraint $\sum w_i = 1$ is a normalization, not a real restriction. If
+  your grid search returns something that looks like a different answer, check whether it is
+  the same direction at a different scale before concluding you have a bug.
+
+Confirming a closed-form result by brute force is a habit worth keeping. It is the same
+instinct as the Monte Carlo check in Q3 §5, and it is what catches an algebra slip before it
+becomes a position.
+:::
+
+**4.5** Implement the fundamental law. For IC from 0.01 to 0.10 and breadth from 10 to
+10,000, produce a table of implied IR. Then locate on that surface: a discretionary macro
+fund, a fundamental equity long/short manager, a daily-horizon statistical arbitrage book,
+and a market maker. Write one paragraph on what the placement implies about how each must
+be organized.
+
+::: {.callout-note collapse="true"}
+## Answer — 4.5
+
+$IR = IC\sqrt{BR}$:
+
+| IC | BR = 10 | 100 | 1,000 | 10,000 |
+|---|---|---|---|---|
+| 0.01 | 0.03 | 0.10 | 0.32 | 1.00 |
+| 0.03 | 0.09 | 0.30 | 0.95 | 3.00 |
+| 0.05 | 0.16 | 0.50 | 1.58 | 5.00 |
+| 0.10 | 0.32 | 1.00 | 3.16 | 10.00 |
+
+**Rough placements.** A discretionary macro fund sits top-left: perhaps 10–30 genuinely
+independent bets a year, requiring an IC around 0.10 or better just to reach a respectable
+IR. A fundamental equity long/short manager might run 50–200 positions with an IC near 0.05.
+A daily-horizon statistical arbitrage book is mid-right — hundreds of names traded daily,
+easily thousands of independent bets a year, at an IC of 0.02–0.05. A market maker is far
+right: millions of quotes, an IC so small it is barely measurable per trade, and an IR that
+no discretionary process could approach.
+
+**What the placement implies about organization.** The two ends of the surface are different
+businesses that happen to share a formula. The macro fund's entire IR comes from being
+*right*, so its scarce resource is judgment and its organization is built around a small
+number of highly paid people with the authority to concentrate risk. The market maker's IR
+comes almost entirely from *repetition*, so its scarce resource is infrastructure —
+latency, uptime, risk limits, execution — and being right on any individual trade is nearly
+irrelevant while being wrong systematically is fatal. Neither is smarter. They have made
+opposite bets about which term of the same equation is cheaper to buy, and their hiring,
+technology, and risk management follow mechanically from that choice.
+
+**The trap to avoid.** It is tempting to read the table as "just get more breadth." Breadth
+counts *independent* bets, and independence is exactly what is hard to manufacture — five
+hundred stocks selected by one macro view is $BR = 1$, not 500, which is landmine L-041 and
+the reason the bottom-right cells of this table are far rarer in reality than the arithmetic
+suggests.
+:::
+
+**4.6** Transfer coefficient. Portfolio construction is not a taught skill until Q5, so do
+not go build a real one — construct a toy target instead. Draw 50 simulated "alpha
+forecasts" from a standard normal, assign each name a random sector label from six sectors,
+and let your unconstrained target weights be proportional to those forecasts (long the
+positive, short the negative, scaled to sum to zero). That vector is the portfolio you
+*wanted*. Now impose, cumulatively: (a) long only — clip the negatives to zero, (b) max 3%
+per name, (c) sector neutrality — equal weight in each sector. After each constraint,
+compute the correlation between the constrained weights and the unconstrained target. That
+correlation is the transfer coefficient; report the implied IR degradation at each step.
+Revisit this with a portfolio you actually built after Q5.
+
+::: {.callout-note collapse="true"}
+## Answer — 4.6
+
+Exact numbers depend on your random draw, so run it a few hundred times and report the
+average rather than chasing a single figure. The pattern is what matters, and it is stable:
+
+- **Long-only** is by far the most destructive constraint, typically taking $TC$ to somewhere
+  around 0.6–0.75 in one step. This should make sense — you have deleted roughly half your
+  target portfolio. Every short position, carrying genuine negative-alpha information, is
+  replaced by zero.
+- **Position caps** cost relatively little on a 50-name book at 3%, because a diversified
+  target rarely wants much more than 3% anywhere. The cap bites hard on *concentrated*
+  targets, which is the case worth testing separately.
+- **Sector neutrality** costs a moderate amount, and how much depends entirely on whether
+  your alpha happened to concentrate in particular sectors. On random labels it is mild; on
+  real signals, which frequently *are* sector bets in disguise, it can be severe.
+
+Since $IR \approx TC \times IC \times \sqrt{BR}$, the IR degradation is directly the
+multiplier: $TC = 0.5$ means you keep half the theoretical IR. Applying all three constraints
+cumulatively, landing somewhere around $TC \approx 0.3$–$0.5$ is typical, which matches the
+0.3–0.6 range cited for real long-only managers in §3.
+
+**The point.** Half or more of a strategy's theoretical performance can vanish before a
+single trade is placed, purely to constraints — and none of it shows up in the backtest of
+the unconstrained signal. This is why a research result and a deployable strategy are
+different objects, and why "it works before constraints" is not a finding. When you evaluate
+a manager, the constraints they operate under tell you more about their achievable IR than
+their stated skill does.
+:::
+
+## 7. The demolition
+
+**Estimated IRs destroy the allocator's advantage entirely.**
+
+```{python}
+#| label: demolition-q4
+import numpy as np
+rng = np.random.default_rng(17)
+
+TRUE_IRS = np.array([1.0, 0.8, 0.6, 0.5])
+N_SIMS, YEARS = 5000, 5
+
+opt_out, eq_out = [], []
+for _ in range(N_SIMS):
+    # Estimate each IR from a 5-year sample (Q3's standard error applies)
+    se = np.sqrt((1 + TRUE_IRS**2 / 2) / YEARS)
+    est = TRUE_IRS + rng.normal(0, se)
+
+    # Allocator weights on ESTIMATES (long-only, as any real allocator would be)
+    w_opt = np.clip(est, 0, None)
+    w_opt = w_opt / w_opt.sum() if w_opt.sum() > 0 else np.full(4, 0.25)
+    w_eq = np.full(4, 0.25)
+
+    # Realized IR uses TRUE IRs (unit-vol, uncorrelated strategies)
+    opt_out.append(w_opt @ TRUE_IRS / np.linalg.norm(w_opt))
+    eq_out.append(w_eq  @ TRUE_IRS / np.linalg.norm(w_eq))
+
+opt_out, eq_out = np.array(opt_out), np.array(eq_out)
+print(f"Theoretical maximum (perfect foresight) : 1.500")
+print(f"Allocator on 5y-ESTIMATED IRs, mean     : {opt_out.mean():.3f}")
+print(f"Naive equal weight, mean                : {eq_out.mean():.3f}")
+print(f"Fraction of samples where the allocator LOSES to equal weight: "
+      f"{(opt_out < eq_out).mean():.1%}")
+print(f"\nEqual weight over FIVE strategies        : {ir_equal([1.0,0.8,0.6,0.5,0.5]):.3f}")
+```
+
+Read those numbers carefully, because they are worse than "the allocator fails to help."
+
+The allocator working from realistically estimated inputs does not merely forfeit its
+theoretical 3.4% edge. It lands *below* equal weight, and it loses to doing nothing at all in
+the large majority of samples. The estimation error in the IRs feeds straight through into
+the weights, and the optimizer, doing exactly what it is designed to do, overweights whichever
+strategy got lucky in the sample.
+
+Meanwhile the fifth strategy delivers its contribution unconditionally, with no estimation
+required at all.
+
+Note what the demolition did *not* do. It did not assume the allocator was badly built,
+poorly implemented, or naive. It assumed the allocator was handed unbiased estimates with
+exactly the standard error that Q3 says such estimates have, and then it did the sensible
+thing with them. The degradation is not an implementation failure. It is a property of the
+problem.
+
+**This is the intellectual foundation of how HQG spends its time.** The optimization layer is
+a second-order correction to a first-order problem, and the first-order problem is that we do
+not have enough independent sources of return. Q12 revisits the allocator once you have
+several strategies, and it will build one — as a risk manager, with vol targeting and
+correlation caps, not as a return forecaster. This unit is the reason for that design choice,
+and Q12 will point back here explicitly.
+
+## 8. Landmines
+
+| ID | Landmine |
+|---|---|
+| L-041 | Counting positions as breadth. Five hundred stocks on one macro thesis is one bet. |
+| L-042 | Treating measured correlation as structural independence. Q0's demolition and all of Q11. |
+| L-043 | Assuming correlations are stable. They rise under stress, precisely when the diversification is load-bearing. |
+| L-044 | Ignoring the transfer coefficient. A theoretical IR you cannot implement is not an IR. |
+| L-045 | Optimizing weights on in-sample IR estimates. See §7. If you must optimize, shrink hard toward equal weight. |
+| L-046 | Diversifying across *labels* rather than mechanisms. Three flavors of mean reversion are one strategy with three parameterizations. |
+
+## 9. Interview translation
+
+- **"Why do multi-strategy funds work?"** $IR_p = \sqrt{\sum IR_i^2}$. Ten pods at IR 0.5
+  each produce a fund at IR 1.58, which no individual pod could deliver. Then the part that
+  shows you understand the business: *"which is why the entire operational apparatus of those
+  firms is built around enforcing independence — the risk desk exists to prevent the pods
+  from converging onto the same trade, because convergence destroys the only thing generating
+  the fund-level number."*
+- **"Should you add a strategy with a Sharpe of 0.3 to a portfolio with a Sharpe of 1.5?"**
+  If genuinely uncorrelated, yes: $\sqrt{2.25 + 0.09} = 1.53$. Then the follow-up that
+  demonstrates real judgment: *"but the honest question is whether I can establish that it's
+  uncorrelated. Q3's arithmetic says I can't estimate a correlation of 0.0 versus 0.25
+  reliably in any sample I'll have, so I'd want a structural argument for the independence,
+  not a measured one."*
+- **"What's the fundamental law of active management?"** State it, then immediately give the
+  caveats — independent bets, transfer coefficient — because everyone states it and almost
+  nobody gives the caveats.
+- **"Is it better to improve your best strategy or add a new one?"** This is the unit in one
+  question. Do the arithmetic out loud.
+
+## 10. Club connection
+
+- `src/hqg/portfolio/combine.py` — `ir_optimal_weights()`, and note the docstring warning
+  about estimation error that points at §7
+- `research/signal_zoo/` — every registered signal, so any new candidate can be correlated
+  against the club's entire history in one call. This is the only way an orthogonality claim
+  becomes checkable rather than asserted.
+- Q12 builds the allocator. Read §7 again before you start it.
+
+## 11. Self-check
+
+1. Two assets, 20% vol each, $\rho = 0.3$, equally weighted. Portfolio volatility?
+2. What is the limiting portfolio volatility as $N \to \infty$ with common correlation
+   $\rho$, and why does it not go to zero?
+3. State the maximum portfolio IR for uncorrelated strategies and the weights that achieve
+   it.
+4. Four strategies at IR 1.0, 0.8, 0.6, 0.5. Perfect allocator versus equal weight versus
+   equal weight plus a fifth at 0.5. Give all three numbers.
+5. Why does the fundamental law imply high-frequency firms can validate strategies faster?
+6. What is the transfer coefficient and roughly how much does it typically cost a long-only
+   manager?
+
+::: {.callout-note collapse="true"}
+## Answers
+1. $\sigma_p = \sqrt{0.5 \times 0.04 + 0.5 \times 0.04 \times 0.3}\;$... more directly:
+   $\sigma_p^2 = 0.25(0.04) + 0.25(0.04) + 2(0.25)(0.3)(0.04) = 0.026$, so
+   $\sigma_p = 16.1\%$.
+2. $\sigma\sqrt{\rho}$. The common component is shared by every asset, so no amount of
+   averaging removes it.
+3. $\sqrt{\sum IR_i^2}$, with $w_i \propto IR_i/\sigma_i$.
+4. 1.50, 1.45, 1.52.
+5. Breadth counts independent bets. Thousands of bets per day means $T$ accumulates in
+   months rather than decades, so the standard error on the estimated IR collapses quickly.
+6. The correlation between the portfolio you wanted and the one constraints let you hold.
+   Long-only managers commonly run 0.3 to 0.6, so half or more of the theoretical IR is lost
+   to constraints.
+:::
+
+## 12. Going deeper
+
+- Grinold, R. (1989). "The Fundamental Law of Active Management." *Journal of Portfolio
+  Management*, 15(3). — The source. Short.
+- Clarke, R., de Silva, H. and Thorley, S. (2002). "Portfolio Constraints and the
+  Fundamental Law of Active Management." *Financial Analysts Journal*, 58(5). — The transfer
+  coefficient, and why constraints often dominate skill.
+- DeMiguel, V., Garlappi, L. and Uppal, R. (2009). "Optimal Versus Naive Diversification."
+  *Review of Financial Studies*, 22(5). — 1/N versus fourteen optimization models across
+  seven datasets. Sets up Q5.
+
+## 13. Metadata
+
+| Field | Value |
+|---|---|
+| Owner | TBD |
+| Successor | TBD |
+| Last reviewed | 2026-07-26 |
+| Estimated hours | 4 |
+| Prerequisites | Q0, Q2, Q3 |
+| Notes | §7 is the philosophical core of HQG. Q12 must reference it explicitly. |

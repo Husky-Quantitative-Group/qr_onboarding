@@ -1,0 +1,796 @@
+---
+title: "Q3. What a Track Record Actually Tells You"
+subtitle: "Usually much less than you think, and the amount is computable"
+date: last-modified
+params:
+  owner: "TBD"
+  successor: "TBD"
+  last_reviewed: "2026-07-26"
+  est_hours: 5
+  prereqs: ["Q0", "Q2", "E1", "E2", "E3", "E4"]
+---
+
+::: {.callout-important}
+This is the most rigorous unit in Track Q — expect this same depth of derivation, and the
+same willingness to sit with an uncomfortable result, in every unit after it.
+:::
+
+## 1. The claim
+
+You will stop believing that a three-year backtest with a Sharpe ratio of 1.0 is meaningful
+evidence, and you will be able to state, in years, exactly how much data any given claim
+would require.
+
+## 2. Why this exists
+
+The single most common failure in student quantitative research is not a coding bug or a
+bad idea. It is treating an estimated performance statistic as if it were a measured one.
+
+You build a strategy, backtest it over five years, get a Sharpe of 1.2, and conclude the
+strategy has a Sharpe of 1.2. It does not. It has an *estimate* of 1.2 with a standard error
+you have not computed, and once you compute it the estimate turns out to be consistent with a
+true Sharpe anywhere from roughly 0.2 to 2.2. Every downstream decision — whether to trade
+it, how to size it, whether to keep working on it — rests on a number whose uncertainty
+nobody quantified.
+
+This fixes that for good. What follows is the most demanding math you'll do in the first
+half of the program, and it earns that difficulty — the result isn't a matter of opinion.
+It's arithmetic, and the arithmetic is brutal.
+
+## 3. Concept note
+
+### The Sharpe ratio and what it silently assumes
+
+$$
+S = \frac{\mathbb{E}[r] - r_f}{\sigma_r}
+$$
+
+Excess return per unit of volatility. Its appeal is that it makes strategies comparable
+regardless of leverage: doubling leverage doubles both numerator and denominator (before
+financing costs), leaving $S$ unchanged. That property is genuinely useful and it is why the
+measure survives.
+
+What it assumes, silently:
+
+1. **Volatility is the right measure of risk.** True only if returns are approximately
+  normal, or if the investor's preferences depend on nothing beyond mean and variance.
+2. **Returns are independent across time.** Q2 showed what breaks when they are not.
+3. **The distribution is stable.** It is not.
+4. **Investors are indifferent between a −5% month and a −40% month with equal
+  contribution to variance.** Nobody is.
+
+Assumption 1 is the consequential one. Volatility is symmetric: it treats a large gain and a
+large loss identically. Almost nothing about how anyone experiences a portfolio is
+symmetric. **A strategy that makes 1% a month for four years and then loses 40% has a
+gorgeous Sharpe right up until the month it does not**, and Sharpe cannot see the exposure
+that produces that path. Q11 develops this into a full treatment of convexity.
+
+### Information ratio
+
+$$
+IR = \frac{\mathbb{E}[r_p - r_b]}{\sigma(r_p - r_b)}
+$$
+
+Same structure, computed on returns *in excess of a benchmark* rather than the risk-free
+rate. The benchmark $r_b$ is whatever you would have been handed for free — usually the index
+your strategy lives in. Where Sharpe asks "how much did you earn per unit of risk," IR asks
+the harder question: how much did you earn *beyond what simply buying the index would have
+given you*, per unit of the extra risk you took to get it.
+
+For a market-neutral strategy — one holding offsetting long and short positions so that it
+makes and loses nothing from the market's overall direction — there is no benchmark exposure
+to strip out, and IR and Sharpe coincide. For anything with a benchmark, they diverge, and
+the divergence is exactly the part of your performance that a passive index would have given
+you for free.
+
+This is the distinction that matters in the multi-strategy world. A multi-strategy fund runs
+many independent teams side by side under one roof; each team is a **pod**, and a pod manager
+runs their own book — their own positions, their own risk budget — largely independent of
+what the other pods hold. A pod manager is paid on IR, not on total return, because
+delivering the index's return is worth nothing to a fund that could have bought the index
+directly. IR is also the quantity that appears in the Q4 result your entire allocation
+framework rests on.
+
+### The central result
+
+For independent, identically distributed returns, Lo (2002) derives the asymptotic
+distribution of the estimated Sharpe ratio. The standard error is
+
+$$
+\text{SE}(\hat{S}_{\text{per}}) \approx \sqrt{\frac{1 + S_{\text{per}}^2/2}{T}}
+$$
+
+**Read the units carefully, because this is where people go wrong and the error is large.**
+$T$ is the number of *observations*, and $S_{\text{per}}$ is the *per-observation* Sharpe —
+if you are using daily returns, that is the daily Sharpe, not the annualized one.
+
+Converting to the units you actually work in: let $k$ be observations per year (252 for
+daily, 12 for monthly). Then $S_{\text{ann}} = S_{\text{per}}\sqrt{k}$ and
+$T = k \times \text{years}$, and substituting gives
+
+$$
+\boxed{\;\text{SE}(\hat{S}_{\text{ann}}) \approx \sqrt{\frac{1 + S_{\text{ann}}^2/(2k)}{\text{years}}}\;}
+$$
+
+Notice what happened to the correction term: it is now divided by $2k$. At daily frequency
+$k = 252$, so even for a Sharpe of 2.0 the term contributes less than 1%. **For any data
+sampled more often than annually, the correction is negligible and the standard error is
+essentially**
+
+$$
+\text{SE}(\hat{S}) \approx \frac{1}{\sqrt{\text{years}}}
+$$
+
+This is a cleaner, more memorable, and more useful result than the version most people carry
+around. It also means the field approximation is not an approximation at all — it is exact
+to two decimals:
+
+$$
+t\text{-statistic} \approx S \times \sqrt{\text{years}}
+$$
+
+Commit that to memory. It takes three seconds and it will save you months.
+
+::: {.callout-warning}
+## Don't trust the formula until you've checked it
+It's tempting to plug $S^2/2$ in directly in annual units — you'll inflate the standard
+error by 40% at Sharpe 1.0 and 70% at Sharpe 2.0. Run the Monte Carlo check in §5 before you
+trust any formula like this one. If a formula and a simulation disagree, one of them is
+wrong, and you don't get to assume it's the simulation.
+:::
+
+Turn it around into the question you care about. To establish that a true Sharpe of $S$
+differs from zero at 95% confidence you need $\hat{S}/\text{SE} \ge 1.96$, so with daily data
+
+$$
+\text{years} \ge \left(\frac{1.96}{S}\right)^2
+$$
+
+| True Sharpe | Years to detect at 95% |
+|---|---|
+| 0.3 | 42.7 |
+| 0.5 | 15.4 |
+| 0.75 | 6.8 |
+| 1.0 | 3.8 |
+| 1.5 | 1.7 |
+| 2.0 | 1.0 |
+
+Read the second row again. **A strategy with a genuine, real, persistent Sharpe of 0.5 needs
+roughly fifteen years of data before you can distinguish it from a strategy with no edge at
+all.** Fifteen years is longer than most funds exist and vastly longer than any
+undergraduate's tenure. And a Sharpe of 0.5 net of costs is a perfectly respectable strategy;
+it is not a marginal one.
+
+A two-year backtest at Sharpe 1.0 has a t-statistic of about 1.4. That is not evidence. That
+is a coin landing heads twice.
+
+### Three consequences that follow immediately
+
+**One: most published and reported Sharpe ratios are indistinguishable from luck.** Not
+fraudulent — just insufficiently sampled. When a fund reports a three-year Sharpe of 1.5,
+the correct reaction is that this is consistent with true Sharpes from roughly 0.3 to 2.7,
+and you would need many more years to narrow that.
+
+**Two: you cannot distinguish good strategies from great ones in any realistic sample.**
+Separating a true Sharpe of 0.8 from a true Sharpe of 1.2 requires far more data than
+separating either from zero. **Which means strategy *selection* on backtest Sharpe is close
+to noise.** This is the empirical foundation of the Q4 result and of HQG's entire allocation
+philosophy: if you cannot rank strategies reliably, an allocator that ranks them cannot add
+much, and the returns to adding *another independent strategy* dominate the returns to
+weighting the existing ones better.
+
+**Three: shorter horizons help, but only through breadth, not through sampling frequency.**
+Sampling the same three years hourly instead of daily does essentially nothing for your
+estimate of the mean. Trading a strategy that takes many independent bets per day genuinely
+does help, because $T$ counts independent bets. This is Grinold's fundamental law arriving
+early, and it is the real reason high-frequency firms can validate strategies in months
+while a macro fund cannot do it in a decade.
+
+### Maximum drawdown is much worse
+
+Sharpe is a poorly estimated statistic. Maximum drawdown is far worse, and the reason is
+structural: **it is an extreme-value statistic estimated from exactly one observation.** Your
+five-year backtest contains one maximum drawdown. Not 1,260 — one.
+
+Its distribution is wide, skewed, and depends on Sharpe, volatility, and sample length in
+ways that are unintuitive. Two identical strategies run over the same period will produce
+materially different maximum drawdowns purely by path luck. Simulation in §5 makes this
+vivid.
+
+Practical rule: **treat maximum drawdown as a description of what happened, never as a
+prediction of what will happen.** If you need a forward-looking statement about tail risk,
+use the distribution of drawdowns under simulation, not the single realized number. And
+never, ever optimize a strategy's parameters on maximum drawdown. You will be fitting to
+one observation of a high-variance statistic, which is the purest form of overfitting
+available.
+
+### Skew, kurtosis, and why Sharpe flatters the dangerous
+
+This is where Q1's "concave payoff" gets its precise name.
+
+Sharpe uses only the first two moments — the mean and the variance. A distribution has more
+shape than that, and the next two numbers describe the shape that matters here. **Skew** is
+the third moment: it measures lopsidedness. A distribution with negative skew has most of its
+outcomes bunched slightly above average and a thin tail stretching far to the left, so the
+typical month is mildly good and the rare bad month is *severely* bad. Positive skew is the
+mirror image. **Kurtosis** is the fourth moment: it measures how much of the action lives in
+the tails at all, so high kurtosis means extreme outcomes in either direction are far more
+common than a normal bell curve would predict.
+
+Two strategies with identical Sharpe can have completely different third and fourth moments,
+and the difference is exactly what determines whether you survive.
+
+- **Negative skew, high kurtosis:** many small gains, rare large losses. Selling insurance.
+  This is Q1's risk-transfer archetype seen through a statistician's lens — the concave
+  payoff curve, flat and mildly positive across ordinary conditions and bending sharply down
+  in the severe ones, is precisely what produces a left tail. Carry trades, short volatility,
+  mean reversion, liquidity provision, merger arb.
+- **Positive skew:** many small losses, rare large gains. Buying insurance, the mirror image —
+  a *convex* payoff. You pay the premium instead of collecting it, so you bleed slightly in
+  ordinary conditions and the curve bends sharply *up* in the severe ones. Trend following,
+  long volatility, breakout systems.
+
+The industry's shorthand for the first category is **short convexity**: you are, in effect,
+short the option that the other side is long, so you own the concave side of the curve.
+Whenever you meet the phrase, translate it as "negative skew, collects premium, has a
+disaster in the left tail."
+
+Short-convexity strategies systematically report higher Sharpe ratios *in samples that do
+not contain their tail event*, because the premium they collect shows up in the numerator
+every month while the loss shows up in no month at all. Sharpe divides by volatility, and a
+long quiet run of small steady gains has genuinely low volatility — the measure is not being
+tricked, it is faithfully describing a sample that happens to exclude the whole point of the
+strategy. **The Sharpe ratio does not distinguish "this strategy is good" from "this
+strategy's disaster has not happened yet."**
+
+The practical instruction: whenever a strategy shows Sharpe above roughly 1.5 in a backtest,
+your first hypothesis should be a hidden short-convexity exposure, and your second should be
+a **look-ahead bug** — a place where your backtest let a decision on a given day depend on
+information that did not exist until later. Using a closing price to trade at that same
+day's open, ranking stocks on an earnings figure before it was published, or filtering your
+universe to companies that still exist today all leak the future into the past, and all of
+them manufacture spectacular returns. Genuine, high, sustainable Sharpe from a mechanism
+that is not selling insurance is rare and it is not usually found by undergraduates in daily
+equity data.
+
+### Sortino, Calmar, MAR, and what they add
+
+Alternatives that adjust the denominator:
+
+- **Sortino** replaces volatility with downside deviation — the standard deviation computed
+  using only the returns below a target, usually zero, so that upside swings stop counting
+  as "risk." Fixes the symmetry complaint partly, but it is estimated from fewer
+  observations, so it is noisier than Sharpe — you have traded bias for variance. Report it;
+  do not select on it.
+- **Calmar / MAR** use maximum drawdown as the denominator, which imports every problem
+  described above. Widely quoted, almost useless for inference.
+
+None of them fix the actual problem, which is sample size. There is no ratio you can compute
+that manufactures information the data does not contain.
+
+## 4. The math, derived slowly
+
+**Where the standard error comes from.**
+
+Assume returns $r_1, \dots, r_T$ are i.i.d. with mean $\mu$ and variance $\sigma^2$. The
+estimated Sharpe is $\hat{S} = \hat{\mu}/\hat{\sigma}$, a ratio of two random quantities,
+each with its own error.
+
+That is the difficulty. You know how uncertain $\hat\mu$ is and how uncertain $\hat\sigma$
+is, but you need the uncertainty of a *function* of both. The tool for that job is the
+**delta method**, and the idea behind it is one you already have. Near the true parameter, a
+smooth function looks like a straight line — that is all a first-order Taylor expansion says.
+So replace the function by its tangent plane at the truth, and the estimator's wobble passes
+through that linear approximation: a small error in $\hat\mu$ gets multiplied by the slope of
+$g$ in the $\mu$ direction, a small error in $\hat\sigma^2$ by the slope in the $\sigma^2$
+direction, and the two contributions combine the way variances always do.
+
+Written compactly, for a smooth function $g$ of parameters $\theta$:
+
+$$
+\text{Var}(g(\hat\theta)) \approx \nabla g' \, \Sigma_\theta \, \nabla g
+$$
+
+Read this as "slopes times the sampling covariance of the inputs times slopes again."
+$\nabla g$ is the gradient — the vector of partial derivatives of $g$, one per parameter,
+i.e. the slopes just described — and $\Sigma_\theta$ is the covariance matrix of the
+estimated parameters, which records how noisy each input is and whether their errors move
+together. Note that this is the quadratic form $w'\Sigma w$ from Q0, with the gradient
+playing the role of the weights.
+
+Here $\theta = (\mu, \sigma^2)$ and $g(\mu,\sigma^2) = \mu/\sqrt{\sigma^2}$.
+
+Sampling variances, for i.i.d. draws:
+$$
+\text{Var}(\hat\mu) = \frac{\sigma^2}{T}, \qquad
+\text{Var}(\hat{\sigma}^2) = \frac{2\sigma^4}{T} \ \ \text{(normal case)}, \qquad
+\text{Cov}(\hat\mu, \hat\sigma^2) = 0 \ \ \text{(symmetric distribution)}
+$$
+
+Partial derivatives:
+$$
+\frac{\partial g}{\partial \mu} = \frac{1}{\sigma}, \qquad
+\frac{\partial g}{\partial \sigma^2} = -\frac{\mu}{2\sigma^{3}}
+$$
+
+Substituting:
+$$
+\text{Var}(\hat{S}) \approx \frac{1}{\sigma^2}\cdot\frac{\sigma^2}{T}
++ \frac{\mu^2}{4\sigma^{6}}\cdot\frac{2\sigma^4}{T}
+= \frac{1}{T} + \frac{\mu^2}{2\sigma^2 T}
+= \frac{1}{T}\left(1 + \frac{S^2}{2}\right)
+$$
+
+$$
+\text{SE}(\hat{S}_{\text{per}}) \approx \sqrt{\frac{1 + S_{\text{per}}^2/2}{T}}
+$$
+
+**Now convert to annual units, which is the step everyone skips.** With $k$ observations per
+year, the annualized Sharpe is $\hat{S}_{\text{ann}} = \hat{S}_{\text{per}}\sqrt{k}$, so
+
+$$
+\text{SE}(\hat{S}_{\text{ann}}) = \sqrt{k}\cdot\text{SE}(\hat{S}_{\text{per}})
+= \sqrt{k}\cdot\sqrt{\frac{1 + S_{\text{per}}^2/2}{k \cdot \text{years}}}
+$$
+
+Substituting $S_{\text{per}} = S_{\text{ann}}/\sqrt{k}$ so that
+$S_{\text{per}}^2/2 = S_{\text{ann}}^2/(2k)$:
+
+$$
+\boxed{\;\text{SE}(\hat{S}_{\text{ann}}) \approx \sqrt{\frac{1 + S_{\text{ann}}^2/(2k)}{\text{years}}}\;}
+$$
+
+Two readings of this are worth pausing on.
+
+The $1/\sqrt{\text{years}}$ term is irreducible and dominant. Even for a strategy with zero
+true Sharpe, the estimate wanders with standard deviation $1/\sqrt{\text{years}}$. Over five
+years that is $0.447$ — **a completely worthless strategy produces backtest Sharpes above
+0.9 about 2.5% of the time, purely by accident.** Test forty worthless strategies and one of
+them will look excellent. Test a thousand and see §7.
+
+The correction term is suppressed by $1/k$. At daily frequency it is essentially zero, which
+is why the simple rule works. It matters only for genuinely annual data — the returns of a
+private fund reporting once a year, say — where $k = 1$ and the original formula applies as
+written.
+
+**Extension: autocorrelated returns.** Lo shows that with AR(1) coefficient $\rho$, the
+effective sample size shrinks by roughly $(1-\rho)/(1+\rho)$. At $\rho = 0.3$ your effective
+sample is about half the nominal one, so the standard error is $\sqrt{2}$ times larger than
+the formula above says. Positive autocorrelation is doubly bad: Q2 showed it inflates the
+point estimate, and this shows it widens the uncertainty around the inflated number.
+
+## 5. Worked example
+
+```{python}
+#| label: se-validate
+import numpy as np
+import pandas as pd
+rng = np.random.default_rng(1)
+
+def se_sharpe(S_ann, years, k=252):
+    """Standard error of an ANNUALIZED Sharpe. k = observations per year."""
+    return np.sqrt((1 + S_ann**2/(2*k)) / years)
+
+def years_to_detect(S_ann, z=1.96, k=252):
+    return z**2 * (1 + S_ann**2/(2*k)) / S_ann**2
+
+# VALIDATE the formula before trusting it. Always do this.
+rows = []
+for S in [0.5, 1.0, 2.0]:
+    for Y in [3, 5, 10]:
+        p = rng.normal(S*0.10/252, 0.10/np.sqrt(252), size=(20_000, 252*Y))
+        emp = (p.mean(axis=1)/p.std(axis=1)*np.sqrt(252)).std()
+        naive = np.sqrt((1 + S**2/2)/Y)          # the common mis-statement
+        rows.append({
+            "S": S,
+            "years": Y,
+            "simulated": round(emp, 3),
+            "formula": round(se_sharpe(S, Y), 3),
+            "naive (wrong)": round(naive, 3),
+        })
+pd.DataFrame(rows)
+```
+
+The formula matches simulation to three decimals. The naive version — which is what you will
+find in most blog posts and a fair number of textbooks — is off by up to 70%, always in the
+optimistic direction of *understating* how much data you have. That's exactly why you check
+every formula against a simulation before you trust it.
+
+```{python}
+#| label: se-table
+rows = []
+for S in [0.3, 0.5, 0.75, 1.0, 1.5, 2.0]:
+    rows.append({
+        "true Sharpe": S,
+        "SE @ 3y": round(se_sharpe(S, 3), 2),
+        "SE @ 5y": round(se_sharpe(S, 5), 2),
+        "SE @ 10y": round(se_sharpe(S, 10), 2),
+        "95% CI @ 5y": f"[{S-1.96*se_sharpe(S,5):.2f}, {S+1.96*se_sharpe(S,5):.2f}]",
+        "yrs to detect": round(years_to_detect(S), 1),
+    })
+pd.DataFrame(rows)
+```
+
+Look at the 95% interval for a true Sharpe of 1.0 over five years: roughly 0.1 to 1.9. Five
+years of data on a genuinely good strategy leaves you barely able to rule out that it has no
+edge. And for a Sharpe of 0.5 the interval still comfortably contains zero.
+
+```{python}
+#| label: dd-noise
+rng = np.random.default_rng(42)
+
+def max_dd(r):
+    eq = np.cumprod(1 + r)
+    return (eq / np.maximum.accumulate(eq) - 1).min()
+
+# 2,000 independent 5-year lives of the SAME strategy: true Sharpe 0.5
+S, vol, n = 0.5, 0.10, 252*5
+paths = rng.normal(S*vol/252, vol/np.sqrt(252), size=(2000, n))
+dds = np.array([max_dd(p) for p in paths])
+shs = paths.mean(axis=1)/paths.std(axis=1)*np.sqrt(252)
+
+print("Identical strategy (true Sharpe 0.5), 2000 alternate 5-year histories:")
+import pandas as pd
+pd.DataFrame([
+    {
+        "statistic": "Sharpe",
+        "5th pct": round(np.percentile(shs, 5), 2),
+        "median": round(np.median(shs), 2),
+        "95th pct": round(np.percentile(shs, 95), 2),
+    },
+    {
+        "statistic": "Max DD",
+        "5th pct": f"{np.percentile(dds, 5):.1%}",
+        "median": f"{np.median(dds):.1%}",
+        "95th pct": f"{np.percentile(dds, 95):.1%}",
+    },
+])
+```
+
+```{python}
+#| label: dd-noise-summary
+print(f"Realized max DD ratio, unlucky vs lucky: "
+      f"{np.percentile(dds,5)/np.percentile(dds,95):.1f}x")
+print(f"Histories showing a NEGATIVE realized Sharpe: {(shs<0).mean():.1%}")
+```
+
+Same strategy. Same true parameters. The realized maximum drawdown varies by roughly a factor
+of three across alternate histories purely by path luck, and about one history in eight shows
+a *negative* realized Sharpe over a full five years.
+
+If you had lived one of those histories you would have concluded the strategy was broken and
+killed it. You would have been wrong, and nothing in the data could have told you so. This is
+not an argument for stubbornness — it is an argument for pre-specifying kill criteria before
+you start, so that the decision to abandon a strategy is made by a rule you set when you were
+calm rather than by a drawdown you are living through.
+
+## 6. Exercise set
+
+**3.1 — Reproduce the table.** Implement `se_sharpe` and `years_to_detect` from scratch,
+handling the observations-per-year conversion correctly. Verify by Monte Carlo at three
+Sharpe levels and three sample lengths. Then deliberately implement the *naive* version
+(correction term in annual units) and quantify how badly it errs at Sharpe 2.0.
+*Success criterion: your corrected formula is within 2% of simulation at all nine points.*
+
+::: {.callout-note collapse="true"}
+## Answer — 3.1
+
+Your two functions are the ones in §5, and the check that matters is that simulation and
+formula agree to roughly three decimals at all nine points.
+
+The naive version substitutes $S_{\text{ann}}^2/2$ where the correct expression has
+$S_{\text{ann}}^2/(2k)$. Over five years:
+
+| True Sharpe | Correct SE | Naive SE | Naive is off by |
+|---|---|---|---|
+| 1.0 | 0.448 | 0.548 | +22% |
+| 2.0 | 0.449 | 0.775 | **+73%** |
+
+**At Sharpe 2.0 the naive formula overstates the standard error by about 73%**, and the
+damage grows with $S$ because the mis-scaled term is the one carrying $S^2$. Notice also
+that the correct SE is nearly *identical* at Sharpe 1.0 and 2.0 — 0.448 versus 0.449 —
+which is the whole content of the $\text{SE} \approx 1/\sqrt{\text{years}}$ shortcut. The
+naive version destroys that property, which is a good tell that you have implemented it
+wrong: if your standard error moves a lot when Sharpe changes and $k = 252$, check your
+units.
+
+Carried into `years_to_detect` at Sharpe 2.0, the naive formula demands about 2.9 years
+where the correct answer is about 1.0.
+:::
+
+**3.2 — Your own strategy's uncertainty.** Take any strategy from the HQG archive. Report
+its Sharpe with a 95% confidence interval and the number of additional years required to
+halve the interval width. *Success criterion: matches the archived value in
+`archive/known_answers/`.*
+
+::: {.callout-note collapse="true"}
+## Answer — 3.2
+
+The archive is club infrastructure that may not be populated yet. If it is not, run this on
+any strategy you have built, or on a plain SPY buy-and-hold — the arithmetic is what is being
+assessed, not the strategy.
+
+The method, whatever series you use:
+
+1. Compute the annualized Sharpe $\hat{S}$ and count your years $Y$.
+2. $\text{SE} \approx \sqrt{(1 + \hat{S}^2/(2k))/Y}$, which for daily data is
+   $\approx 1/\sqrt{Y}$.
+3. The 95% interval is $\hat{S} \pm 1.96 \times \text{SE}$, so its full width is
+   $2 \times 1.96 \times \text{SE} \approx 3.92/\sqrt{Y}$.
+
+**On halving the interval.** Width scales as $1/\sqrt{Y}$, so halving it requires
+**quadrupling the total sample**, not doubling it. From $Y$ years you need $4Y$ years in
+total — meaning $3Y$ *additional* years. A five-year record therefore needs fifteen more
+years to become half as uncertain. Ten years needs thirty more.
+
+This is Q0's $1/\sqrt{n}$ arriving with a specific and unpleasant price tag attached, and it
+is the single most useful sentence in this unit to be able to say out loud in a meeting.
+:::
+
+**3.3 — Drawdown as one observation.** Simulate 5,000 five-year paths at true Sharpe 0.8.
+Plot the distribution of maximum drawdown. Report the ratio of the 95th to the 5th
+percentile. Then answer in writing: if a manager tells you their max drawdown was 18%, what
+have you learned?
+
+::: {.callout-note collapse="true"}
+## Answer — 3.3
+
+Simulating 5,000 five-year paths at true Sharpe 0.8 and 10% volatility:
+
+| Percentile of realized max drawdown | Value |
+|---|---|
+| 5th (unlucky) | about −25% |
+| Median | about −14% |
+| 95th (lucky) | about −9% |
+
+**The unlucky path's drawdown is roughly 2.8 times the lucky path's** — same strategy, same
+true parameters, same length of history, differing only in the order the returns happened to
+arrive.
+
+*If a manager tells you their max drawdown was 18%:* you have learned **almost nothing about
+the strategy**, and specifically nothing that constrains what your own worst drawdown would
+be if you allocated to it. An 18% realized figure is entirely unremarkable for the
+distribution above — it sits between the median and the 5th percentile, which is where most
+draws land. It is consistent with a strategy whose *typical* five-year drawdown is 14% that
+got mildly unlucky, and equally consistent with a worse strategy that got lucky. The number
+is one draw from a wide distribution, and one draw does not identify the distribution.
+
+What you should ask instead: how long is the record, what is the volatility, what does the
+simulated drawdown distribution look like given those, and — the question that actually
+matters — what is the *exposure* that would produce a bad drawdown, rather than the historical
+size of one.
+:::
+
+**3.4 — Skew blindness.** Construct two return series with identical mean and volatility,
+one with skew ≈ +1.5 and one with skew ≈ −1.5 (a mixture of normals works). Confirm their
+Sharpes are equal. Plot both equity curves. Write two sentences on which you would rather own
+and why Sharpe cannot see the difference.
+
+::: {.callout-note collapse="true"}
+## Answer — 3.4
+
+**Construction.** A two-component mixture is the easiest route: draw from a narrow
+distribution with a small positive mean most of the time, and from a wide one with a large
+negative mean rarely. Something like 97% of draws from $N(+0.4\%,\ 1\%)$ and 3% from
+$N(-8\%,\ 3\%)$ gives strong negative skew. Negate the whole series to get the positive-skew
+twin — negation flips the sign of skew while leaving mean magnitude, variance, and therefore
+$|$Sharpe$|$ untouched. Then rescale both to a common target mean and volatility so the
+comparison is clean, and confirm with `scipy.stats.skew` that you landed near $\pm 1.5$.
+
+**What you should see.** The two Sharpe ratios match to within simulation noise, because
+Sharpe reads only the first two moments and you constructed the series to share both. The
+equity curves look nothing alike. The negative-skew series climbs in a smooth, almost
+suspiciously tidy line punctuated by occasional cliffs; the positive-skew series grinds
+sideways or slightly down for long stretches and then jumps.
+
+**Which you would rather own, and why the measure cannot tell.** Most people prefer the
+positive-skew series once they have seen both paths, and the preference is not irrational —
+it is the difference between an asset you can hold with leverage and survive, and one that
+can end you in a single month. Sharpe cannot see it because dividing by volatility treats a
+large gain and a large loss as equally "risky," so the negative-skew series is *rewarded* for
+the long quiet stretch that precedes its cliff. The information is in the third moment, and
+Sharpe does not look there.
+
+Worth noting for honesty: the negative-skew series is not simply worse. It is what you are
+being *paid* to hold, per Q1's risk-transfer archetype. The error is not owning it — it is
+owning it while believing the Sharpe ratio has told you how risky it is.
+:::
+
+**3.5 — Autocorrelation correction.** Implement Lo's adjustment for AR(1) returns. Apply it
+to a strategy with $\rho = 0.25$ and report the corrected Sharpe and standard error.
+
+::: {.callout-note collapse="true"}
+## Answer — 3.5
+
+For AR(1) returns with coefficient $\rho$, the naive $\sqrt{k}$ annualization needs the
+scaling factor
+
+$$
+f(\rho) = \sqrt{\frac{1-\rho}{1+\rho}}
+$$
+
+At $\rho = 0.25$: $f = \sqrt{0.75/1.25} = \sqrt{0.6} = \mathbf{0.775}$.
+
+Two consequences, and they compound:
+
+- **The point estimate falls.** The correctly annualized Sharpe is $0.775$ times the naive
+  one — a **22.5% haircut**. A reported Sharpe of 1.6 is really about 1.24.
+- **The uncertainty rises.** The effective sample size is only $(1-\rho)/(1+\rho) = 0.60$ of
+  the nominal count, so a ten-year record carries the statistical weight of six. The standard
+  error is $1/0.775 = \mathbf{1.29}$ times larger than the uncorrected formula claims.
+
+So a strategy reporting Sharpe 1.6 over ten years with $\rho = 0.25$ has a corrected estimate
+near 1.24 and a standard error near $1.29/\sqrt{10} \approx 0.41$, giving a 95% interval of
+roughly $[0.44,\ 2.04]$ — against the uncorrected story of "1.6, comfortably significant."
+
+This is the double penalty flagged in §4: positive autocorrelation inflates the number *and*
+widens the uncertainty around the inflated number. Both errors point the same way, which is
+why stale-priced strategies are the most reliably overrated things in finance.
+:::
+
+## 7. The demolition
+
+**Select the best of a thousand worthless strategies and it will look excellent.**
+
+```{python}
+#| label: demolition-q3
+import numpy as np
+rng = np.random.default_rng(2024)
+
+N_STRATS, YEARS = 1000, 5
+n = 252 * YEARS
+
+# Every strategy has TRUE alpha of exactly zero. No signal exists anywhere.
+rets = rng.normal(0.0, 0.01, size=(N_STRATS, n))
+sharpes = rets.mean(axis=1) / rets.std(axis=1) * np.sqrt(252)
+
+best = sharpes.argmax()
+SE = 1/np.sqrt(YEARS)
+c = np.sqrt(2*np.log(N_STRATS))
+refined = c - (np.log(np.log(N_STRATS)) + np.log(4*np.pi)) / (2*c)
+
+print(f"Strategies tested: {N_STRATS}   True Sharpe of every one: 0.00")
+print(f"Best backtest Sharpe:       {sharpes.max():.2f}")
+print(f"Top decile threshold:       {np.percentile(sharpes, 90):.2f}")
+print(f"How many exceed Sharpe 1.0: {(sharpes > 1.0).sum()}")
+print(f"Predicted E[max]:  crude SE·√(2 lnN) = {SE*c:.2f}"
+      f"   |  refined = {SE*refined:.2f}")
+
+eq = np.cumprod(1 + rets[best])
+print(f"\nWinner's 5y cumulative return: {eq[-1]-1:+.1%}")
+print(f"Winner's max drawdown:         "
+      f"{(eq/np.maximum.accumulate(eq)-1).min():.1%}")
+print(f"Winner's t-statistic:          {sharpes.max()*np.sqrt(YEARS):.2f}")
+```
+
+Sit with this before reading on.
+
+There is no signal in that data. None. Every strategy has a true expected return of exactly
+zero. And yet the winner more than doubled its money over five years, has a modest-looking
+drawdown, and carries a t-statistic that clears the conventional 1.96 significance threshold.
+That equity curve would survive a presentation to a room of intelligent people.
+
+Notice the two predictions of the maximum. The crude $\text{SE}\sqrt{2\ln N}$ overshoots;
+the refined version, which subtracts a $\ln\ln N$ term, lands close. Both make the same
+point: **the best result from a search is a predictable function of how many things you
+searched.** It carries almost no information about whether anything real is there. It tells
+you about the size of your search. Notice also that the crude formula is the one everyone
+quotes, and it is biased in the direction of making your search look *less* dangerous than
+it is — the same directional bias as the naive standard error in §5. Optimistic errors are
+not randomly distributed; they survive longer because nobody looks for them.
+
+Now the part that should actually alarm you. You did not run 1,000 explicit backtests the
+last time you researched something. But you tried a few lookback windows. And two
+universes. And you excluded the financial crisis to see if it helped. And you tried
+value-weighting. And you moved the rebalance from monthly to weekly. That is $5 \times 2
+\times 2 \times 2 \times 2 = 80$ implicit trials, and you never wrote any of them down, so
+you cannot correct for a single one.
+
+**This is why HQG requires a research log recording every hypothesis tested, and why the
+memo template has a mandatory trial-count field.** The correction requires knowing the
+denominator. Q10 gives you the machinery — the deflated Sharpe ratio — but the machinery is
+useless without the bookkeeping, and the bookkeeping has to start before you have results,
+because afterwards nobody remembers.
+
+## 8. Landmines
+
+| ID | Landmine |
+|---|---|
+| L-031 | Reporting a Sharpe without a standard error. Every HQG tearsheet reports both. The library will not produce one without the other. |
+| L-032 | Comparing Sharpe ratios across different sample lengths as though they were equally reliable. |
+| L-033 | Optimizing on maximum drawdown or Calmar. One observation of a high-variance extreme-value statistic. |
+| L-034 | Trusting Sharpe above ~1.5 on daily equity data without investigating skew, autocorrelation, and look-ahead. In that order. |
+| L-035 | Forgetting that survivorship in your *strategy* set is the same problem as survivorship in your data. Survivorship bias in data means testing only on companies that still exist, quietly deleting every bankruptcy from history; the strategy-set version is remembering only the backtests that worked. The strategies you abandoned are part of the trial count. |
+| L-036 | Using overlapping windows to inflate apparent sample size. Ten years of rolling 12-month returns is not 108 independent observations; it is roughly 10. |
+
+## 9. Interview translation
+
+Of everything here, this produces the highest-value material for interviews. The reason is
+specific: nearly every candidate can describe a strategy, and almost none can quantify how
+much their evidence is worth.
+
+- **"I have a strategy with a Sharpe of 1.5 over two years. What do you think?"**
+  Weak answer: "That's good." Strong answer: *"t-statistic is about 2.1, so it's marginally
+  significant on its own terms — but that's only meaningful if it's the only thing you
+  tested. What's the trial count? And a Sharpe of 1.5 on a two-year sample makes me want to
+  see the skew and the AR(1) before anything else, because the fastest ways to get there are
+  short convexity and stale marks."*
+- **"How would you evaluate a manager's track record?"**
+  Length before level. Compute the standard error. Look at the exposure decomposition to see
+  how much is beta. Check the third and fourth moments. Ask what else they were running that
+  did not make it into the track record.
+- **"Why might a strategy with a higher Sharpe be worse?"**
+  Negative skew, hidden tail exposure, capacity limits, higher turnover exposing it to cost
+  model error, or a shorter sample. The best version names the mechanism: *"if the higher
+  Sharpe comes from selling insurance, the two strategies aren't comparable at all — one is
+  a bet and one is a short option."*
+- **Drill it.** "How many years to establish a Sharpe of 0.5?" should be answerable in five
+  seconds. Approximately $(1.96/0.5)^2 \approx 15$, or 17 with the correction. Candidates
+  who can do this arithmetic conversationally are memorable, because it is rare.
+
+## 10. Club connection
+
+- `src/hqg/perf/stats.py` — `sharpe()` returns a named tuple with `(estimate, se, ci_95,
+  n_years)`. There is no code path that returns a bare float. That was a deliberate API
+  decision made because of this unit.
+- `src/hqg/perf/tearsheet.py` — the standard tearsheet's header panel shows Sharpe with its
+  confidence interval, skew, kurtosis, and AR(1) together, so nobody can look at one without
+  the others.
+- `governance/evaluation-standard.md` — the minimum-evidence rules, which are downstream of
+  this unit's arithmetic.
+- `research/graveyard/` — filter `failure_mode: insufficient_sample` to see how often this
+  is the actual cause of death.
+
+## 11. Self-check
+
+1. State the standard error of an *annualized* Sharpe ratio estimated from daily data, and
+  define every symbol. Why does the correction term almost vanish?
+2. Roughly how many years of data to establish a true Sharpe of 0.5 at 95% confidence?
+3. Why is maximum drawdown a worse statistic than Sharpe for inference?
+4. Two strategies have identical Sharpe. One has skew −2, the other +2. What is different,
+  and which report is more likely to be misleading?
+5. Why does testing 100 strategies and reporting the best one require a different
+  significance threshold?
+6. Your backtest shows Sharpe 2.4 on daily equity data. List your first three checks, in
+  order.
+
+::: {.callout-note collapse="true"}
+## Answers
+1. $\text{SE}(\hat S_{\text{ann}})\approx\sqrt{(1+S_{\text{ann}}^2/(2k))/\text{years}}$,
+  with $k$ observations per year. The correction is divided by $2k$, so at $k=252$ it is
+  negligible and $\text{SE}\approx 1/\sqrt{\text{years}}$. Assumes i.i.d. returns.
+2. About 15.4 years: $(1.96/0.5)^2$.
+3. It is an extreme-value statistic with exactly one realization per backtest, so its
+  sampling distribution is wide and skewed and you have a single draw from it.
+4. Different tail behavior. The negative-skew strategy collects premium steadily and pays
+  out rarely and enormously, so its Sharpe is inflated in any sample that does not contain
+  the tail event. That report is the misleading one.
+5. Because the maximum of $N$ noisy estimates grows roughly as
+  $\text{SE}\sqrt{2\ln N}$ regardless of whether any true effect exists. The best of many
+  is not the same object as one tested in isolation.
+6. (i) AR(1) of the returns — is it a smoothing artifact? (ii) Skew and kurtosis — is it
+  short convexity? (iii) Timing audit for look-ahead — did future information leak in?
+  Only after all three passes do you consider that it might be real.
+:::
+
+## 12. Going deeper
+
+- Lo, A. (2002). "The Statistics of Sharpe Ratios." *Financial Analysts Journal*, 58(4). —
+  The source of §4. Read it. It is short and it is the single most useful paper in this
+  curriculum.
+- Bailey, D. and López de Prado, M. (2012). "The Sharpe Ratio Efficient Frontier."
+  *Journal of Risk*, 15(2). — Introduces minimum track record length: how long a record must
+  be before a claimed Sharpe is credible given non-normality.
+- Harvey, C. and Liu, Y. (2015). "Backtesting." *Journal of Portfolio Management*, 42(1). —
+  How to haircut a reported Sharpe for the number of trials behind it. Direct input to Q10.
+
+## 13. Metadata
+
+| Field | Value |
+|---|---|
+| Owner | TBD |
+| Successor | TBD |
+| Last reviewed | 2026-07-26 |
+| Estimated hours | 5 |
+| Prerequisites | Q0, Q2, E1–E4 |
+| Notes | Reference unit. Match this structure and depth. |

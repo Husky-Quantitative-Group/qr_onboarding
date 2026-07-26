@@ -1,0 +1,53 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "*.qmd"
+    - "*.md"
+    - "curriculum/**"
+    - "career/**"
+    - "solutions/**"
+    - "!governance/"
+    - "!schedule/"
+
+website:
+  title: "HQG Quantitative Research"
+  description: "Onboarding curriculum, standards, and institutional memory"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - text: "Track Q"
+        menu:
+          - curriculum/q0-prerequisites.qmd
+          - curriculum/q1-whose-money.qmd
+          - curriculum/q2-return-arithmetic.qmd
+          - curriculum/q3-track-records.qmd
+          - curriculum/q4-diversification.qmd
+      - text: "Track C"
+        menu:
+          - career/c4-probability-brainteasers.qmd
+          - career/c6-market-making-games.qmd
+      - href: curriculum/SPECS.md
+        text: "Unwritten Units (specs)"
+    right:
+      - icon: github
+        href: https://github.com/husky-quant/onboarding
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 3
+    code-fold: false
+    code-tools: true
+    df-print: paged
+    include-in-header:
+      text: |
+        <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+
+execute:
+  freeze: auto      # cache computation; rebuild only when source changes
+  warning: false
+  error: false      # a unit whose code fails FAILS THE BUILD. This is intentional.
+

@@ -1,0 +1,632 @@
+---
+title: "Q1. Whose Money Are You Taking?"
+subtitle: "The question that gates every piece of research in this organization"
+date: last-modified
+params:
+  owner: "TBD"
+  successor: "TBD"
+  last_reviewed: "2026-07-26"
+  est_hours: 4
+  prereqs: ["Q0"]
+---
+
+## 1. The claim
+
+You will stop believing that "the backtest works" is a reason to trade something, and you
+will be unable to look at a strategy without asking who is on the other side of it.
+
+## 2. Why this exists
+
+Every research organization that has destroyed itself did so the same way. Someone found a
+pattern in historical data, could not explain why it existed, traded it anyway because the
+numbers were good, and discovered the hard way that a pattern with no cause has no reason
+to persist.
+
+The most expensive version of this in living memory: in August 2007, over three days, a
+large fraction of the quantitative equity industry lost enormous amounts of money
+simultaneously on strategies whose historical correlations with each other had looked
+modest. The subsequent analysis, most influentially by Khandani and Lo, concluded that the
+funds had unknowingly been holding versions of the same positions and that a forced
+deleveraging by one large participant cascaded through all of them. They knew their
+correlations. They did not know their mechanisms, and correlation without mechanism told
+them nothing about what would happen under stress.
+
+At HQG, no research proceeds past the proposal stage without a one-sentence mechanism. Not
+because we are purists. Because the sentence is load-bearing: it is what tells you when the
+strategy will stop working, and no amount of historical data contains that information.
+
+## 3. Concept note
+
+### The question
+
+> **Whose money are you taking, and why do they keep giving it to you?**
+
+Answer it in one sentence, naming a specific counterparty and a specific reason they are
+structurally willing to lose. If you cannot, you do not have a strategy. You have a
+backtest, which is a statement about the past, not the future.
+
+Watch what the question does to some familiar claims.
+
+*"Momentum works."* Whose money? *"Investors who underreact to news, plus investors who are
+forced to sell winners to rebalance."* Now we are somewhere. That sentence generates
+testable predictions: the effect should be stronger where information diffuses slowly (small
+caps, low analyst coverage) and weaker where it diffuses fast. It also tells you the failure
+mode: when too much capital chases it, the underreaction gets arbitraged away, and momentum
+crashes happen precisely when the crowd unwinds together.
+
+*"My neural net achieves Sharpe 3.2 on 200 technical indicators."* Whose money? Silence.
+This is not a strategy. It is a description of a fitting procedure.
+
+(The **Sharpe ratio** is the industry's summary score for a strategy: average return divided
+by volatility, so it measures return earned per unit of risk taken. Higher is better, and
+anything much above 1.0 in a backtest should make you suspicious rather than excited. Q3
+defines it precisely and shows you how little a number like 3.2 actually proves.)
+
+### Beta and alpha are different businesses
+
+**Beta** is compensation for bearing risk that somebody has to bear. It is positive-sum.
+Equity investors earn a premium because holding equities is genuinely unpleasant — you lose
+half your money once a decade, usually at the same moment you lose your job. The premium is
+the price of that unpleasantness. Nobody is being outsmarted. There is enough beta for
+everyone.
+
+**Alpha** is different. Alpha is redistribution. For you to earn a risk-adjusted return
+above what your risk exposures justify, somebody must be earning less. Zero-sum before
+costs, negative-sum after them. This has an immediate and underappreciated consequence:
+**alpha requires you to identify the loser.** If you cannot, the most probable explanation is
+that the loser is you and you have not noticed yet.
+
+Most of what looks like alpha to a beginner is unrecognized beta. Q6 gives you the machinery
+to tell the difference. For now, hold the distinction.
+
+### Four counterparty archetypes
+
+Nearly every durable mechanism falls into one of four categories. When you write your
+mechanism sentence, name which one.
+
+**1. Risk transfer.** They pay you to hold something they do not want.
+
+The counterparty is rational, informed, and knows exactly what they are doing. They are not
+being fooled; they are buying insurance or shedding exposure, and you are the willing
+holder. Examples: the equity risk premium, the variance risk premium (index options
+persistently trade above subsequent realized volatility because people will overpay for
+crash protection), commodity futures risk premia where producers hedge, credit spreads in
+excess of expected default losses.
+
+*Durability: high.* Nobody arbitrages this away, because it is not a mistake. Risk aversion
+does not decay.
+
+*Payoff shape: there is a characteristic one, and you should be able to picture it.* Take
+any of the examples above and plot your profit on the vertical axis against the severity of
+the bad event on the horizontal — how far the market fell, how much volatility spiked, how
+many borrowers defaulted. In calm conditions, on the left, you collect a small premium, and
+the line is flat and slightly positive: the same modest gain, over and over. As the shock
+gets severe, on the right, the line bends downward and keeps bending, because that is when
+the thing you insured against actually happens and you pay the claim.
+
+A line that is flat-ish then bends downward — never upward — is called **concave**. That
+shape is not a quirk of these particular examples. It is what being paid to hold risk *is*.
+Somebody handed you money to absorb their bad outcome, so you must be the one absorbing it,
+so your payoff must bend down exactly where theirs stops bending down. Any strategy that
+collects a steady premium is wearing this shape somewhere, whether or not its author has
+noticed.
+
+The practical consequence, and the reason to hold this picture now: a concave strategy looks
+its best right before it looks its worst. Years of flat, reliable, small gains are not
+evidence that the right-hand side of the curve is gone. They are what the left-hand side of
+the curve looks like. Q3 gives this shape a precise statistical name — **negative skew** —
+and shows you why the standard performance measures cannot see it. Q11 develops the full
+treatment.
+
+**2. Constraint.** They must trade regardless of price.
+
+The counterparty is not trying to make money on this trade at all. They are complying with
+a rule: an index mandate, a rebalancing schedule, a risk limit, a tax deadline, a
+regulatory requirement. Examples: index funds mechanically buying additions and selling
+deletions, month-end and quarter-end pension rebalancing, futures roll pressure from
+long-only commodity index products, tax-loss selling in December, forced deleveraging when
+a risk limit breaches, and closed-end fund discounts (a closed-end fund issues a fixed
+number of shares that then trade on an exchange like a stock; because you cannot redeem a
+share for the underlying assets, the share price can and routinely does sit below the value
+of what the fund actually holds).
+
+*Durability: high, but capacity-limited.* The rule does not learn. What erodes this is not
+smarter competitors but more capital — and because it erodes only through capital, the
+small corners stay open. **This is the archetype best suited to HQG**, and you should
+understand why: the dislocations are often too small to interest a fund managing billions,
+and being small is the one structural advantage we actually have.
+
+**3. Behavioral.** They are predictably wrong.
+
+The counterparty is making a systematic cognitive error: underreacting to news, extrapolating
+recent trends, anchoring on purchase price, overweighting salient information. Examples:
+post-earnings announcement drift, analyst revision momentum, the disposition effect, and
+lottery-preference in high-volatility stocks (investors systematically overpay for the
+small chance of an enormous gain — the same impulse that sells lottery tickets — which bids
+up the most volatile names and leaves them with lower average returns than their risk
+would justify).
+
+*Durability: moderate and declining.* Errors get learned, and published errors get learned
+faster. McLean and Pontiff (2016) tracked 97 published predictors and found returns declined
+roughly 58% after publication, which they attribute partly to statistical bias in the
+original findings and partly to real arbitrage activity once the result became public.
+Behavioral mechanisms are real; they are also the most perishable category.
+
+*What makes a behavioral effect survive:* limits to arbitrage. If the error is expensive or
+risky to correct — the stocks are illiquid, hard to borrow, or the correction takes years
+during which you might get fired — then the error persists even after everyone knows about
+it. **The most durable behavioral effects are the ones that are annoying to trade.**
+
+("Hard to borrow" is worth unpacking, because betting against something is less symmetric
+than it sounds. To profit from an overpriced stock you **short** it: borrow the shares from
+someone who owns them, sell them at today's price, and buy them back later to return them,
+pocketing the difference if the price fell. That borrow is a favor someone has to grant, at
+a fee, and they can demand the shares back at any time. When a stock is expensive or
+impossible to borrow, the trade that would correct its price cannot be put on at size — so
+the mispricing survives in plain sight.)
+
+**4. Information and speed.** You know first, or you act first.
+
+Either you have information others lack (superior data, superior processing) or you react
+faster to shared information. Examples: alternative data, NLP on filings and calls,
+microstructure and order-flow signals, latency arbitrage.
+
+*Durability: varies enormously.* Speed decays fastest and is bought, not reasoned into
+existence. Processing edges last longer.
+*Realistically for HQG: mostly out of reach for deployment, entirely reachable for research.*
+Crypto exchanges publish full-depth order book data for free, which makes microstructure a
+genuinely accessible research area for us even though we will never trade on it at speed.
+
+### Why some inefficiency must exist
+
+A reasonable objection: if markets were efficient, none of this would work.
+
+Grossman and Stiglitz (1980) answered this and the argument is worth carrying with you.
+Suppose prices perfectly reflected all information. Then gathering information would be
+pointless, since the price already tells you everything. So nobody would gather it. But if
+nobody gathers information, prices cannot reflect it. Contradiction.
+
+The resolution: **markets must be inefficient enough to compensate the people who make them
+efficient.** Efficiency is not a binary property; it is an equilibrium in which the marginal
+information-gatherer breaks even after costs. Some inefficiency is not a market failure. It
+is the payment for the service of price discovery.
+
+Two consequences for you. First, alpha exists — the theory requires it. Second, and less
+comfortably, it exists in an amount roughly equal to the cost of finding it. If a signal is
+cheap and obvious to compute, the equilibrium payment for computing it is approximately
+zero. **Where a signal is expensive, annoying, or unglamorous to extract is exactly where
+the payment survives.** This is the strongest argument for spending your effort on data
+plumbing rather than on model architecture.
+
+### What makes a mechanism durable
+
+Rank your candidate mechanism on these:
+
+| Property | Durable | Fragile |
+|---|---|---|
+| Counterparty type | Constrained or risk-averse | Merely uninformed |
+| Why they lose | They must, or they are paid to | They haven't figured it out yet |
+| What erodes it | Capital | Knowledge |
+| Barrier | Annoying to trade, capacity-limited | Nothing |
+| Falsifiable? | Predicts where it is *absent* | Predicts only where it is present |
+
+That last row is the one people skip and it is the most important. A real mechanism implies
+places where the effect should *not* appear. If constraint-driven index flows are your
+story, the effect must be weaker in names with low index-fund ownership. **Confirming a
+predicted absence is far stronger evidence than confirming a predicted presence**, because
+absence is much harder to produce by accident. Every HQG memo requires a stated weakest-case
+prediction for exactly this reason.
+
+## 4. The math, derived slowly
+
+The arithmetic of active management, which is not really mathematics but is more powerful
+than most mathematics.
+
+Sharpe's argument (1991): partition all owners of a market's securities into passive and
+active. Passive investors hold the market portfolio by construction. Since all holdings
+together *are* the market,
+
+$$
+w_{\text{passive}} \cdot r_{\text{passive}} + w_{\text{active}} \cdot r_{\text{active}} = r_{\text{market}}
+$$
+
+and since $r_{\text{passive}} = r_{\text{market}}$ before costs, it follows algebraically
+that
+
+$$
+r_{\text{active}} = r_{\text{market}} \quad \text{(before costs)}
+$$
+
+The average actively managed dollar earns the market return before costs, and therefore
+**less than the market return after costs, necessarily, as an accounting identity.** No
+assumption about efficiency, rationality, or investor behavior is used anywhere.
+
+Now flip it into the form you will actually use. Give the gap between one active investor's
+return and the market a name — that gap is their alpha:
+
+$$
+\alpha_i \equiv r_i - r_{\text{market}}
+$$
+
+So $\alpha_i$ is simply how much investor $i$ beat or lagged the market by. Positive means
+they won, negative means they lost, and the units are the same as a return. Now weight each
+investor's alpha by $w_i$, their share of the active dollars, and add them all up. Summing
+the definition above term by term:
+
+$$
+\sum_i w_i \alpha_i = \sum_i w_i r_i - \sum_i w_i r_{\text{market}}
+= r_{\text{active}} - r_{\text{market}}
+$$
+
+using $\sum_i w_i r_i = r_{\text{active}}$ (the weighted average of the active investors *is*
+the active return, by definition) and $\sum_i w_i = 1$ (the weights are shares of a whole, so
+they sum to one). But the line above just established that $r_{\text{active}} =
+r_{\text{market}}$ before costs. The right-hand side is therefore zero:
+
+$$
+\sum_i w_i \alpha_i = 0
+$$
+
+Aggregate alpha is exactly zero. Your positive alpha is someone's negative alpha, dollar for
+dollar. When you write your mechanism sentence, you are naming a term on the negative side
+of this sum. If you cannot name one, you have not shown that your alpha is real — you have
+shown you do not know where it comes from, and the null hypothesis is that it comes from
+your backtest's imagination.
+
+## 5. Worked example
+
+**Mechanism sentence: S&P 500 index additions.**
+
+> *Index funds tracking the S&P 500 are contractually obliged to buy an added name on the
+> effective date regardless of price; we supply liquidity in advance and are compensated for
+> bearing the risk that the addition does not happen.*
+
+Counterparty: index funds. Archetype: constraint. Why they lose: tracking error against
+their benchmark is their only risk, so paying a worse price is rational for them.
+
+Predictions the sentence generates, including the crucial negative one:
+
+- Effect size increases with the fraction of shares held by index trackers. *(Presence.)*
+- Effect concentrates between announcement and effective date. *(Timing.)*
+- Effect should be **absent or much weaker** for additions to indices with little indexed
+  capital tracking them. *(Absence — the strongest test.)*
+- Effect should decay over time as more capital competes to supply this liquidity.
+  *(Decay.)*
+
+That last prediction is confirmed. The index-addition effect was documented as large in the
+1980s and 1990s and the literature has since found it substantially diminished as arbitrage
+capital arrived. **The mechanism sentence predicted its own decay.** A backtest never could
+have.
+
+## 6. Exercise set
+
+**Exercise 1.1 — The mechanism audit.** For each of the eleven strategies below, write:
+(a) the mechanism sentence, (b) the counterparty, (c) the archetype, (d) one prediction
+about where the effect should be **weakest or absent**.
+
+1. Buy and hold the S&P 500
+2. Sell 10-delta S&P 500 puts, one month to expiry, hold to expiry — if you have never seen
+   options, this is selling insurance against a large drop in the index over the next month.
+   A *put* pays its owner if the index falls below an agreed level; you are the one writing
+   that policy, collecting the premium up front and owing the payout if the drop happens.
+   *10-delta* means the agreed level is far enough below today's price that the drop is
+   fairly unlikely — roughly a one-in-ten chance of paying out. *Expiry* is the date the
+   policy settles. No options knowledge beyond this paragraph is needed to write the
+   mechanism sentence.
+3. Cross-sectional equity momentum (12-month return, skipping the most recent month)
+4. Buy S&P 500 additions between announcement and effective date
+5. Buy SPY when the 50-day moving average crosses above the 200-day
+6. Buy stocks whose ticker begins with a letter early in the alphabet
+7. Buy 10-year Treasury futures in the final three trading days of each month
+8. Buy the highest-decile earnings surprise, sell the lowest, hold 60 days
+9. Buy equities in the 24 hours before a scheduled FOMC announcement
+10. A gradient-boosted tree on 200 technical indicators, backtest Sharpe 3.2
+11. Buy equities when the AFC wins the Super Bowl
+
+**Three of these have no defensible mechanism. Identifying which three is the assignment.**
+One more is genuinely marginal and defending either verdict is acceptable if the reasoning
+is explicit. Do not open the key until you have written all eleven.
+
+::: {.callout-note collapse="true"}
+## Answer key — Exercise 1.1 (write all eleven first)
+
+The three with no defensible mechanism: **#6, #10, #11.** The genuinely marginal one: **#5.**
+
+What matters is the reasoning, not the verdict. If you defended #5 or #9 differently from
+this key and your argument about durability was explicit, you did the exercise correctly. If
+you accepted #6, #10, or #11, you did not.
+
+**1. Buy and hold the S&P 500** — *defensible.*
+Investors demand compensation for bearing undiversifiable risk that somebody has to hold.
+Counterparty: **nobody** — this is beta, it is positive-sum, and no one is being outsmarted.
+Archetype: risk transfer. Absent where: an asset carries no systematic risk exposure.
+This is the one item on the list where the honest answer is "there is no counterparty." If
+you invented one, revisit the beta/alpha distinction in §3.
+
+**2. Sell 10-delta index puts** — *defensible.*
+Institutions and individuals overpay for crash protection, so the volatility implied by
+option prices persistently exceeds the volatility that subsequently shows up. Counterparty:
+hedgers buying insurance. Archetype: risk transfer. Absent where: demand for protection is
+lowest — far out-of-the-money calls rather than puts, and markets without concentrated
+institutional hedging.
+Durable, but violently concave in exactly the sense §3 described: a high Sharpe right up
+until it is not.
+
+**3. Cross-sectional momentum (12-1)** — *defensible, contested.*
+Underreaction to information plus slow diffusion, with a competing risk-based explanation.
+Counterparty: slow-updating investors and constrained rebalancers. Archetype: behavioral,
+contested. Absent where: the largest, most heavily covered names, in which information
+diffuses fast.
+A complete answer says the mechanism is disputed and that momentum crashes are a known
+feature rather than a bug. If your answer said momentum works without mentioning the crashes,
+you have read a summary rather than the literature.
+
+**4. S&P 500 index additions** — *defensible, decayed.*
+Index funds must buy on the effective date regardless of price. Counterparty: index
+trackers. Archetype: constraint. Absent where: indices with little tracking capital.
+Worked through in §5. The mechanism predicted its own decay, and the decay happened.
+
+**5. Golden cross on SPY** — *marginal, and the interesting one.*
+Time-series momentum has a real literature behind it, so a mechanism exists for the family.
+But a single 50/200 crossover on a single index is one arbitrary parameterization of that
+family with essentially no breadth. Counterparty: unclear. The decisive problem is not that
+the effect is fake — it is that the rule generates so few independent signals that you could
+not distinguish it from noise even if the underlying effect were real. Q3's arithmetic
+applies directly and settles it.
+Either verdict earns credit with that reasoning. "It works, I've seen the chart" earns none.
+
+**6. Early-alphabet tickers** — *no mechanism.*
+No counterparty, and no reason anyone loses.
+There is real research on alphabetical ordering effects in retirement-plan menus and broker
+listing order — a genuine constraint mechanism about *display order*. If you found it, good.
+But that is a different claim from the one made here, and the existence of a nearby real
+effect does not rescue a mechanism-free rule.
+
+**7. 10-year Treasury futures, last three days of the month** — *defensible.*
+Pension funds and duration-matching investors rebalance on a calendar, creating predictable
+month-end demand. Counterparty: calendar-constrained institutions. Archetype: constraint.
+Absent where: months with no index duration extension, and markets without large
+mandate-driven ownership.
+This is the archetype best suited to HQG — capacity-limited, eroding through capital rather
+than through knowledge.
+
+**8. Post-earnings announcement drift** — *defensible.*
+Underreaction to earnings news, sustained by limits to arbitrage in the names where the
+effect is largest. Counterparty: slow-updating investors. Archetype: behavioral plus limits
+to arbitrage. Absent where: large, liquid, heavily covered names — and strongest where the
+correction is expensive to trade.
+This is the archetype's whole lesson: the most durable behavioral effects are the ones that
+are annoying to trade.
+
+**9. Equities before scheduled FOMC announcements** — *defensible, contested.*
+The pre-announcement drift is well documented; candidate explanations include the resolution
+of uncertainty and a risk premium for holding through a scheduled event. Counterparty:
+investors reducing risk into that event. Archetype: risk transfer, arguably. Absent where:
+unscheduled announcements, since anticipation is the proposed mechanism.
+A case where the effect is well documented and the mechanism genuinely unsettled. That is an
+acceptable position to hold, provided you say so out loud.
+
+**10. Gradient-boosted tree, 200 indicators, Sharpe 3.2** — *no mechanism.*
+Not a strategy. A description of a fitting procedure, exactly as in §3.
+Ask yourself what you would have to believe about the world for this to be real. An honest
+answer requires naming a counterparty and an economic reason, and the description supplies
+neither. Then look at Q3's demolition: 200 indicators searched across some number of
+hyperparameters produces a best-of-N result whose size is a function of N, not of truth.
+
+**11. Super Bowl indicator** — *no mechanism.*
+The canonical spurious correlation, which survived precisely because it is entertaining.
+It "worked" for decades on real data. Duration of apparent success is not evidence. If your
+instinct was "but it worked for thirty years," that instinct is the one everything here is
+trying to retrain.
+:::
+
+**Exercise 1.2 — Inversion.** Take the three you rejected. For each, write the *strongest
+possible* mechanism sentence someone could offer in its defence, then explain why it fails.
+This is harder than rejecting them and it is the skill that matters. Rejecting things is
+easy and mostly useless; understanding the strongest version of a wrong argument is what
+lets you evaluate a real one.
+
+::: {.callout-note collapse="true"}
+## Answer key — Exercise 1.2
+
+Constructing the strongest wrong argument is harder and more useful than dismissing a weak
+one. Here is roughly how far each defence can be pushed, and where each one breaks.
+
+**#6, early-alphabet tickers.** *Strongest defence:* attention and display order are real.
+Brokerage screens, retirement-plan menus, and screener output are frequently sorted
+alphabetically, so early-alphabet names receive disproportionate attention from
+unsophisticated flow — a genuine constraint mechanism about *display order*, with published
+research behind it.
+*Why it fails:* the defence has quietly changed the claim. The real research is about which
+names get *bought more*, in specific venues with specific default sort orders, and it does
+not imply a persistent excess *return* to holding them. You would have to show that the
+attention is both mispricing-inducing and uncorrected. "There exists a nearby real effect"
+does not rescue a rule that was never derived from that effect.
+
+**#10, the gradient-boosted tree.** *Strongest defence:* the model found genuine structure a
+human could not articulate. Nonlinear interactions among technical indicators may encode
+real supply-and-demand dynamics, and demanding a verbal mechanism privileges what is easy to
+say over what is true.
+*Why it fails:* this is unfalsifiable, and unfalsifiable is unmanageable. If you cannot say
+what the model found, you cannot say when it will stop working, cannot predict where the
+effect should be absent, and cannot distinguish "structure" from a best-of-N search result.
+The defence also proves too much — it would equally defend any model with any backtest.
+Note that the argument is not *impossible*: the honest version is "I do not have a
+mechanism, so I want out-of-sample evidence from a period I never touched before I size it,"
+which is a completely different and acceptable position.
+
+**#11, the Super Bowl indicator.** *Strongest defence:* a proxy story. AFC and NFC franchises
+differ in the regional economies that support them; conference outcomes might correlate with
+consumer sentiment or economic cycles, so the indicator could be a noisy read on the same
+macro conditions that drive equities.
+*Why it fails:* it is unfalsifiable after the fact, and the sample is roughly sixty
+observations — one per year — which by Q3's arithmetic cannot distinguish a real effect from
+noise even in principle. Any proxy story assembled *after* seeing the correlation is a
+rationalization, which is landmine L-012 exactly.
+
+The common thread: each defence either changes the claim, resists falsification, or was
+constructed after the result. Those are the three ways a mechanism sentence goes bad, and
+you will meet all three in real proposals — including your own.
+:::
+
+**Exercise 1.3 — Reverse engineering.** Pick any HQG graveyard entry. Reconstruct the
+mechanism sentence its author wrote at pre-registration. Was the mechanism wrong, or was
+the mechanism right and the implementation wrong? These fail differently and the
+distinction determines whether the idea should ever be revisited.
+
+::: {.callout-note collapse="true"}
+## What a good answer looks like — Exercise 1.3
+
+This one has no fixed key, because the answer depends on which entry you pick. What is being
+graded is whether you separated the two failure modes cleanly.
+
+**Mechanism wrong** means the story about who loses money and why was never true, or stopped
+being true. The counterparty was misidentified, or the constraint that was supposed to force
+their hand did not exist, or the behavioral error had already been arbitraged away by the
+time you tested it. A mechanism-wrong idea should not be revisited by rebuilding it. It
+should be revisited only if you find a *different* mechanism, at which point it is a new
+idea wearing an old name.
+
+**Implementation wrong** means the story survives but the test of it did not. Look-ahead in
+the data, a costs model that ignored the spread on exactly the names carrying the signal, a
+universe filter that quietly removed the population the mechanism applies to, a rebalance
+schedule that traded through the effect. Implementation-wrong ideas are the valuable
+contents of a graveyard, because the thesis is still standing and only the machinery failed.
+
+The tell that separates them: ask what the mechanism sentence predicted about where the
+effect should be **absent**, then check whether that prediction held. If the absence
+prediction held and the strategy still lost money, suspect implementation. If the effect
+showed up everywhere — including where the mechanism said it should not — the mechanism was
+never doing any work, and you were looking at a fitted pattern from the start.
+:::
+
+## 7. The demolition
+
+**A beautiful equity curve with no mechanism.**
+
+```{python}
+#| label: demolition-q1
+import numpy as np
+rng = np.random.default_rng(11)
+
+# 5 years of daily returns from a stock with NO predictability whatsoever
+n_days, n_assets = 1260, 500
+rets = rng.normal(0.0002, 0.02, size=(n_days, n_assets))
+
+# Search 500 "signals": for each asset, does buying after k down-days work?
+best = (None, -9)
+for k in range(1, 6):
+    for a in range(n_assets):
+        r = rets[:, a]
+        down = np.r_[[False]*k, np.array([np.all(r[i-k:i] < 0) for i in range(k, n_days)])]
+        sel = r[down]
+        if len(sel) > 60:
+            sharpe = sel.mean() / sel.std() * np.sqrt(252)
+            if sharpe > best[1]:
+                best = ((k, a, len(sel)), sharpe)
+
+print(f"Best rule found: buy after {best[0][0]} consecutive down days, asset #{best[0][1]}")
+print(f"Trades: {best[0][2]}   Annualized Sharpe: {best[1]:.2f}")
+print("True alpha in this data: exactly zero, by construction.")
+```
+
+The data is pure noise. There is no signal, because there is nothing generating one. The
+search still produces a rule with an absurd Sharpe. The modest trade count is itself a tell,
+and noticing it is good instinct — but if you found this on real data you would report the
+Sharpe, not the trade count, and nobody in the room would ask.
+
+Now ask the question. Whose money are you taking? There is no answer, and there could not
+be, because there is no counterparty and no market — just a random number generator. **The
+mechanism question is the only filter that catches this before you trade it.** No statistical
+test in the world distinguishes this equity curve from a real one on its own merits, which
+is why Q10 exists and why it is not sufficient by itself.
+
+## 8. Landmines
+
+| ID | Landmine |
+|---|---|
+| L-011 | **"It works across many assets, so it must be real."** Testing on 500 assets *is* the multiple testing problem. Breadth of testing is not breadth of evidence. |
+| L-012 | **Mechanism written after the result.** If the sentence was composed to explain a number you had already seen, it is a rationalization, not a hypothesis. This is why HQG pre-registers the mechanism before results exist. Nobody is honest enough to skip this, including the people who wrote this document. |
+| L-013 | **Mechanism too flexible to be wrong.** "Investor sentiment" explains any result in any direction. If your mechanism cannot be contradicted, it is not doing any work. |
+| L-014 | **Confusing "nobody has published this" with "nobody knows this."** Firms do not publish. Absence from the literature is weak evidence of absence from the market. |
+
+## 9. Interview translation
+
+Of everything here, the mechanism question earns you the most in interviews, because it's
+precisely what separates candidates who have thought about markets from candidates who have
+read about machine learning.
+
+- **"Tell me about a strategy you've researched."** The shape that works: mechanism first,
+  then test, then what failed, then the honest caveat. *"I looked at post-earnings drift.
+  The mechanism is investor underreaction combined with limits to arbitrage in small
+  illiquid names. If that's right, the effect should be strongest where analyst coverage is
+  thin and should largely vanish in large caps — and that's roughly what I found, though
+  the effect is meaningfully smaller post-2004 than the original papers report. After
+  realistic costs, most of what's left in the small-cap tercile is unharvestable at any
+  size."* That answer demonstrates mechanism, falsification, decay awareness, and cost
+  realism in four sentences.
+- **"Why do you think this works?"** The honest failure answer is "the backtest showed it."
+  Never give it. If you truly do not know, say *"I don't have a mechanism I believe, which
+  is why I'd want to see it hold out of sample in a period I didn't use for development
+  before sizing it."* Admitting the gap while showing you know what would resolve it beats
+  inventing a story.
+- **"Are markets efficient?"** Grossman-Stiglitz. Efficiency is an equilibrium in which the
+  marginal information gatherer breaks even, not a binary property. Then: *"which means the
+  interesting question isn't whether inefficiency exists, it's whether it exists in a form
+  I can capture net of costs at the size I'd want to trade."*
+
+## 10. Club connection
+
+- `governance/memo-template.md` §2 — the mechanism section is mandatory and pre-registered
+- `research/graveyard/` — filter by `failure_mode: mechanism_wrong` to see this unit's
+  lessons in practice
+- Every proposal reviewed by the research committee is scored on mechanism legibility
+
+## 11. Self-check
+
+1. State the difference between beta and alpha in terms of who pays.
+2. Which counterparty archetype is most durable, and why?
+3. Which archetype fits HQG's structural advantages best, and why?
+4. Why does Grossman-Stiglitz imply that markets cannot be perfectly efficient?
+5. Why is a prediction about where an effect is *absent* stronger evidence than one about
+   where it is present?
+
+::: {.callout-note collapse="true"}
+## Answers
+1. Beta compensates you for bearing risk somebody must bear; it is positive-sum and nobody
+   loses. Alpha is redistribution; aggregate alpha sums to zero, so a specific counterparty
+   is losing exactly what you gain.
+2. Risk transfer. The counterparty is rational and not making a mistake, so there is
+   nothing to learn and correct. Risk aversion does not decay.
+3. Constraint-driven. It erodes through capital rather than knowledge, and the small
+   dislocations are uninteresting to large funds. Being small is our only genuine
+   structural edge.
+4. If prices reflected all information, information gathering would have zero return, so
+   nobody would do it, so prices could not reflect the information. Equilibrium requires
+   enough inefficiency to pay the gatherers.
+5. Because an absence is hard to produce by accident. Data mining reliably manufactures
+   effects; it does not reliably manufacture effects that vanish exactly where your theory
+   says they should.
+:::
+
+## 12. Going deeper
+
+- Grossman, S. and Stiglitz, J. (1980). "On the Impossibility of Informationally Efficient
+  Markets." *American Economic Review*, 70(3). — Why some inefficiency is structurally
+  necessary rather than accidental.
+- Sharpe, W. (1991). "The Arithmetic of Active Management." *Financial Analysts Journal*,
+  47(1). — Two pages. The conclusion is an accounting identity, not a theory, which is what
+  makes it inescapable.
+- McLean, R. D. and Pontiff, J. (2016). "Does Academic Research Destroy Stock Return
+  Predictability?" *Journal of Finance*, 71(1). — Quantifies post-publication decay across
+  97 predictors and separates statistical bias from genuine arbitrage.
+
+## 13. Metadata
+
+| Field | Value |
+|---|---|
+| Owner | TBD |
+| Successor | TBD |
+| Last reviewed | 2026-07-26 |
+| Estimated hours | 4 |
+| Prerequisites | Q0 |

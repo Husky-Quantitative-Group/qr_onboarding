@@ -1,0 +1,35 @@
+---
+title: "HQG Quantitative Research"
+---
+
+Onboarding curriculum, standards, and institutional memory.
+
+## Start here
+
+1. Read the [README](README.md). Four ideas, five minutes.
+2. Take the [Q0 diagnostic](curriculum/q0-prerequisites.qmd). Two hours. Nobody sees your
+   score and it gates nothing.
+3. Register for WRDS with your UConn email. Approval is not instant; do it in week one.
+4. Set up your environment: Track E1.
+
+## The four ideas
+
+**Every trade has a counterparty, and you must be able to name them.**
+**The simulator is your epistemology.**
+**The default verdict is no.**
+**One more mediocre uncorrelated signal beats a perfect allocator.**
+
+## Written units
+
+- [Q0. Prerequisites and Diagnostic](curriculum/q0-prerequisites.qmd)
+- [Q1. Whose Money Are You Taking?](curriculum/q1-whose-money.qmd)
+- [Q2. The Arithmetic of Returns](curriculum/q2-return-arithmetic.qmd)
+- [Q3. What a Track Record Actually Tells You](curriculum/q3-track-records.qmd) — reference unit
+- [Q4. Why Diversification Is the Only Free Lunch](curriculum/q4-diversification.qmd)
+
+**Track C**
+
+- [C4. Probability and Brainteasers](career/c4-probability-brainteasers.qmd)
+- [C6. Market Making and Trading Games](career/c6-market-making-games.qmd)
+
+[Specs for Q5–Q14, Track E, remaining Track C units](curriculum/SPECS.md)
